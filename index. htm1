@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Thouraya</title>
+<style>
+  body{margin:0;font-family:Arial,sans-serif;background:#0f0f1e;color:white;text-align:center}
+  .screen{display:none;padding:30px 20px;min-height:100vh;box-sizing:border-box}
+  .active{display:block}
+  input{padding:12px;width:80%;max-width:300px;border-radius:10px;border:none;margin:10px 0;font-size:16px;text-align:center}
+  button{padding:12px 25px;border:none;border-radius:20px;background:#ff4d88;color:white;font-size:16px;cursor:pointer;margin:8px}
+  .big{font-size:42px;margin-top:60px}
+  .fireworks{font-size:50px;animation:pop 0.8s infinite alternate}
+  @keyframes pop{from{transform:scale(1)}to{transform:scale(1.2)}}
+  .cake{font-size:70px;line-height:1.1;margin:20px 0}
+  .candle{font-size:40px}
+  .off{opacity:0.2;filter:grayscale(1)}
+  #typed{font-size:19px;line-height:1.7;max-width:500px;margin:20px auto;text-align:left;background:rgba(255,255,255,0.1);padding:20px;border-radius:15px;min-height:150px;white-space:pre-wrap}
+  .photos img{width:90%;max-width:320px;border-radius:15px;margin:12px auto;display:block}
+</style>
+</head>
+<body>
+
+<div id="s1" class="screen active">
+  <h1>👑 Welcome</h1>
+  <p>Enter the password to continue</p>
+  <input id="p1" placeholder="Password 1">
+  <br><button onclick="check1()">Enter</button>
+  <p id="e1" style="color:#ff8080"></p>
+</div>
+
+<div id="s2" class="screen">
+  <div class="fireworks">🎆 🎇 ✨ 🎆 🎇</div>
+  <div class="big">THOURAYA 👑</div>
+  <p style="font-size:22px">QUEEN OF DECEMBER</p>
+  <div class="fireworks">🎆 🎇 ✨ 🎆 🎇</div>
+  <br><button onclick="show('s3')">Next - Cake Time 🎂</button>
+</div>
+
+<div id="s3" class="screen">
+  <h1>Make a wish! 🎂</h1>
+  <p>Kabse 3a kel زر la ttaffe sham3a</p>
+  <div>
+    <span id="c1" class="candle">🕯️</span>
+    <span id="c2" class="candle">🕯️</span>
+    <span id="c3" class="candle">🕯️</span>
+  </div>
+  <div class="cake">🎂<br>🍰🍰🍰<br>🍰🍰🍰🍰</div>
+  <button onclick="offCandle(1)">Taffe 1</button>
+  <button onclick="offCandle(2)">Taffe 2</button>
+  <button onclick="offCandle(3)">Taffe 3</button>
+  <div id="afterCake" style="display:none">
+    <p>All candles off! ✨</p>
+    <button onclick="show('s4')">Next</button>
+  </div>
+</div>
+
+<div id="s4" class="screen">
+  <h1>One more password 🔐</h1>

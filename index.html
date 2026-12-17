@@ -135,25 +135,58 @@ function startConfetti(){var colors=['🩸','💗','❤️','✨','🌹','⭐','
 document.getElementById('p1').addEventListener('keydown',function(e){if(e.key==='Enter'){check1();}});
 document.getElementById('p2').addEventListener('keydown',function(e){if(e.key==='Enter'){check2();}});
 </script>
-<p style="color:#ff0a5c"><b>1.</b> Your smile 😊💖 - bas tbetesme, albe byed7ak ma3ik w bensa kell l denye ✨</p>
-<p style="color:#ff6b00"><b>2.</b> Your kindness 🥰 - albik 7anoun w tayyeb, bte7ebbe men kell albik w ma fi metlik 💕</p>
-<p style="color:#e91e63"><b>3.</b> Your laugh 😂❤️ - de7ktik a7la mousi2a, btemle l denye farah 🎶</p>
-<p style="color:#9c27b0"><b>4.</b> You make me a better person 🌟 - ma3ik b7ess 7ale a7san, w bade sir a7san kermelik 💪</p>
-<p style="color:#3f51b5"><b>5.</b> Home is wherever you are 🏠❤️ - wen ma tkoune, b7ess b aman w b dafa, ente bayte</p>
-<p style="color:#009688"><b>6.</b> Your eyes 👀💖 - 3younik fihon 7anan w 7ob, ma fiye shil 3youne 3annik</p>
-<p style="color:#ff9800"><b>7.</b> Your voice 🎤💗 - sotik biraayye7ne, law te7ke kell l nhar ma bmall mennik 🥹</p>
-<p style="color:#f44336"><b>8.</b> You believe in me 🙏❤️ - hatta wa2et ana bdo3af, ente bte2oulile fik, w heik b2oum</p>
-<p style="color:#2196f3"><b>9.</b> Every day with you feels like my favorite day ☀️🥰 - kell yom ma3ik b7esso 3id</p>
-<p style="color:#4caf50"><b>10.</b> You are my best friend before you are my love 👫💖 - ente rafi2te l awele, w 7abibte l ghalye</p>
-<p style="color:#ff0a5c"><b>11.</b> Your ambition 🔥✨ - bte7lame b 7ob w bteshteghle b albik, w ana fakhor fik ktir</p>
-<p style="color:#ff6b00"><b>12.</b> You make even boring days fun 🎉😍 - hatta l wa2et l fade, ma3ik bseer ahla wa2et</p>
-<p style="color:#e91e63"><b>13.</b> Your heart ❤️‍🩹💕 - albik 7anoun w biwsa3 l kell, w ana a7la wa7ad 3ayesh fi</p>
-<p style="color:#9c27b0"><b>14.</b> I love the way you get excited about small things 🥹✨ - 7amesik l zghir byekhod albe</p>
-<p style="color:#3f51b5"><b>15.</b> Enty 💎❤️ - enty l sabab, enty kell l reasons, enty kell shi</p>
-<p style="color:#009688"><b>16.</b> You are my home, my peace, and my favorite person 🏠🕊️💖 - ente saleme, w ra7te, w a7la 7ada b hayete</p>
-<p style="color:#ff9800"><b>17.</b> Your support 🤝💪❤️ - wa2et bet3ab, ente l 7odn l ameen, ente li btew2afe 7adde bala ma oul</p>
-<p style="color:#f44336"><b>18.</b> Your presence 🌹✨ - bas tkoune 7adde, kell shi bseer ahwan w adfa w a7la</p>
-<p style="color:#2196f3"><b>19.</b> Your beautiful soul 😇💖 - rou7ik 7elwe w ndife, ma fi 7ada metlik b kell l denye</p>
-<p style="color:#ff0a5c"><b>20.</b> Last but not least... 💍❤️ - I love you forever, and my heart opens its doors to you 🥹💖</p>
+<section style="text-align:center; padding:20px;">
+  <h2 style="color:#ff0a5c;">20 Reasons Why I Love You 💖</h2>
+  
+  <p id="reasonText" style="font-size:20px; color:#333; min-height:60px; font-weight:bold;">
+    Kabse 3al kabse la tshoufe awal sabab 🥹👇
+  </p>
+
+  <button onclick="nextReason()" style="background:#ff0a5c; color:white; border:none; padding:12px 25px; border-radius:25px; font-size:18px; cursor:pointer;">
+    Next Reason 💕 ➡️
+  </button>
+  <p id="counter" style="color:#999; margin-top:10px;">0 / 20</p>
+</section>
+
+<script>
+let reasons = [
+  "1. Your smile 😊💖 - bas tbetesme, albe byed7ak ma3ik w bensa kell l denye ✨",
+  "2. Your kindness 🥰 - albik 7anoun w tayyeb, bte7ebbe men kell albik w ma fi metlik 💕",
+  "3. Your laugh 😂❤️ - de7ktik a7la mousi2a, btemle l denye farah 🎶",
+  "4. You make me a better person 🌟 - ma3ik b7ess 7ale a7san, w bade sir a7san kermelik 💪",
+  "5. Home is wherever you are 🏠❤️ - wen ma tkoune, b7ess b aman w b dafa, ente bayte",
+  "6. Your eyes 👀💖 - 3younik fihon 7anan w 7ob, ma fiye shil 3youne 3annik",
+  "7. Your voice 🎤💗 - sotik biraayye7ne, law te7ke kell l nhar ma bmall mennik 🥹",
+  "8. You believe in me 🙏❤️ - hatta wa2et ana bdo3af, ente bte2oulile fik, w heik b2oum",
+  "9. Every day with you feels like my favorite day ☀️🥰 - kell yom ma3ik b7esso 3id",
+  "10. You are my best friend before you are my love 👫💖 - ente rafi2te l awele, w 7abibte l ghalye",
+  "11. Your ambition 🔥✨ - bte7lame b 7ob w bteshteghle b albik, w ana fakhor fik ktir",
+  "12. You make even boring days fun 🎉😍 - hatta l wa2et l fade, ma3ik bseer ahla wa2et",
+  "13. Your heart ❤️‍🩹💕 - albik 7anoun w biwsa3 l kell, w ana a7la wa7ad 3ayesh fi",
+  "14. I love the way you get excited about small things 🥹✨ - 7amesik l zghir byekhod albe",
+  "15. Enty 💎❤️ - enty l sabab, enty kell l reasons, enty kell shi",
+  "16. You are my home, my peace, and my favorite person 🏠🕊️💖 - ente saleme, w ra7te, w a7la 7ada b hayete",
+  "17. Your support 🤝💪❤️ - wa2et bet3ab, ente l 7odn l ameen, ente li btew2afe 7adde bala ma oul",
+  "18. Your presence 🌹✨ - bas tkoune 7adde, kell shi bseer ahwan w adfa w a7la",
+  "19. Your beautiful soul 😇💖 - rou7ik 7elwe w ndife, ma fi 7ada metlik b kell l denye",
+  "20. Last but not least... 💍❤️ - I love you forever, and my heart opens its doors to you 🥹💖"
+];
+
+let i = 0;
+let colors = ["#ff0a5c","#ff6b00","#e91e63","#9c27b0","#3f51b5","#009688"];
+
+function nextReason() {
+  if (i < reasons.length) {
+    let el = document.getElementById("reasonText");
+    el.innerText = reasons[i];
+    el.style.color = colors[i % colors.length];
+    i++;
+    document.getElementById("counter").innerText = i + " / 20";
+    if (i === reasons.length) {
+      document.querySelector("button").innerText = "Khalas... I Love You ❤️";
+    }
+  }
+}
+</script>
 </body>
 </html>

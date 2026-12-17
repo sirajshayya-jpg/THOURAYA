@@ -6,8 +6,8 @@
 <title>For Thouraya 🩸💗</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:linear-gradient(180deg,#1a0008,#4a0012,#8b0020);font-family:Arial,sans-serif;min-height:100vh;display:flex;align-items:flex-start; ... overflow-y:auto}
-.card{background:linear-gradient(180deg,#2b000e,#4a0018);border:2px solid #ff0a5c;border-radius:28px;padding:26px 18px;max-width:560px;width:100%;text-align:center;box-shadow:0 0 40px rgba(255,10,92,.6);position:relative; z-index:10;margin:20px auto}
+body{background:linear-gradient(180deg,#1a0008,#4a0012,#8b0020);font-family:Arial,sans-serif;min-height:100vh;display:block;overflow-y:auto}
+.card{background:linear-gradient(180deg,#2b000e,#4a0018);border:2px solid #ff0a5c;border-radius:28px;padding:26px 18px;max-width:560px;width:calc(100% - 30px);text-align:center;box-shadow:0 0 40px rgba(255,10,92,.6);position:relative;z-index:10;margin:20px auto}
 h1{font-size:34px;color:#ff2e7e;text-shadow:0 0 15px rgba(255,10,92,.8)}
 p{color:#ffb3cd;line-height:1.6;margin:10px 0}
 input{width:100%;padding:15px;border:2px solid #ff0a5c;border-radius:14px;font-size:16px;outline:none;margin:14px 0;text-align:center;background:#1a0008;color:#fff}
@@ -22,8 +22,6 @@ button{background:linear-gradient(90deg,#c8003d,#ff0a5c);color:#fff;border:none;
 .sub-bday{font-size:26px;color:#ff7aa8;font-weight:bold;animation:bdayIn 1s .3s both}
 .balloon{font-size:40px;animation:float 2s infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-
-/* CAKE 3 TABA2AT */
 .cake-wrap{margin:10px auto 5px;position:relative;width:300px;animation:bounce 1.6s infinite}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .candles-row{display:flex;justify-content:center;gap:14px;margin-bottom:-2px;position:relative;z-index:3}
@@ -43,10 +41,10 @@ button{background:linear-gradient(90deg,#c8003d,#ff0a5c);color:#fff;border:none;
 @keyframes flyUp{to{transform:translateY(-120vh) rotate(360deg);opacity:0}}
 .confetti-el{position:fixed;top:-20px;pointer-events:none;z-index:20;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.photo{width:100%;border-radius:20px;margin:12px 0;display:block}
 </style>
 </head>
 <body>
-<!-- 1 PASSWORD -->
 <div class="card" id="page1">
 <div style="font-size:52px">🩸💗</div>
 <h1>Welcome, Thouraya!</h1>
@@ -56,13 +54,11 @@ button{background:linear-gradient(90deg,#c8003d,#ff0a5c);color:#fff;border:none;
 <button onclick="check1()">Enter 🩸</button>
 <p id="err" class="hidden" style="color:#ff4d6d">Try again, my queen 👑</p>
 </div>
-<!-- 2 COUNTDOWN -->
 <div class="card hidden" id="pageCount">
 <div class="balloon">🩸💗🩸</div>
 <div id="countNum" class="big-num">3</div>
 <p style="font-size:22px;font-weight:bold;color:#ff2e7e">Get ready, my queen... 👑</p>
 </div>
-<!-- 3 HAPPY BIRTHDAY -->
 <div class="card hidden" id="pageBday">
 <div class="balloon">🩸🎈🩸🎈🩸</div>
 <div class="big-bday">HAPPY<br>BIRTHDAY<br>THOURAYA!</div>
@@ -70,7 +66,6 @@ button{background:linear-gradient(90deg,#c8003d,#ff0a5c);color:#fff;border:none;
 <p>Make a wish...</p>
 <button onclick="goCake()">See Your Cake 🎂 ➡️</button>
 </div>
-<!-- 4 CAKE 3 TABA2AT + SHMOU3 3AL CAKE -->
 <div class="card hidden" id="pageCake">
 <div class="balloon">🩸🩸🩸🩸🩸</div>
 <h1>Blow Them All! 🕯️</h1>
@@ -82,16 +77,10 @@ button{background:linear-gradient(90deg,#c8003d,#ff0a5c);color:#fff;border:none;
   <div class="tier tier3"><div class="drip"></div>🎀 💗 🎀 💗 🎀</div>
   <div class="plate"></div>
 </div>
-<div style="text-align:center;">
-  <img src="soura1.jpg" style="width:90%; border-radius:20px; margin:12px 0;">
-  <img src="soura2.jpg" style="width:90%; border-radius:20px; margin:12px 0;">
-  <img src="soura3.jpg" style="width:90%; border-radius:20px; margin:12px 0;">
-</div>
 <button class="blow-btn" id="blowBtn" onclick="blowOne()">Blow the Candle 💨🕯️</button>
 <p id="wish" class="hidden" style="font-size:24px;color:#ff2e7e;font-weight:bold">✨ Your wish will come true! ✨</p>
 <div id="afterBlow" class="hidden"><p>YAYYY! You did it! 🎉</p><button onclick="goPass2()">One Last Surprise 🔒 ➡️</button></div>
 </div>
-<!-- 5 PASSWORD TENE -->
 <div class="card hidden" id="pagePass2">
 <div style="font-size:52px">🔒🩸</div>
 <h1>One More Secret...</h1>
@@ -100,28 +89,32 @@ button{background:linear-gradient(90deg,#c8003d,#ff0a5c);color:#fff;border:none;
 <button onclick="check2()">Open My Message 💌</button>
 <p id="err2" class="hidden" style="color:#ff4d6d">Try again, my queen 👑</p>
 </div>
-<!-- 6 MESSAGE -->
 <div class="card hidden" id="pageMsg">
 <div style="font-size:52px">👑🩸💗</div>
 <h1>You Are My World 🌍</h1>
 <p style="font-size:40px">🎁 🌍 ✨ 🩸💗</p>
-<p style="font-size:18px;color:#ffd6e8;direction:rtl">MY QWEENN🤗❤❤
-ALBIII💫🎀
-3OMRYY✨🌙
-ROUHII❣️🎀
-   Welek 3a2bel el meyyee ya rouhii anna kebret z8ertyy edem 3youni 🥲🥲🥲🥲leekk albii ana lawww add ma kbertyy enty z8ertyyyyy saahhh🤗💫❤lekk abbayyee yaa rouhhii eltelly ma bethebyy lek ya 3omry ma33yyy 8errr mamno33 lezeem a3mell shee manny hadekk la geblek cakee 3ala frezz😔🥲✨❤❤taree555 meeenn hafroo be albii hhaaaa🫣💫🤗ww esemmm meenn bhebb🤗🤗✨yaa albi ana mfakerty youm 3eddyy lek lyoum 3eeddd el malekyyyyy "𝓽𝓱𝓸𝓾𝓻𝓪𝔂𝓪🌙💫"3agabon 3agabonn maa 3agabon ymoutooo ya albi ana entyyy gamell laww sar 3omrek 40 💫🎀❣️❣️ww eza feye ba3teky mn 3omryy ma btefrou22 ba3teky yehh kelloo🤭🫣❤🎀9amaryyy 3eeeddddd meelleeddddaaaa llyoummmm🥳🥳🥳🥳lekkk llaa 3ayshekk ameerraaaa laa 5alekyyy aabbaayyeeee tkouny mabsotaa laww sho ma sarr 
- " HAPPY BIRTHDAY albii ma tensy tetmany🤭❤❤"أحيانًا أحاول أوصف لك مكانتك عندي، لكن أكتشف أن الكلام مهما طال ما يقدر يوصل لك حقيقة شعوري. أنت مو مجرد شخص أحبه، أنت من أجمل الأشياء اللي صارت لي، ومن الأشخاص اللي وجودهم يغير شكل اليوم كله. يمكن ما أقول لك كل مرة قد إيش وجودك يفرق معي، لكن صدقني فيه تفاصيل كثيرة في يومي تذكرني فيك، وفيه أشياء حلوة تصير وأول شخص أتمنى أشاركه إياها هو أنت.
-
-أحب عفويتك، أحب طريقتك بالكلام، أحب حتى أبسط الأشياء اللي تسويها من غير ما تنتبه لها . أحب إنك صرت شخصاً أعرف أن مجرد الحديث معه قادر يغير مزاجي ويخلي يومي ألطف. ما أبيك تحس يوما إنك شخص عادي في حياتي لأنك بالنسبة لي مختلف بطريقة ما تشبه أحد. وجودك له شعور خاص، وكلامك له مكان، وغيابك يخليني أفتقد تفاصيل كنت أعتبرها بسيطة. وأتمنى مهما مر عليك من أيام صعبة، ما تشك للحظة في قيمتك عندي. لا تحتاج تكون مثالي، ولا تحتاج تتصنع السعادة، ولا تخفي تعبك عشان
-
-تبقى جميلاً في عيني. أحبك كما أنت، بكل تفاصيلك، بكل حالاتك، وبكل الأشياء اللي يمكن ما يعرفها عنك أحد.
-
-ولو سألتني وش أتمنى لك؟ أتمنى لك أياما تشبه قلبك، وفرحاً ما ينتهي، وراحة ما يعكرها شيء. وأتمنى أكون دائما من الأشخاص اللي يضيفون لحياتك شيئًا جميلاً، مثل ما أضفت أنت لحياتي أشياء ما أعرف كيف أوصفها.
-
-وأخيرا ، لا تنسى أن فيه قلبا يشوفك بطريقة مختلفة عن الجميع، ويختارك في كل مرة، مو لأنك بلا عيوب، بل لأنك أنت، وهذا بحد ذاته يكفينيXX – VIII – XV – XXI – XVIII – I – XXV – I ❤️</p>
+<p style="font-size:18px;color:#ffd6e8;direction:rtl">MY QWEENN🤗❤❤ ALBIII💫🎀 3OMRYY✨🌙 ROUHII❣️🎀 Welek 3a2bel el meyyee ya rouhii anna kebret z8ertyy edem 3youni 🥲🥲🥲🥲 leekk albii ana lawww add ma kbertyy enty z8ertyyyyy saahhh🤗💫❤ lekk abbayyee yaa rouhhii eltelly ma bethebyy lek ya 3omry ma33yyy 8errr mamno33 lezeem a3mell shee manny hadekk la geblek cakee 3ala frezz😔🥲✨❤❤ taree555 meeenn hafroo be albii hhaaaa🫣💫🤗 ww esemmm meenn bhebb🤗🤗✨ yaa albi ana mfakerty youm 3eddyy lek lyoum 3eeddd el malekyyyyy "𝓽𝓱𝓸𝓾𝓻𝓪𝔂𝓪🌙💫" 3agabon 3agabonn maa 3agabon ymoutooo ya albi ana entyyy gamell laww sar 3omrek 40 💫🎀❣️❣️ ww eza feye ba3teky mn 3omryy ma btefrou22 ba3teky yehh kelloo🤭🫣❤🎀 9amaryyy 3eeeddddd meelleeddddaaaa llyoummmm🥳🥳🥳🥳 lekkk llaa 3ayshekk ameerraaaa laa 5alekyyy aabbaayyeeee tkouny mabsotaa laww sho ma sarr " HAPPY BIRTHDAY albii ma tensy tetmany🤭❤❤" أحيانًا أحاول أوصف لك مكانتك عندي، لكن أكتشف أن الكلام مهما طال ما يقدر يوصل لك حقيقة شعوري. أنت مو مجرد شخص أحبه، أنت من أجمل الأشياء اللي صارت لي، ومن الأشخاص اللي وجودهم يغير شكل اليوم كله. يمكن ما أقول لك كل مرة قد إيش وجودك يفرق معي، لكن صدقني فيه تفاصيل كثيرة في يومي تذكرني فيك، وفيه أشياء حلوة تصير وأول شخص أتمنى أشاركه إياها هو أنت. أحب عفويتك، أحب طريقتك بالكلام، أحب حتى أبسط الأشياء اللي تسويها من غير ما تنتبه لها. أحب إنك صرت شخصاً أعرف أن مجرد الحديث معه قادر يغير مزاجي ويخلي يومي ألطف. ما أبيك تحس يوما إنك شخص عادي في حياتي لأنك بالنسبة لي مختلف بطريقة ما تشبه أحد. وجودك له شعور خاص، وكلامك له مكان، وغيابك يخليني أفتقد تفاصيل كنت أعتبرها بسيطة. وأتمنى مهما مر عليك من أيام صعبة، ما تشك للحظة في قيمتك عندي. لا تحتاج تكون مثالي، ولا تحتاج تتصنع السعادة، ولا تخفي تعبك عشان تبقى جميلاً في عيني. أحبك كما أنت، بكل تفاصيلك، بكل حالاتك، وبكل الأشياء اللي يمكن ما يعرفها عنك أحد. ولو سألتني وش أتمنى لك؟ أتمنى لك أياما تشبه قلبك، وفرحاً ما ينتهي، وراحة ما يعكرها شيء. وأتمنى أكون دائما من الأشخاص اللي يضيفون لحياتك شيئًا جميلاً، مثل ما أضفت أنت لحياتي أشياء ما أعرف كيف أوصفها. وأخيرا ، لا تنسى أن فيه قلبا يشوفك بطريقة مختلفة عن الجميع، ويختارك في كل مرة، مو لأنك بلا عيوب، بل لأنك أنت، وهذا بحد ذاته يكفيني XX – VIII – XV – XXI – XVIII – I – XXV – I ❤️</p>
 <p style="font-size:30px">🩸💗🩸💗🩸</p>
 <p style="color:#ffb3cd">I love you, always.<br><b style="color:#ff2e7e">- Siraj</b></p>
-<button onclick="backToCake()">⬅️ Back to Cake</button>
+<button onclick="goPhotos()">Shouf Sowarna 📸 ➡️</button>
+<button onclick="backToCake()" style="background:#333 !important;box-shadow:none">⬅️ Back to Cake</button>
+</div>
+<div class="card hidden" id="pagePhotos">
+<div style="font-size:52px">📸💗</div>
+<h1>Our Memories 📸</h1>
+<p>Kabse wara kabse... hek l 7ob byekbar 🥹</p>
+<img src="soura1.jpg" class="photo">
+<img src="soura2.jpg" class="photo">
+<img src="soura3.jpg" class="photo">
+<button onclick="goReasons()">20 Reasons Why I Love You 💖 ➡️</button>
+</div>
+<div class="card hidden" id="pageReasons">
+<div style="font-size:52px">💖</div>
+<h1 style="font-size:28px">20 Reasons Why I Love You 💖</h1>
+<p id="reasonText" style="font-size:20px;color:#ffd6e8;min-height:80px;font-weight:bold">Kabse 3al kabse la tshoufe awal sabab 🥹👇</p>
+<button onclick="nextReason()" id="reasonBtn">Next Reason 💕 ➡️</button>
+<p id="counter" style="color:#ff7aa8;margin-top:10px">0 / 20</p>
+<p style="margin-top:15px">I love you, always. ❤️<br><b style="color:#ff2e7e">- Siraj</b></p>
 </div>
 <script>
 var candles=[];var candlesLeft=5;
@@ -135,27 +128,12 @@ function buildCandles(){var row=document.getElementById('candlesRow');if(row.que
 function blowOne(){var stillOn=candles.filter(c=>!c.classList.contains('off'));if(stillOn.length===0)return;stillOn[0].classList.add('off');candlesLeft--;document.getElementById('leftCount').innerText=candlesLeft+' candles left';if(candlesLeft===0){document.getElementById('blowBtn').innerText='All Blown! 🎉';document.getElementById('wish').classList.remove('hidden');document.getElementById('afterBlow').classList.remove('hidden');startConfetti();}else{document.getElementById('blowBtn').innerText='Blow the Candle 💨 - '+candlesLeft+' left!';}}
 function goPass2(){document.getElementById('pageCake').classList.add('hidden');document.getElementById('pagePass2').classList.remove('hidden');}
 function backToCake(){document.getElementById('pageMsg').classList.add('hidden');document.getElementById('pageCake').classList.remove('hidden');}
+function goPhotos(){document.getElementById('pageMsg').classList.add('hidden');document.getElementById('pagePhotos').classList.remove('hidden');window.scrollTo(0,0);}
+function goReasons(){document.getElementById('pagePhotos').classList.add('hidden');document.getElementById('pageReasons').classList.remove('hidden');window.scrollTo(0,0);}
 function startHearts(){setInterval(function(){var e=document.createElement('div');e.className='float-el';e.innerText=['🩸','💗','❤️','✨','🌹'][Math.floor(Math.random()*5)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(20+Math.random()*28)+'px';e.style.animationDuration=(3+Math.random()*2)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),5000);},400);}
 function startConfetti(){var colors=['🩸','💗','❤️','✨','🌹','⭐','🎉'];for(var i=0;i<90;i++){(function(i){setTimeout(function(){var e=document.createElement('div');e.className='confetti-el';e.innerText=colors[Math.floor(Math.random()*colors.length)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(18+Math.random()*22)+'px';e.style.animationDuration=(2+Math.random()*2)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4000);},i*25);})(i);}}
 document.getElementById('p1').addEventListener('keydown',function(e){if(e.key==='Enter'){check1();}});
 document.getElementById('p2').addEventListener('keydown',function(e){if(e.key==='Enter'){check2();}});
-</script>
-<!-- REASONS - B A5ER L SAF7A BA3D L MESSAGE -->
-
-<section style="text-align:center; padding:30px 20px;">
-  <h2 style="color:#ff0a5c;">20 Reasons Why I Love You 💖</h2>
-  
-  <p id="reasonText" style="font-size:20px; color:#333; min-height:60px; font-weight:bold;">
-    Kabse 3al kabse la tshoufe awal sabab 🥹👇
-  </p>
-
-  <button onclick="nextReason()" style="background:#ff0a5c; color:white; border:none; padding:12px 25px; border-radius:25px; font-size:18px; cursor:pointer;">
-    Next Reason 💕 ➡️
-  </button>
-  <p id="counter" style="color:#999; margin-top:10px;">0 / 20</p>
-</section>
-
-<script>
 let reasons = [
   "1. Your smile 😊💖 - bas tbetesme, albe byed7ak ma3ik w bensa kell l denye ✨",
   "2. Your kindness 🥰 - albik 7anoun w tayyeb, bte7ebbe men kell albik w ma fi metlik 💕",
@@ -178,20 +156,16 @@ let reasons = [
   "19. Your beautiful soul 😇💖 - rou7ik 7elwe w ndife, ma fi 7ada metlik b kell l denye",
   "20. Last but not least... 💍❤️ - I love you forever, and my heart opens its doors to you 🥹💖"
 ];
-
-let i = 0;
-let colors = ["#ff0a5c","#ff6b00","#e91e63","#9c27b0","#3f51b5","#009688"];
-
+let ri = 0;
+let rcolors = ["#ff2e7e","#ff7aa8","#ffd6e8","#ff5c8a","#ffb3cd","#ffffff"];
 function nextReason() {
-  if (i < reasons.length) {
+  if (ri < reasons.length) {
     let el = document.getElementById("reasonText");
-    el.innerText = reasons[i];
-    el.style.color = colors[i % colors.length];
-    i++;
-    document.getElementById("counter").innerText = i + " / 20";
-    if (i === reasons.length) {
-      document.querySelector("button").innerText = "Khalas... I Love You ❤️";
-    }
+    el.innerText = reasons[ri];
+    el.style.color = rcolors[ri % rcolors.length];
+    ri++;
+    document.getElementById("counter").innerText = ri + " / 20";
+    if (ri === reasons.length) { document.getElementById("reasonBtn").innerText = "Khalas... I Love You ❤️"; }
   }
 }
 </script>

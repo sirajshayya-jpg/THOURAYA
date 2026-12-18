@@ -42,7 +42,10 @@ button{background:linear-gradient(90deg,#c8003d,#ff0a5c);color:#fff;border:none;
 .confetti-el{position:fixed;top:-20px;pointer-events:none;z-index:20;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
 .photo{width:100%;border-radius:20px;margin:12px 0;display:block}
-/* ZEDNE BASS HAYDA L JUZ2 - L BOX */
+/* JAR STYLE Jdid */
+.jar{font-size:110px;cursor:pointer;transition:.2s;animation:float 2s infinite;display:inline-block}
+.jar:active{transform:scale(1.1)}
+.jar-paper{background:#fff;color:#4a0012;border-radius:14px;padding:16px;margin:14px 0;font-size:18px;font-weight:bold;line-height:1.5;min-height:70px;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 15px rgba(0,0,0,.3)}
 #loveGate{position:fixed;inset:0;background:linear-gradient(180deg,#1a0008,#4a0012,#8b0020);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
 #loveGate .gate-card{background:linear-gradient(180deg,#2b000e,#4a0018);border:2px solid #ff0a5c;border-radius:28px;padding:28px 18px;width:100%;max-width:380px;text-align:center;box-shadow:0 0 40px rgba(255,10,92,.6);position:relative;min-height:260px;overflow:hidden}
 #loveGate h1{font-size:28px}
@@ -52,7 +55,6 @@ button{background:linear-gradient(90deg,#c8003d,#ff0a5c);color:#fff;border:none;
 </style>
 </head>
 <body>
-<!-- ZEDNE BASS HAYDA L BOX - ABEL KEL SHI -->
 <div id="loveGate">
   <div class="gate-card">
     <div style="font-size:52px">🩸💗</div>
@@ -126,11 +128,24 @@ button{background:linear-gradient(90deg,#c8003d,#ff0a5c);color:#fff;border:none;
 <img src="soura1.jpg" class="photo">
 <img src="soura2.jpg" class="photo">
 <img src="soura3.jpg" class="photo">
-<button onclick="goReasons()">20 Reasons Why I Love You 💖 ➡️</button>
+<button onclick="goJar()">100 Reasons Jar 🫙💖 ➡️</button>
 </div>
+
+<!-- JAR ABEL L REASONS -->
+<div class="card hidden" id="pageJar">
+<div style="font-size:52px">🫙💗</div>
+<h1 style="font-size:28px">100 Reasons Jar 🫙💖</h1>
+<p>Kabse 3al martaben la tes7abe war2a 🥹👇</p>
+<div class="jar" onclick="pickFromJar()">🫙</div>
+<div id="jarPaper" class="jar-paper">Kabse 3al Jar la tshoufe awal sabab... 💌</div>
+<p id="jarCounter" style="color:#ff7aa8">0 / 20</p>
+<button onclick="pickFromJar()">Es7abe War2a 💌</button>
+<button onclick="goReasons()" style="background:#333 !important;box-shadow:none">Ro7e 3al Reasons ➡️</button>
+</div>
+
 <div class="card hidden" id="pageReasons">
 <div style="font-size:52px">💖</div>
-<h1 style="font-size:28px">20 Reasons Why I Love You 💖</h1>
+<h1 style="font-size:28px">Reasons Why I Love You 💖</h1>
 <p id="reasonText" style="font-size:20px;color:#ffd6e8;min-height:80px;font-weight:bold">Kabse 3al kabse la tshoufe awal sabab 🥹👇</p>
 <button onclick="nextReason()" id="reasonBtn">Next Reason 💕 ➡️</button>
 <p id="counter" style="color:#ff7aa8;margin-top:10px">0 / 20</p>
@@ -149,34 +164,36 @@ function blowOne(){var stillOn=candles.filter(c=>!c.classList.contains('off'));i
 function goPass2(){document.getElementById('pageCake').classList.add('hidden');document.getElementById('pagePass2').classList.remove('hidden');}
 function backToCake(){document.getElementById('pageMsg').classList.add('hidden');document.getElementById('pageCake').classList.remove('hidden');}
 function goPhotos(){document.getElementById('pageMsg').classList.add('hidden');document.getElementById('pagePhotos').classList.remove('hidden');window.scrollTo(0,0);}
-function goReasons(){document.getElementById('pagePhotos').classList.add('hidden');document.getElementById('pageReasons').classList.remove('hidden');window.scrollTo(0,0);}
+function goJar(){document.getElementById('pagePhotos').classList.add('hidden');document.getElementById('pageJar').classList.remove('hidden');window.scrollTo(0,0);}
+function goReasons(){document.getElementById('pageJar').classList.add('hidden');document.getElementById('pageReasons').classList.remove('hidden');window.scrollTo(0,0);}
 function startHearts(){setInterval(function(){var e=document.createElement('div');e.className='float-el';e.innerText=['🩸','💗','❤️','✨','🌹'][Math.floor(Math.random()*5)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(20+Math.random()*28)+'px';e.style.animationDuration=(3+Math.random()*2)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),5000);},400);}
 function startConfetti(){var colors=['🩸','💗','❤️','✨','🌹','⭐','🎉'];for(var i=0;i<90;i++){(function(i){setTimeout(function(){var e=document.createElement('div');e.className='confetti-el';e.innerText=colors[Math.floor(Math.random()*colors.length)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(18+Math.random()*22)+'px';e.style.animationDuration=(2+Math.random()*2)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4000);},i*25);})(i);}}
 document.getElementById('p1').addEventListener('keydown',function(e){if(e.key==='Enter'){check1();}});
 document.getElementById('p2').addEventListener('keydown',function(e){if(e.key==='Enter'){check2();}});
 let reasons = [
-  "1. Your smile 😊💖 - bas tbetesme, albe byed7ak ma3ik w bensa kell l denye ✨",
-  "2. Your kindness 🥰 - albik 7anoun w tayyeb, bte7ebbe men kell albik w ma fi metlik 💕",
-  "3. Your laugh 😂❤️ - de7ktik a7la mousi2a, btemle l denye farah 🎶",
-  "4. You make me a better person 🌟 - ma3ik b7ess 7ale a7san, w bade sir a7san kermelik 💪",
-  "5. Home is wherever you are 🏠❤️ - wen ma tkoune, b7ess b aman w b dafa, ente bayte",
-  "6. Your eyes 👀💖 - 3younik fihon 7anan w 7ob, ma fiye shil 3youne 3annik",
-  "7. Your voice 🎤💗 - sotik biraayye7ne, law te7ke kell l nhar ma bmall mennik 🥹",
-  "8. You believe in me 🙏❤️ - hatta wa2et ana bd3af, ente bte2oulile kermely, w heik b2oum🥹❤",
-  "9. Every day with you feels like my favorite day ☀️🥰 - kell yom ma3ik b7esso youm mn ayemm hayet ma fe mena🙈❤❤",
-  "10. enty albi w kel hayety keefff beterkek haaa ana many metlon ana bhebek ww bady dally hadyy kmly la dhouf helmek heda rah ye2telni (17/12)yala kamlyy ba3den bahedlek🤭😂bmout feky🙈❤❤❤",
-  "11. Your ambition 🔥✨ - bte7lame b 7ob w bteshteghle b albik, w ana fakhor fik ktir🥹🫂",
-  "12. You make even boring days fun 🎉😍 - hatta l wa2et l fade, ma3ik bseer ahla wa2et",
-  "13. Your heart ❤️‍🩹💕 - albik 7anoun w biwsa3 l kell, w ana lwaheed 3ayesh fi sme3ty?😂🙈❤❤ ",
-  "14. I love the way you get excited about small things 🥹✨ - 7amesik l zghir byekhod albe",
-  "15. Enty 💎❤️ - enty l sabab, enty kell l reasons, enty kell shi",
-  "16. You are my home, my peace, and my favorite person 🏠🕊️💖 - ente saleme, w ra7te, w a7la 7ada b hayete",
-  "17. Your support 🤝💪❤️ - wa2et bet3ab, ente l albii l ma fe 8erek fe, ente li btew2afe 7adde bala ma oul🥹🥺💫❤❤",
-  "18. Your presence 🌹✨ - bas tkoune 7adde, kell shi bseer ahwan w adfa w a7la",
-  "19. Your beautiful soul 😇💖 - rou7ik 7elwe w ndife, ma fi 7ada metlik b kell l denye",
-  "20. Last but not least... 🫂❤️ - I love you forever, and my heart opens its doors to you onliii 🥹💖"
+  "Your smile 😊💖 - bas tbetesme, albe byed7ak ma3ik w bensa kell l denye ✨",
+  "Your kindness 🥰 - albik 7anoun w tayyeb, bte7ebbe men kell albik w ma fi metlik 💕",
+  "Your laugh 😂❤️ - de7ktik a7la mousi2a, btemle l denye farah 🎶",
+  "You make me a better person 🌟 - ma3ik b7ess 7ale a7san, w bade sir a7san kermelik 💪",
+  "Home is wherever you are 🏠❤️ - wen ma tkoune, b7ess b aman w b dafa, ente bayte",
+  "Your eyes 👀💖 - 3younik fihon 7anan w 7ob, ma fiye shil 3youne 3annik",
+  "Your voice 🎤💗 - sotik biraayye7ne, law te7ke kell l nhar ma bmall mennik 🥹",
+  "You believe in me 🙏❤️ - hatta wa2et ana bd3af, ente bte2oulile kermely, w heik b2oum🥹❤",
+  "Every day with you feels like my favorite day ☀️🥰 - kell yom ma3ik b7esso youm mn ayemm hayet ma fe mena🙈❤❤",
+  "enty albi w kel hayety keefff beterkek haaa ana many metlon ana bhebek ww bady dally hadyy kmly la dhouf helmek heda rah ye2telni (17/12)yala kamlyy ba3den bahedlek🤭😂bmout feky🙈❤❤❤",
+  "Your ambition 🔥✨ - bte7lame b 7ob w bteshteghle b albik, w ana fakhor fik ktir🥹🫂",
+  "You make even boring days fun 🎉😍 - hatta l wa2et l fade, ma3ik bseer ahla wa2et",
+  "Your heart ❤️‍🩹💕 - albik 7anoun w biwsa3 l kell, w ana lwaheed 3ayesh fi sme3ty?😂🙈❤❤ ",
+  "I love the way you get excited about small things 🥹✨ - 7amesik l zghir byekhod albe",
+  "Enty 💎❤️ - enty l sabab, enty kell l reasons, enty kell shi",
+  "You are my home, my peace, and my favorite person 🏠🕊️💖 - ente saleme, w ra7te, w a7la 7ada b hayete",
+  "Your support 🤝💪❤️ - wa2et bet3ab, ente l albii l ma fe 8erek fe, ente li btew2afe 7adde bala ma oul🥹🥺💫❤❤",
+  "Your presence 🌹✨ - bas tkoune 7adde, kell shi bseer ahwan w adfa w a7la",
+  "Your beautiful soul 😇💖 - rou7ik 7elwe w ndife, ma fi 7ada metlik b kell l denye",
+  "Last but not least... 🫂❤️ - I love you forever, and my heart opens its doors to you onliii 🥹💖"
 ];
 let ri = 0;
+let ji = 0;
 let rcolors = ["#ff2e7e","#ff7aa8","#ffd6e8","#ff5c8a","#ffb3cd","#ffffff"];
 function nextReason() {
   if (ri < reasons.length) {
@@ -188,7 +205,16 @@ function nextReason() {
     if (ri === reasons.length) { document.getElementById("reasonBtn").innerText = "Khalas... I Love You ❤️"; }
   }
 }
-// ZEDNE BASS HAYDA - L BOX BYE7ROB
+function pickFromJar(){
+  if(ji < reasons.length){
+    document.getElementById("jarPaper").innerText = reasons[ji];
+    ji++;
+    document.getElementById("jarCounter").innerText = ji + " / 20";
+    if(ji === reasons.length){ document.getElementById("jarPaper").innerText += " - Khalas l Jar! 💖"; }
+  } else {
+    document.getElementById("jarPaper").innerText = "Khalas l Jar! Kabse Ro7e 3al Reasons ➡️";
+  }
+}
 var noGate = document.getElementById('noGate');
 var tries = 0;
 function moveNo(){
@@ -199,7 +225,6 @@ function moveNo(){
   var y = Math.random()*60;
   noGate.style.right = x + '%';
   noGate.style.top = y + 'px';
-  // Ba3ed 3 marat, eza badda tekbos Ma 7ada 3anjad, mnkhaliya tekbso w mn7tarema khiyara
   if(tries >= 4){
     noGate.innerText = "Ok, Ma 7ada 🥲";
     noGate.onclick = function(){ document.getElementById('gateMsg').innerText = "Ok, mne7tarem khiyarik. Eza ghayyarte ra2yik, kabse Siraj ❤️"; };

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -42,9 +43,16 @@ button{background:linear-gradient(90deg,#c8003d,#ff0a5c);color:#fff;border:none;
 .confetti-el{position:fixed;top:-20px;pointer-events:none;z-index:20;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
 .photo{width:100%;border-radius:20px;margin:12px 0;display:block}
-.jar{font-size:110px;cursor:pointer;transition:.2s;animation:float 2s infinite;display:inline-block}
-.jar:active{transform:scale(1.1)}
-.jar-paper{background:#fff;color:#4a0012;border-radius:14px;padding:16px;margin:14px 0;font-size:18px;font-weight:bold;line-height:1.5;min-height:70px;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 15px rgba(0,0,0,.3)}
+
+/* NEW JAR PAGE */
+.jar-icon{font-size:100px;margin:15px auto;animation:jarFloat 2s infinite ease-in-out}
+@keyframes jarFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.jar-box{background:linear-gradient(180deg,#650027,#390014);border:2px solid #ff7aa8;border-radius:22px;padding:22px 15px;margin:20px 0;box-shadow:0 0 25px rgba(255,10,92,.35);min-height:150px;display:flex;align-items:center;justify-content:center}
+.jar-reason{font-size:20px;font-weight:bold;color:#ffd6e8;line-height:1.7;direction:ltr;overflow-wrap:anywhere}
+.jar-counter{font-size:17px;color:#ff7aa8;font-weight:bold;margin-top:12px}
+.jar-small{font-size:14px;color:#ffb3cd}
+.jar-title{font-size:28px!important}
+
 #loveGate{position:fixed;inset:0;background:linear-gradient(180deg,#1a0008,#4a0012,#8b0020);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
 #loveGate .gate-card{background:linear-gradient(180deg,#2b000e,#4a0018);border:2px solid #ff0a5c;border-radius:28px;padding:28px 18px;width:100%;max-width:380px;text-align:center;box-shadow:0 0 40px rgba(255,10,92,.6);position:relative;min-height:260px;overflow:hidden}
 #loveGate h1{font-size:28px}
@@ -66,6 +74,7 @@ button{background:linear-gradient(90deg,#c8003d,#ff0a5c);color:#fff;border:none;
     <p id="gateMsg" style="font-size:14px;min-height:20px"></p>
   </div>
 </div>
+
 <div class="card" id="page1">
 <div style="font-size:52px">🩸💗</div>
 <h1>Welcome, Thouraya!</h1>
@@ -75,11 +84,13 @@ button{background:linear-gradient(90deg,#c8003d,#ff0a5c);color:#fff;border:none;
 <button onclick="check1()">Enter 🩸</button>
 <p id="err" class="hidden" style="color:#ff4d6d">Try again, my queen 👑</p>
 </div>
+
 <div class="card hidden" id="pageCount">
 <div class="balloon">🩸💗🩸</div>
 <div id="countNum" class="big-num">3</div>
 <p style="font-size:22px;font-weight:bold;color:#ff2e7e">Get ready, my queen... 👑</p>
 </div>
+
 <div class="card hidden" id="pageBday">
 <div class="balloon">🩸🎈🩸🎈🩸</div>
 <div class="big-bday">HAPPY<br>BIRTHDAY<br>THOURAYA!</div>
@@ -87,6 +98,7 @@ button{background:linear-gradient(90deg,#c8003d,#ff0a5c);color:#fff;border:none;
 <p>Make a wish...</p>
 <button onclick="goCake()">See Your Cake 🎂 ➡️</button>
 </div>
+
 <div class="card hidden" id="pageCake">
 <div class="balloon">🩸🩸🩸🩸🩸</div>
 <h1>Blow Them All! 🕯️</h1>
@@ -102,6 +114,7 @@ button{background:linear-gradient(90deg,#c8003d,#ff0a5c);color:#fff;border:none;
 <p id="wish" class="hidden" style="font-size:24px;color:#ff2e7e;font-weight:bold">✨ Your wish will come true! ✨</p>
 <div id="afterBlow" class="hidden"><p>YAYYY! You did it! 🎉</p><button onclick="goPass2()">One Last Surprise 🔒 ➡️</button></div>
 </div>
+
 <div class="card hidden" id="pagePass2">
 <div style="font-size:52px">🔒🩸</div>
 <h1>One More Secret...</h1>
@@ -110,35 +123,46 @@ button{background:linear-gradient(90deg,#c8003d,#ff0a5c);color:#fff;border:none;
 <button onclick="check2()">Open My Message 💌</button>
 <p id="err2" class="hidden" style="color:#ff4d6d">Try again, my queen 👑</p>
 </div>
+
 <div class="card hidden" id="pageMsg">
 <div style="font-size:52px">👑🩸💗</div>
 <h1>You Are My World 🌍</h1>
 <p style="font-size:40px">🎁 🌍 ✨ 🩸💗</p>
-<p style="font-size:18px;color:#ffd6e8;direction:rtl">MY QWEENN🤗❤❤ ALBIII💫🎀 3OMRYY✨🌙 ROUHII❣️🎀 Welek 3a2bel el meyyee ya rouhii anna kebret z8ertyy edem 3youni 🥲🥲🥲🥲 leekk albii ana lawww add ma kbertyy enty z8ertyyyyy saahhh🤗💫❤ lekk abbayyee yaa rouhhii eltelly ma bethebyy lek ya 3omry ma33yyy 8errr mamno33 lezeem a3mell shee manny hadekk la geblek cakee 3ala frezz😔🥲✨❤❤ taree555 meeenn hafroo be albii hhaaaa🫣💫🤗 ww esemmm meenn bhebb🤗🤗✨ yaa albi ana mfakerty youm 3eddyy lek lyoum 3eeddd el malekyyyyy "𝓽𝓱𝓸𝓾𝓻𝓪𝔂𝓪🌙💫" 3agabon 3agabonn maa 3agabon ymoutooo ya albi ana entyyy gamell laww sar 3omrek 40 💫🎀❣️❣️ ww eza feye ba3teky mn 3omryy ma btefrou22 ba3teky yehh kelloo🤭🫣❤🎀 9amaryyy 3eeeddddd meelleeddddaaaa llyoummmm🥳🥳🥳🥳 lekkk llaa 3ayshekk ameerraaaa laa 5alekyyy aabbaayyeeee tkouny mabsotaa laww sho ma sarr " HAPPY BIRTHDAY albii ma tensy tetmany🤭❤❤" مو مجرد كلام أنا فعلا مستعد اضحي بكل شي عشانك ومستعد اخسر الدنيا كلها ولا أخسرك انتي لأنك بنسبه لي مو جزء من حياتي انتي حياتي كلها وكل شي فيني لك قلبي وروحي وعمري ولو خيروني بينك وبين الدنيا كلها اختارك بدون تفكير لان وجودك يغنيني عن كل شي وبدونك ما تسوى الدنيا احبك لأنك راحتي ولأنك الشعور اللي يخليني أنسى كل شيء وابتسم بدون سبب لان وجودك يغير المزاج وينسيني التعب احبك لأنك اختصار سعادتي احبك🥹🫂🫂❤❤❤❤❤anaa be hayettyyyyyy maa beterkeekk laawww ye2etlonnyyy maa betrkek enty nossy el tenny geze22 meny serty enty kell rouhi w 3omryyy entyyy sha5syy be hayetyy she maa fee mennoo w allah yeshhadd eza bfakerr et5ala 3anekk🥺🙈❤❤❤❤❤ XX – VIII – XV – XXI – XVIII – I – XXV – I ❤️</p>
+<p style="font-size:18px;color:#ffd6e8;direction:rtl">MY QWEENN🤗❤❤ ALBIII💫🎀 3OMRYY✨🌙 ROUHII❣️🎀 Welek 3a2bel el meyyee ya rouhii anna kebret z8ertyy edem 3youni 🥲🥲🥲🥲 leekk albii ana lawww add ma kbertyy enty z8ertyyyyy saahhh🤗💫❤ lekk abbayyee yaa rouhhii eltelly ma bethebyy lek ya 3omry ma33yyy 8errr mamno33 lezeem a3mell shee manny hadekk la geblek cakee 3ala frezz😔🥲✨❤❤ taree555 meeenn hafroo be albii hhaaaa🫣💫🤗 ww esemmm meenn bhebb🤗🤗✨ yaa albi ana mfakerty youm 3eddyy lek lyoum 3eeddd el malekyyyyy "𝓽𝓱𝓸𝓾𝓻𝓪𝔂𝓪🌙💫" 3agabon 3agabonn maa 3agabon ymoutooo ya albi ana entyyy gamell laww sar 3omrek 40 💫🎀❣️❣️ ww eza feye ba3teky mn 3omryy ma btefrou22 ba3teky yehh kelloo🤭🫣❤🎀 9amaryyy 3eeeddddd meelleeddddaaaa llyoummmm🥳🥳🥳🥳 lekkk llaa 3ayshekk ameerraaaa laa 5alekyyy aabbaayyeeee tkouny mabsotaa laww sho ma sarr " HAPPY BIRTHDAY albii ma tensy tetmany🤭❤❤" مو مجرد كلام أنا فعلا مستعد اضحي بكل شي عشانك ومستعد اخسر الدنيا كلها ولا أخسرك انتي لأنك بنسبه لي مو جزء من حياتي انتي حياتي كلها وكل شي فيني لك قلبي وروحي وعمري ولو خيروني بينك وبين الدنيا كلها اختارك بدون تفكير لان وجودك يغنيني عن كل شي وبدونك ما تسوى الدنيا احبك لأنك راحتي ولأنك الشعور اللي يخليني أنسى كل شيء وابتسم بدون سبب لان وجودك يغير المزاج وينسيني التعب احبك لأنك اختصار سعادتي احبك🥹🫂🫂❤❤❤❤❤anaa be hayettyyyyyy maa beterkeekk laawww ye2etlonnyyy maa betrkek enty nossy el tenny geze22 meny serty enty kell rouhi w 3omryyy entyyy sha5syy be hayetyy she maa fee mennoo w allah yeshhadd eza bfakerr et5ala 3anekk🥺🙈❤❤❤❤ XX – VIII – XV – XXI – XVIII – I – XXV – I ❤️</p>
 <p style="font-size:30px">🩸💗🩸💗🩸</p>
 <p style="color:#ffb3cd">I love you, always.<br><b style="color:#ff2e7e">- Siraj</b></p>
 <button onclick="goPhotos()">photos ya amarr ➡️</button>
 <button onclick="backToCake()" style="background:#333 !important;box-shadow:none">⬅️ Back to Cake</button>
 </div>
+
 <div class="card hidden" id="pagePhotos">
 <div style="font-size:52px">📸💗</div>
-<h1>999aammarrryyyyy🙈😂❤❤❤</h1>
+<h1>999aammarrryyyyy🙈😂❤❤</h1>
 <p>3a2bel el meye ya nour 3youni y5alely manzarek w shaklek ma beterkek law la e5er hayety🫂❤🥹</p>
 <img src="soura1.jpg" class="photo">
 <img src="soura2.jpg" class="photo">
 <img src="soura3.jpg" class="photo">
-<button onclick="goJar()">100 Reasons Jar 🫙💖 ➡️</button>
+<p style="font-size:18px;color:#ffd6e8">A little surprise is waiting for you... 🫙💗</p>
+<button onclick="goJar()">Continue to Jar 💗 ➡️</button>
 </div>
+
+<!-- NEW JAR PAGE: AFTER PHOTOS, BEFORE ORIGINAL REASONS -->
 <div class="card hidden" id="pageJar">
-<div style="font-size:52px">🫙💗</div>
-<h1 style="font-size:28px">100 Reasons Jar 🫙💖</h1>
-<p>Kabse 3al martaben la tes7abe war2a 🥹👇</p>
-<div class="jar" onclick="pickFromJar()">🫙</div>
-<div id="jarPaper" class="jar-paper">Kabse 3al Jar la tshoufe awal war2a... 💌</div>
-<p id="jarCounter" style="color:#ff7aa8">0 / 100</p>
-<button onclick="pickFromJar()">Es7abe War2a 💌</button>
-<button onclick="goReasons()" style="background:#333 !important;box-shadow:none">Ro7e 3al Reasons ➡️</button>
+<div style="font-size:52px">👑🩸💗</div>
+<h1 class="jar-title">100 Reasons Why You're Special 🫙</h1>
+<p>100 reasons, just for my queen Thouraya 👑</p>
+<div class="jar-icon">🫙</div>
+<p class="jar-small">Kabse 3al kabse la tshoufe kel sabab... 🥹💗</p>
+<div class="jar-box">
+<p class="jar-reason" id="jarReasonText">Your 100 reasons are waiting inside... 💌</p>
 </div>
+<button id="jarBtn" onclick="nextJarReason()">Open a Reason 💗 ➡️</button>
+<p class="jar-counter" id="jarCounter">0 / 100</p>
+<p style="margin-top:18px">Made with love, for Thouraya ❤️</p>
+<button id="toReasonsBtn" class="hidden" onclick="goReasons()">Continue to 20 Reasons 💖 ➡️</button>
+</div>
+
+<!-- ORIGINAL 20 REASONS PAGE - LEFT AS IT WAS -->
 <div class="card hidden" id="pageReasons">
 <div style="font-size:52px">💖</div>
 <h1 style="font-size:28px">20 Reasons Why I Love You 💖</h1>
@@ -147,6 +171,7 @@ button{background:linear-gradient(90deg,#c8003d,#ff0a5c);color:#fff;border:none;
 <p id="counter" style="color:#ff7aa8;margin-top:10px">0 / 20</p>
 <p style="margin-top:15px">I love you, always. ❤️<br><b style="color:#ff2e7e">- Siraj</b></p>
 </div>
+
 <script>
 var candles=[];var candlesLeft=5;
 function norm(s){return s.toLowerCase().trim().replace(/’/g,"'").replace(/\s+/g," ").replace(/i’m/g,"i'm");}
@@ -160,33 +185,169 @@ function blowOne(){var stillOn=candles.filter(c=>!c.classList.contains('off'));i
 function goPass2(){document.getElementById('pageCake').classList.add('hidden');document.getElementById('pagePass2').classList.remove('hidden');}
 function backToCake(){document.getElementById('pageMsg').classList.add('hidden');document.getElementById('pageCake').classList.remove('hidden');}
 function goPhotos(){document.getElementById('pageMsg').classList.add('hidden');document.getElementById('pagePhotos').classList.remove('hidden');window.scrollTo(0,0);}
-function goJar(){document.getElementById('pagePhotos').classList.add('hidden');document.getElementById('pageJar').classList.remove('hidden');window.scrollTo(0,0);}
-function goReasons(){document.getElementById('pageJar').classList.add('hidden');document.getElementById('pageReasons').classList.remove('hidden');window.scrollTo(0,0);}
+
+/* NEW JAR NAVIGATION */
+function goJar(){
+document.getElementById('pagePhotos').classList.add('hidden');
+document.getElementById('pageJar').classList.remove('hidden');
+window.scrollTo(0,0);
+}
+
+/* THE 100 REASONS */
+var jarReasons = [
+"1. De7kta bte5alline ensa kell hamme",
+"2. 3youna fihon 7anan ma fi menno",
+"3. Sota birayye7ne aktar men ayya ghennye",
+"4. Lamma t7kine b7ess l denye betwa2af",
+"5. Hiye l sabab lli bfi2 3asheno mabsoot",
+"6. Ma3a ma b7ess b wa7de abadan",
+"7. Betfhamne men nazra, bala ma e7ke",
+"8. Albi byed2o2 asra3 lamma esma yiji",
+"9. Hiye l aman b hayete",
+"10. Lamma bkoon ta3ben, hiye ra7te",
+"11. De7kta a7la men l 3eed",
+"12. Hiye l awalan w l a5eran b kell shi",
+"13. Bte5alline 7ebb 7ale aktar",
+"14. Ma3a kell yom b7esso 3eed",
+"15. Hiye l bint lli ma fi metla",
+"16. Lamma tez3al, albe byewja3ne aktar menna",
+"17. Hiye l 7elwe, w l taybe, w l 7anoune",
+"18. Bet5alline ed7ak 7atta w ana mdeya2",
+"19. Esma la7alo bye5alline ebtissem",
+"20. Hiye l 7elm lli sar 7a2i2a",
+"21. Ma fi yom 7elo bala ma tkoun fiyo",
+"22. Hiye l nour b 3atmet hayete",
+"23. Kelmita bte2dar tgayyer yomik",
+"24. Hiye l sadika, w l 7abibe, w kell shi",
+"25. Lamma tghanni, b7ess l denye betzahr",
+"26. Hiye l bent lli btemna 3omre kello ma3a",
+"27. 3anda alb akbar men l denye",
+"28. Bet5af 3layye aktar men 7ala",
+"29. Lamma tbetesem, l denye kellaha btet7assan",
+"30. Hiye l sabab lli b5alline et7assan",
+"31. Ma3a, 7atta l wa2et l fadi bseer 7elo",
+"32. Hiye l 7ada l wa7id lli b2dar koun 7ale ma3o",
+"33. Bet3alleme shou ya3ne 7ob 7a2i2i",
+"34. Hiye l amire lli ma fi metla",
+"35. Lamma te7kine, bensa l wa2et",
+"36. Hiye l 7ada lli b7ess inno la2ayto ba3ed t3ab",
+"37. De7kta daw2a",
+"38. Hiye l farah lli ma byentehe",
+"39. Bet3ref tdayye2ne w trabbine b nafes l wa2et 😂",
+"40. Hiye l malake b hayete",
+"41. Ma b7ess l wa2et lamma koun ma3a",
+"42. Hiye l 7ada lli bkhaf e5sro aktar men ayya shi",
+"43. Albi byerja3 la 3anda, wen ma roo7",
+"44. Hiye l 7anane kelllo",
+"45. Lamma t7kine 3an 7elma, b7ebb e7lama ma3a",
+"46. Hiye l sabab lli b5alline 7ebb December",
+"47. Ma fi 7ada bye5od ma7alla b albe",
+"48. Hiye l 2owwe lamma koun da3if",
+"49. Bet5alline 7ess inno ana 5as",
+"50. Hiye l 7ob lli ma kenet seddo 2abel",
+"51. Lamma t5af, bade koun ana aman-a",
+"52. Hiye l bent lli bte7la kell ma tekbar",
+"53. Souret-a la7ala btedfi l alb",
+"54. Hiye l 7ada lli b7ebb a5baro kell shi awwal wa7ad",
+"55. Bet5alline 7ess inno l denye ba3da b5eir",
+"56. Hiye l 7elwe b kell 7aleta, za3lane, mabsoota, na3sane",
+"57. Lamma tde7ak, b7ess inno 3am yejine 3eed",
+"58. Hiye l 7ada lli b7ess ma3o inno l bet w l 3ayle",
+"59. Bte3ref kif trawwi2ne b kelme",
+"60. Hiye l 2alb lli ma fi atyab menno",
+"61. Lamma t8anni, 7atta sot l 3asafir bye5jal",
+"62. Hiye l sabab lli b5alline etlob men Allah ye7faza",
+"63. Ma b7ess l ta3ab lamma koun 3am e7ke ma3a",
+"64. Hiye l 7ada lli 3am ye5la l hayet 2ila ma3na",
+"65. Bet5alline 7ebb l 7ayet aktar",
+"66. Hiye l 7ada lli b7ess inno fhemne 100%",
+"67. Lamma t2oulle \"ya albe\", albe byedob",
+"68. Hiye l 7elwe lli l kel bye7sdoone 3layha",
+"69. Hiye l 7ada lli ma bmall menno abadan",
+"70. Bet5alline 7ess inno ana l aham wa7ad b l denye",
+"71. Hiye l 7ada lli bade e7miyo b 3youne",
+"72. Lamma tnaaaam, b7ess l denye betehda",
+"73. Hiye l 7ada lli 5alla l 17/12 a7la tare5",
+"74. Bet5alline e7lam la bo3id",
+"75. Hiye l bent lli bte5la l moustahill",
+"76. Lamma t7kine, b7ess inno l wa2et bye2af",
+"77. Hiye l 7ob lli ma byetkarar",
+"78. Bet5alline 7ess inno ana a7san neskha men 7ale",
+"79. Hiye l 7ada lli b7ebb esmo aktar men ayya esem",
+"80. Lamma t3assib, bteb2a a7la 😂🙈",
+"81. Hiye l 7ada lli b7ess inno l denye bala ma3na",
+"82. Bet5alline 7ess b l 7anan lli ma 7assayto 2abel",
+"83. Hiye l 7elwe, l za3lane, l de7ke, kellon 7elween",
+"84. Lamma t2oulle b7ebbak, bensa kell l denye",
+"85. Hiye l 7ada lli bade eb2a ma3o la a5er 3omre",
+"86. Bet5alline 7ess inno ana mesh la7ale",
+"87. Hiye l nour lli byedwe 7ayete",
+"88. Lamma tbetesem, b7ess inno l denye btet7assan",
+"89. Hiye l 7ada lli b5alline 2oul l 7amdella enno 3refet-a",
+"90. Bet5alline 7ess inno l 7ob 7a2i2i w mish film",
+"91. Hiye l 7ada lli b7ess inno ra7 yefhamne dayman",
+"92. Lamma te7kine 3an moust2bala, b7ess inno ana fiyo",
+"93. Hiye l 7ada lli b5alline e7med rabbe 3a kell yom",
+"94. Bet5alline 7ess inno ana 3ande l denye kellaha",
+"95. Hiye l 7ada lli ma b2dar a3ish balaha",
+"96. Lamma tkoun 7adde, ma b3oud bade shi tene",
+"97. Hiye l sabab lli b5alline 2oul: ana ma7zooz",
+"98. Bet5alline 7ess inno l 7ob mish kelme, 7ob-a heye l fe3el",
+"99. Hiye l 7ada lli b7ebb fiyo kell tafsil, kell 7arake, kell kelme",
+"100. W a5er sabab w ahammon... LA2ANNA HIYE THOURAYA. W MA FI MENNA TENYE B KELL L DENYE 👑❤️"
+];
+
+var jarIndex = 0;
+
+function nextJarReason(){
+if(jarIndex < jarReasons.length){
+document.getElementById("jarReasonText").innerText = jarReasons[jarIndex];
+jarIndex++;
+document.getElementById("jarCounter").innerText = jarIndex + " / 100";
+
+if(jarIndex === 100){
+document.getElementById("jarBtn").classList.add("hidden");
+document.getElementById("toReasonsBtn").classList.remove("hidden");
+document.getElementById("jarReasonText").style.color = "#ff7aa8";
+startConfetti();
+}
+}
+}
+
+function goReasons(){
+document.getElementById('pageJar').classList.add('hidden');
+document.getElementById('pagePhotos').classList.add('hidden');
+document.getElementById('pageReasons').classList.remove('hidden');
+window.scrollTo(0,0);
+}
+
 function startHearts(){setInterval(function(){var e=document.createElement('div');e.className='float-el';e.innerText=['🩸','💗','❤️','✨','🌹'][Math.floor(Math.random()*5)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(20+Math.random()*28)+'px';e.style.animationDuration=(3+Math.random()*2)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),5000);},400);}
 function startConfetti(){var colors=['🩸','💗','❤️','✨','🌹','⭐','🎉'];for(var i=0;i<90;i++){(function(i){setTimeout(function(){var e=document.createElement('div');e.className='confetti-el';e.innerText=colors[Math.floor(Math.random()*colors.length)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(18+Math.random()*22)+'px';e.style.animationDuration=(2+Math.random()*2)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4000);},i*25);})(i);}}
+
 document.getElementById('p1').addEventListener('keydown',function(e){if(e.key==='Enter'){check1();}});
 document.getElementById('p2').addEventListener('keydown',function(e){if(e.key==='Enter'){check2();}});
+
 let reasons = [
-  "Your smile 😊💖 - bas tbetesme, albe byed7ak ma3ik w bensa kell l denye ✨",
-  "Your kindness 🥰 - albik 7anoun w tayyeb, bte7ebbe men kell albik w ma fi metlik 💕",
-  "Your laugh 😂❤️ - de7ktik a7la mousi2a, btemle l denye farah 🎶",
-  "You make me a better person 🌟 - ma3ik b7ess 7ale a7san, w bade sir a7san kermelik 💪",
-  "Home is wherever you are 🏠❤️ - wen ma tkoune, b7ess b aman w b dafa, ente bayte",
-  "Your eyes 👀💖 - 3younik fihon 7anan w 7ob, ma fiye shil 3youne 3annik",
-  "Your voice 🎤💗 - sotik biraayye7ne, law te7ke kell l nhar ma bmall mennik 🥹",
-  "You believe in me 🙏❤️ - hatta wa2et ana bd3af, ente bte2oulile kermely, w heik b2oum🥹❤",
-  "Every day with you feels like my favorite day ☀️🥰 - kell yom ma3ik b7esso youm mn ayemm hayet ma fe mena🙈❤❤",
-  "enty albi w kel hayety keefff beterkek haaa ana many metlon ana bhebek ww bady dally hadyy kmly la dhouf helmek heda rah ye2telni (17/12)yala kamlyy ba3den bahedlek🤭😂bmout feky🙈❤❤❤",
-  "Your ambition 🔥✨ - bte7lame b 7ob w bteshteghle b albik, w ana fakhor fik ktir🥹🫂",
-  "You make even boring days fun 🎉😍 - hatta l wa2et l fade, ma3ik bseer ahla wa2et",
-  "Your heart ❤️‍🩹💕 - albik 7anoun w biwsa3 l kell, w ana lwaheed 3ayesh fi sme3ty?😂🙈❤❤ ",
-  "I love the way you get excited about small things 🥹✨ - 7amesik l zghir byekhod albe",
-  "Enty 💎❤️ - enty l sabab, enty kell l reasons, enty kell shi",
-  "You are my home, my peace, and my favorite person 🏠🕊️💖 - ente saleme, w ra7te, w a7la 7ada b hayete",
-  "Your support 🤝💪❤️ - wa2et bet3ab, ente l albii l ma fe 8erek fe, ente li btew2afe 7adde bala ma oul🥹🥺💫❤❤",
-  "Your presence 🌹✨ - bas tkoune 7adde, kell shi bseer ahwan w adfa w a7la",
-  "Your beautiful soul 😇💖 - rou7ik 7elwe w ndife, ma fi 7ada metlik b kell l denye",
-  "Last but not least... 🫂❤️ - I love you forever, and my heart opens its doors to you onliii 🥹💖"
+  "1. Your smile 😊💖 - bas tbetesme, albe byed7ak ma3ik w bensa kell l denye ✨",
+  "2. Your kindness 🥰 - albik 7anoun w tayyeb, bte7ebbe men kell albik w ma fi metlik 💕",
+  "3. Your laugh 😂❤️ - de7ktik a7la mousi2a, btemle l denye farah 🎶",
+  "4. You make me a better person 🌟 - ma3ik b7ess 7ale a7san, w bade sir a7san kermelik 💪",
+  "5. Home is wherever you are 🏠❤️ - wen ma tkoune, b7ess b aman w b dafa, ente bayte",
+  "6. Your eyes 👀💖 - 3younik fihon 7anan w 7ob, ma fiye shil 3youne 3annik",
+  "7. Your voice 🎤💗 - sotik biraayye7ne, law te7ke kell l nhar ma bmall mennik 🥹",
+  "8. You believe in me 🙏❤️ - hatta wa2et ana bd3af, ente bte2oulile kermely, w heik b2oum🥹❤",
+  "9. Every day with you feels like my favorite day ☀️🥰 - kell yom ma3ik b7esso youm mn ayemm hayet ma fe mena🙈❤❤",
+  "10. enty albi w kel hayety keefff beterkek haaa ana many metlon ana bhebek ww bady dally hadyy kmly la dhouf helmek heda rah ye2telni (17/12)yala kamlyy ba3den bahedlek🤭😂bmout feky🙈❤❤",
+  "11. Your ambition 🔥✨ - bte7lame b 7ob w bteshteghle b albik, w ana fakhor fik ktir🥹🫂",
+  "12. You make even boring days fun 🎉😍 - hatta l wa2et l fade, ma3ik bseer ahla wa2et",
+  "13. Your heart ❤️‍🩹💕 - albik 7anoun w biwsa3 l kell, w ana lwaheed 3ayesh fi sme3ty?😂🙈❤❤ ",
+  "14. I love the way you get excited about small things 🥹✨ - 7amesik l zghir byekhod albe",
+  "15. Enty 💎❤️ - enty l sabab, enty kell l reasons, enty kell shi",
+  "16. You are my home, my peace, and my favorite person 🏠🕊️💖 - ente saleme, w ra7te, w a7la 7ada b hayete",
+  "17. Your support 🤝💪❤️ - wa2et bet3ab, ente l albii l ma fe 8erek fe, ente li btew2afe 7adde bala ma oul🥹🥺💫❤❤",
+  "18. Your presence 🌹✨ - bas tkoune 7adde, kell shi bseer ahwan w adfa w a7la",
+  "19. Your beautiful soul 😇💖 - rou7ik 7elwe w ndife, ma fi 7ada metlik b kell l denye",
+  "20. Last but not least... 🫂❤️ - I love you forever, and my heart opens its doors to you onliii 🥹💖"
 ];
 let ri = 0;
 let rcolors = ["#ff2e7e","#ff7aa8","#ffd6e8","#ff5c8a","#ffb3cd","#ffffff"];
@@ -200,126 +361,7 @@ function nextReason() {
     if (ri === reasons.length) { document.getElementById("reasonBtn").innerText = "Khalas... I Love You ❤️"; }
   }
 }
-let jarReasons = [
-"You are so kind to everyone",
-"You always make people laugh",
-"You have a big heart",
-"You are a great friend",
-"You always help when someone needs it",
-"You are super creative",
-"Your smile makes the day better",
-"You are so smart",
-"You always try your best",
-"You are really funny",
-"You make boring days fun",
-"You are honest",
-"You are brave",
-"You listen really well",
-"You are so thoughtful",
-"You always share happiness",
-"You are full of good energy",
-"You are so talented",
-"You make everyone feel welcome",
-"You are a loyal friend",
-"You always cheer people up",
-"You have great ideas",
-"You are so patient",
-"You are really caring",
-"You are fun to talk to",
-"You always stay positive",
-"You are so supportive",
-"You are unique",
-"You are full of surprises",
-"You are so sweet",
-"You always make birthdays special",
-"You are a great listener",
-"You are so generous",
-"You are really strong",
-"You are so cute when you laugh",
-"You always keep your promises",
-"You are so inspiring",
-"You are a good team player",
-"You always make things better",
-"You are so polite",
-"You are full of kindness",
-"You are so smart and funny together",
-"You always bring good vibes",
-"You are so hardworking",
-"You are really beautiful inside",
-"You make everyone feel important",
-"You are so understanding",
-"You are a ray of sunshine",
-"You always know what to say",
-"You are so cool",
-"You are really special as a person",
-"You always make people feel loved",
-"You are so humble",
-"You are a wonderful friend",
-"You have the best laugh",
-"You are so respectful",
-"You always help your friends",
-"You are so full of life",
-"You are really amazing at what you do",
-"You always stay true to yourself",
-"You are so warm",
-"You make every place nicer",
-"You are so encouraging",
-"You are a true friend",
-"You always make me smile when I think of our friendship",
-"You are so good at making friends",
-"You are really talented in so many things",
-"You are so kind-hearted",
-"You always see the good in people",
-"You are so fun to be around",
-"You are a great example of kindness",
-"You always make the group happier",
-"You are so thoughtful in small things",
-"You are really brave to be yourself",
-"You are so full of dreams",
-"You always try to make others happy",
-"You are so easy to talk to",
-"You are a very special person",
-"You always give good advice",
-"You are so creative with your ideas",
-"You are really good at cheering people up",
-"You always make memories fun",
-"You are so honest and real",
-"You are full of positive energy",
-"You are so nice to be with",
-"You always make everyone laugh with your jokes",
-"You are so strong in hard times",
-"You are a very caring person",
-"You are so good at listening",
-"You always make people feel comfortable",
-"You are so full of joy",
-"You are a great person to celebrate",
-"You always bring happiness wherever you go",
-"You are so talented and kind",
-"You are really one of a kind",
-"You always make my day better with your friendship",
-"You are so respectful to everyone",
-"You are full of good ideas",
-"You are so amazing to know",
-"You always make birthdays more fun",
-"You are so sweet and kind",
-"You are a wonderful person to have as a friend",
-"You always make people feel special",
-"You are so full of love for your friends",
-"You are really inspiring to be around",
-"You are so funny and smart",
-"You are a true gift to your friends"
-];
-let ji = 0;
-function pickFromJar(){
-  if(ji < jarReasons.length){
-    document.getElementById("jarPaper").innerText = jarReasons[ji];
-    ji++;
-    document.getElementById("jarCounter").innerText = ji + " / 100";
-    if(ji === jarReasons.length){ document.getElementById("jarPaper").innerText += " - Khalas l Jar! 💖"; }
-  } else {
-    document.getElementById("jarPaper").innerText = "Khalas l Jar! Kabse Ro7e 3al Reasons ➡️";
-  }
-}
+
 var noGate = document.getElementById('noGate');
 var tries = 0;
 function moveNo(){

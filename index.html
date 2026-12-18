@@ -44,7 +44,7 @@ button{background:linear-gradient(90deg,#c8003d,#ff0a5c);color:#fff;border:none;
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
 .photo{width:100%;border-radius:20px;margin:12px 0;display:block}
 
-/* NEW JAR PAGE */
+/* JAR PAGE */
 .jar-icon{font-size:100px;margin:15px auto;animation:jarFloat 2s infinite ease-in-out}
 @keyframes jarFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
 .jar-box{background:linear-gradient(180deg,#650027,#390014);border:2px solid #ff7aa8;border-radius:22px;padding:22px 15px;margin:20px 0;box-shadow:0 0 25px rgba(255,10,92,.35);min-height:150px;display:flex;align-items:center;justify-content:center}
@@ -52,6 +52,57 @@ button{background:linear-gradient(90deg,#c8003d,#ff0a5c);color:#fff;border:none;
 .jar-counter{font-size:17px;color:#ff7aa8;font-weight:bold;margin-top:12px}
 .jar-small{font-size:14px;color:#ffb3cd}
 .jar-title{font-size:28px!important}
+
+/* GARDEN PAGE */
+.garden-scene{
+background:linear-gradient(#dff5ff,#e8f9ff 55%,#9bdc91 55%,#62b86c);
+border:3px solid #ffb6d2;
+border-radius:22px;
+min-height:210px;
+padding:18px 10px;
+margin:18px 0;
+display:flex;
+flex-wrap:wrap;
+align-items:flex-end;
+justify-content:center;
+gap:7px;
+overflow:hidden;
+}
+.garden-flower{font-size:29px;animation:flowerGrow .6s ease both}
+@keyframes flowerGrow{
+from{transform:scale(0) translateY(20px)}
+to{transform:scale(1) translateY(0)}
+}
+.garden-title{color:#ff7aa8;font-size:29px}
+.garden-question{
+background:#fff0f6;
+border:2px solid #ffb6d2;
+border-radius:20px;
+padding:18px 12px;
+margin:15px 0;
+}
+.garden-question h2{
+color:#c8005a;
+font-size:20px;
+line-height:1.7;
+direction:rtl;
+}
+.garden-answer{
+width:100%;
+min-height:110px;
+margin-top:15px;
+padding:13px;
+border:2px solid #ff9fc5;
+border-radius:14px;
+background:white;
+color:#8b1747;
+font-size:16px;
+resize:vertical;
+outline:none;
+}
+.garden-counter{color:#ff7aa8;font-weight:bold;font-size:18px}
+.garden-finish{color:#ff5c9a;font-size:23px;font-weight:bold;line-height:1.6}
+.garden-hint{color:#ffb3cd;font-weight:bold}
 
 #loveGate{position:fixed;inset:0;background:linear-gradient(180deg,#1a0008,#4a0012,#8b0020);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
 #loveGate .gate-card{background:linear-gradient(180deg,#2b000e,#4a0018);border:2px solid #ff0a5c;border-radius:28px;padding:28px 18px;width:100%;max-width:380px;text-align:center;box-shadow:0 0 40px rgba(255,10,92,.6);position:relative;min-height:260px;overflow:hidden}
@@ -62,6 +113,7 @@ button{background:linear-gradient(90deg,#c8003d,#ff0a5c);color:#fff;border:none;
 </style>
 </head>
 <body>
+
 <div id="loveGate">
   <div class="gate-card">
     <div style="font-size:52px">🩸💗</div>
@@ -146,7 +198,6 @@ button{background:linear-gradient(90deg,#c8003d,#ff0a5c);color:#fff;border:none;
 <button onclick="goJar()">Continue to Jar 💗 ➡️</button>
 </div>
 
-<!-- NEW JAR PAGE: AFTER PHOTOS, BEFORE ORIGINAL REASONS -->
 <div class="card hidden" id="pageJar">
 <div style="font-size:52px">👑🩸💗</div>
 <h1 class="jar-title">100 Reasons Why You're Special 🫙</h1>
@@ -162,7 +213,6 @@ button{background:linear-gradient(90deg,#c8003d,#ff0a5c);color:#fff;border:none;
 <button id="toReasonsBtn" class="hidden" onclick="goReasons()">Continue to 20 Reasons 💖 ➡️</button>
 </div>
 
-<!-- ORIGINAL 20 REASONS PAGE - LEFT AS IT WAS -->
 <div class="card hidden" id="pageReasons">
 <div style="font-size:52px">💖</div>
 <h1 style="font-size:28px">20 Reasons Why I Love You 💖</h1>
@@ -186,14 +236,12 @@ function goPass2(){document.getElementById('pageCake').classList.add('hidden');d
 function backToCake(){document.getElementById('pageMsg').classList.add('hidden');document.getElementById('pageCake').classList.remove('hidden');}
 function goPhotos(){document.getElementById('pageMsg').classList.add('hidden');document.getElementById('pagePhotos').classList.remove('hidden');window.scrollTo(0,0);}
 
-/* NEW JAR NAVIGATION */
 function goJar(){
 document.getElementById('pagePhotos').classList.add('hidden');
 document.getElementById('pageJar').classList.remove('hidden');
 window.scrollTo(0,0);
 }
 
-/* THE 100 REASONS */
 var jarReasons = [
 "1.De7kta bte5alline ensa kell hamme🥹❤",
 "2.3youna fihon 7anan ma fi menno✨💫",
@@ -324,9 +372,7 @@ window.scrollTo(0,0);
 function startHearts(){setInterval(function(){var e=document.createElement('div');e.className='float-el';e.innerText=['🩸','💗','❤️','✨','🌹'][Math.floor(Math.random()*5)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(20+Math.random()*28)+'px';e.style.animationDuration=(3+Math.random()*2)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),5000);},400);}
 function startConfetti(){var colors=['🩸','💗','❤️','✨','🌹','⭐','🎉'];for(var i=0;i<90;i++){(function(i){setTimeout(function(){var e=document.createElement('div');e.className='confetti-el';e.innerText=colors[Math.floor(Math.random()*colors.length)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(18+Math.random()*22)+'px';e.style.animationDuration=(2+Math.random()*2)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4000);},i*25);})(i);}}
 
-document.getElementById('p1').addEventListener('keydown',function(e){if(e.key==='Enter'){check1();}});
-document.getElementById('p2').addEventListener('keydown',function(e){if(e.key==='Enter'){check2();}});
-
+/* ORIGINAL 20 REASONS */
 let reasons = [
   "1. Your smile 😊💖 - bas tbetesme, albe byed7ak ma3ik w bensa kell l denye ✨",
   "2. Your kindness 🥰 - albik 7anoun w tayyeb, bte7ebbe men kell albik w ma fi metlik 💕",
@@ -349,8 +395,10 @@ let reasons = [
   "19. Your beautiful soul 😇💖 - rou7ik 7elwe w ndife, ma fi 7ada metlik b kell l denye",
   "20. Last but not least... 🫂❤️ - I love you forever, and my heart opens its doors to you onliii 🥹💖"
 ];
+
 let ri = 0;
 let rcolors = ["#ff2e7e","#ff7aa8","#ffd6e8","#ff5c8a","#ffb3cd","#ffffff"];
+
 function nextReason() {
   if (ri < reasons.length) {
     let el = document.getElementById("reasonText");
@@ -358,34 +406,239 @@ function nextReason() {
     el.style.color = rcolors[ri % rcolors.length];
     ri++;
     document.getElementById("counter").innerText = ri + " / 20";
-    if (ri === reasons.length) { document.getElementById("reasonBtn").innerText = "Khalas... I Love You ❤️"; }
+
+    if (ri === reasons.length) {
+      document.getElementById("reasonBtn").classList.add("hidden");
+      document.getElementById("continueGardenBtn").classList.remove("hidden");
+    }
   }
 }
 
+/* GARDEN QUESTIONS */
+var gardenIndex = 0;
+
+var gardenQuestions = [
+"شو الوعد اللي بتتمني نضل محافظين عليه طول العمر؟",
+"لو في سؤال واحد بتسأليني ياه ولازم جاوب بصراحة، شو بتسأليني؟",
+"في شخص بتتمني يرجع يحكي معك؟",
+"سبق وحكمتي عليّي من دون ما تعرفي الحقيقة؟",
+"شو أكتر ذكرى بتحبيها بيناتنا؟",
+"شو أغرب كذبة قلتيها؟",
+"مين بيعرف أسرارك أكتر شخص؟",
+"في شخص بتتظاهري إنك ما بتهتمي فيه؟",
+"شو الشي اللي بتخافي تخسريه؟",
+"لو زعلنا، مين بيبادر بالصلح؟",
+"شو أكتر رسالة ندمتي إنك بعتيها؟",
+"مين الشخص المستحيل تنسيه؟",
+"سبق واشتقتيلي وما قلتيلي؟",
+"شو أكتر شي بيزعجك فيّي؟",
+"شو أكتر شي بتحبيه بشخصيتي؟",
+"لو فيكي ترجعي بالوقت، شو بتغيّري؟",
+"مين آخر شخص فكرتي فيه قبل ما تنامي؟",
+"شو أول انطباع أخدتيه عنّي؟",
+"في شي نفسك تقوليلي ياه بس ما قدرتي؟",
+"شو أكبر سر مخبّايتيه؟"
+];
+
+var flowerTypes = ["🌷","🌹","🌸","🌺","🌼","🌻","🪻","💐"];
+
+function createGardenPage(){
+  var gardenPage = document.createElement("div");
+  gardenPage.className = "card hidden";
+  gardenPage.id = "pageGarden";
+
+  gardenPage.innerHTML = `
+    <div style="font-size:55px">🌷🎀🌸</div>
+    <h1 class="garden-title">Thouraya's Garden 💗</h1>
+    <p>Every answer plants a flower in your little garden. Let's make it bloom! 🥹🌷</p>
+
+    <div class="garden-scene" id="flowerGarden">
+      <div class="garden-flower">🌱</div>
+    </div>
+
+    <p class="garden-counter" id="flowerCounter">🌸 0 / 20 Flowers</p>
+
+    <div id="gardenQuiz">
+      <p class="garden-hint" id="gardenNumber">Question 1 / 20</p>
+      <div class="garden-question">
+        <h2 id="gardenQuestionText"></h2>
+        <textarea id="gardenAnswer" class="garden-answer"
+        placeholder="Write your answer here... 💌"></textarea>
+      </div>
+      <button onclick="plantFlower()">Plant My Flower 🌷</button>
+    </div>
+
+    <div id="gardenFinish" class="hidden">
+      <div style="font-size:65px">🌸🌷🌹🌺</div>
+      <p class="garden-finish">LOOK AT YOUR BEAUTIFUL GARDEN! 🥹💗</p>
+      <p>20 answers, 20 flowers, and one very special garden. 🎀</p>
+      <div style="font-size:35px">🦋🌼🦋🌷🦋</div>
+      <p style="color:#ff7aa8;font-weight:bold">
+        Your garden will always be full of flowers. ❤️
+      </p>
+    </div>
+
+    <p style="margin-top:15px">Made with love, for Thouraya 💗</p>
+  `;
+
+  document.body.appendChild(gardenPage);
+
+  var gardenButton = document.createElement("button");
+  gardenButton.id = "continueGardenBtn";
+  gardenButton.className = "hidden";
+  gardenButton.innerText = "Continue to Your Garden 🌸 ➡️";
+  gardenButton.onclick = goGarden;
+
+  document.getElementById("pageReasons").appendChild(gardenButton);
+}
+
+function goGarden(){
+  document.getElementById("pageReasons").classList.add("hidden");
+  document.getElementById("pageGarden").classList.remove("hidden");
+
+  gardenIndex = 0;
+
+  document.getElementById("flowerGarden").innerHTML =
+    '<div class="garden-flower">🌱</div>';
+
+  document.getElementById("flowerCounter").innerText =
+    "🌸 0 / 20 Flowers";
+
+  document.getElementById("gardenQuiz").classList.remove("hidden");
+  document.getElementById("gardenFinish").classList.add("hidden");
+  document.getElementById("gardenAnswer").value = "";
+
+  showGardenQuestion();
+  window.scrollTo(0,0);
+}
+
+function showGardenQuestion(){
+  document.getElementById("gardenNumber").innerText =
+    "Question " + (gardenIndex + 1) + " / 20";
+
+  document.getElementById("gardenQuestionText").innerText =
+    gardenQuestions[gardenIndex];
+}
+
+function plantFlower(){
+  var answer = document.getElementById("gardenAnswer").value.trim();
+
+  if(!answer){
+    alert("Write your answer first! 🌸💗");
+    return;
+  }
+
+  var flower = document.createElement("div");
+  flower.className = "garden-flower";
+  flower.innerText = flowerTypes[gardenIndex % flowerTypes.length];
+
+  document.getElementById("flowerGarden").appendChild(flower);
+
+  gardenIndex++;
+
+  document.getElementById("flowerCounter").innerText =
+    "🌸 " + gardenIndex + " / 20 Flowers";
+
+  document.getElementById("gardenAnswer").value = "";
+
+  if(gardenIndex === 20){
+    document.getElementById("gardenQuiz").classList.add("hidden");
+    document.getElementById("gardenFinish").classList.remove("hidden");
+
+    startConfetti();
+
+    for(var i=0;i<12;i++){
+      var extraFlower = document.createElement("div");
+      extraFlower.className = "garden-flower";
+      extraFlower.innerText = flowerTypes[i % flowerTypes.length];
+      document.getElementById("flowerGarden").appendChild(extraFlower);
+    }
+  }else{
+    showGardenQuestion();
+  }
+
+  window.scrollTo(0,document.body.scrollHeight);
+}
+
+/* CONFETTI AND HEARTS */
+function startHearts(){
+  setInterval(function(){
+    var e=document.createElement('div');
+    e.className='float-el';
+    e.innerText=['🩸','💗','❤️','✨','🌹'][Math.floor(Math.random()*5)];
+    e.style.left=Math.random()*100+'vw';
+    e.style.fontSize=(20+Math.random()*28)+'px';
+    e.style.animationDuration=(3+Math.random()*2)+'s';
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),5000);
+  },400);
+}
+
+function startConfetti(){
+  var colors=['🩸','💗','❤️','✨','🌹','⭐','🎉'];
+  for(var i=0;i<90;i++){
+    (function(i){
+      setTimeout(function(){
+        var e=document.createElement('div');
+        e.className='confetti-el';
+        e.innerText=colors[Math.floor(Math.random()*colors.length)];
+        e.style.left=Math.random()*100+'vw';
+        e.style.fontSize=(18+Math.random()*22)+'px';
+        e.style.animationDuration=(2+Math.random()*2)+'s';
+        document.body.appendChild(e);
+        setTimeout(()=>e.remove(),4000);
+      },i*25);
+    })(i);
+  }
+}
+
+/* PASSWORD ENTER KEY */
+document.getElementById('p1').addEventListener('keydown',function(e){
+  if(e.key==='Enter'){check1();}
+});
+
+document.getElementById('p2').addEventListener('keydown',function(e){
+  if(e.key==='Enter'){check2();}
+});
+
+/* NO BUTTON */
 var noGate = document.getElementById('noGate');
 var tries = 0;
+
 function moveNo(){
   tries++;
   var msgs = ["Laa 😜","Ma fike temskine 😂","Jarribe marra tenye 🙄","Ok ok, kabse Siraj 😍"];
   document.getElementById('gateMsg').innerText = msgs[Math.min(tries-1,3)];
+
   var x = Math.random()*60;
   var y = Math.random()*60;
+
   noGate.style.right = x + '%';
   noGate.style.top = y + 'px';
+
   if(tries >= 4){
     noGate.innerText = "Ok, Ma 7ada 🥲";
-    noGate.onclick = function(){ document.getElementById('gateMsg').innerText = "Ok, mne7tarem khiyarik. Eza ghayyarte ra2yik, kabse Siraj ❤️"; };
+    noGate.onclick = function(){
+      document.getElementById('gateMsg').innerText =
+      "Ok, mne7tarem khiyarik. Eza ghayyarte ra2yik, kabse Siraj ❤️";
+    };
     noGate.onmouseover = null;
     noGate.ontouchstart = null;
   }
 }
-noGate.addEventListener('mouseover', moveNo);
-noGate.addEventListener('touchstart', moveNo);
+
+noGate.addEventListener('mouseover',moveNo);
+noGate.addEventListener('touchstart',moveNo);
+
 function openGate(){
   document.getElementById('loveGate').style.display = 'none';
   var bg = document.getElementById('bgMusic');
-  if(bg){ bg.play().catch(function(){}); }
+  if(bg){bg.play().catch(function(){});}
 }
+
+/* CREATE THE GARDEN AFTER THE PAGE ELEMENTS EXIST */
+createGardenPage();
+
 </script>
 </body>
 </html>

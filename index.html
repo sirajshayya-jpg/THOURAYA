@@ -387,5 +387,256 @@ function openGate(){
   if(bg){ bg.play().catch(function(){}); }
 }
 </script>
+
+/* 🌸 THOURAYA'S GARDEN - 20 CONFESSION QUESTIONS 🌸 */
+
+var gardenIndex = 0;
+
+var gardenQuestions = [
+  "شو الوعد اللي بتتمني نضل محافظين عليه طول العمر؟",
+  "لو في سؤال واحد بتسأليني ياه ولازم جاوب بصراحة، شو بتسأليني؟",
+  "في شخص بتتمني يرجع يحكي معك؟",
+  "سبق وحكمتي عليّي من دون ما تعرفي الحقيقة؟",
+  "شو أكتر ذكرى بتحبيها بيناتنا؟",
+  "شو أغرب كذبة قلتيها؟",
+  "مين بيعرف أسرارك أكتر شخص؟",
+  "في شخص بتتظاهري إنك ما بتهتمي فيه؟",
+  "شو الشي اللي بتخافي تخسريه؟",
+  "لو زعلنا، مين بيبادر بالصلح؟",
+  "شو أكتر رسالة ندمتي إنك بعتيها؟",
+  "مين الشخص المستحيل تنسيه؟",
+  "سبق واشتقتيلي وما قلتيلي؟",
+  "شو أكتر شي بيزعجك فيّي؟",
+  "شو أكتر شي بتحبيه بشخصيتي؟",
+  "لو فيكي ترجعي بالوقت، شو بتغيّري؟",
+  "مين آخر شخص فكرتي فيه قبل ما تنامي؟",
+  "شو أول انطباع أخدتيه عنّي؟",
+  "في شي نفسك تقوليلي ياه بس ما قدرتي؟",
+  "شو أكبر سر مخبّايتيه؟"
+];
+
+var flowerTypes = ["🌷","🌹","🌸","🌺","🌼","🌻","🪻","💐"];
+
+
+// Add garden design
+var gardenStyle = document.createElement("style");
+gardenStyle.innerHTML = `
+.garden-scene {
+  background: linear-gradient(#dff5ff,#e8f9ff 55%,#9bdc91 55%,#62b86c);
+  border: 3px solid #ffb6d2;
+  border-radius: 22px;
+  min-height: 190px;
+  padding: 18px 10px;
+  margin: 18px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 7px;
+  overflow: hidden;
+}
+.garden-flower {
+  font-size: 29px;
+  animation: flowerGrow .6s ease both;
+}
+@keyframes flowerGrow {
+  from { transform: scale(0) translateY(20px); }
+  to { transform: scale(1) translateY(0); }
+}
+.garden-title {
+  color: #ff7aa8;
+  font-size: 29px;
+}
+.garden-question {
+  background: #fff0f6;
+  border: 2px solid #ffb6d2;
+  border-radius: 20px;
+  padding: 18px 12px;
+  margin: 15px 0;
+}
+.garden-question h2 {
+  color: #c8005a;
+  font-size: 20px;
+  line-height: 1.7;
+  direction: rtl;
+}
+.garden-answer {
+  width: 100%;
+  min-height: 100px;
+  margin-top: 15px;
+  padding: 13px;
+  border: 2px solid #ff9fc5;
+  border-radius: 14px;
+  background: white;
+  color: #8b1747;
+  font-size: 16px;
+  resize: vertical;
+  outline: none;
+}
+.garden-counter {
+  color: #ff7aa8;
+  font-weight: bold;
+  font-size: 18px;
+}
+.garden-finish {
+  color: #ff5c9a;
+  font-size: 23px;
+  font-weight: bold;
+  line-height: 1.6;
+}
+.garden-hint {
+  color: #ffb3cd;
+  font-weight: bold;
+}
+`;
+document.head.appendChild(gardenStyle);
+
+
+// Create the garden page automatically
+var gardenPage = document.createElement("div");
+gardenPage.className = "card hidden";
+gardenPage.id = "pageGarden";
+
+gardenPage.innerHTML = `
+  <div style="font-size:55px">🌷🎀🌸</div>
+  <h1 class="garden-title">Thouraya's Garden 💗</h1>
+  <p>Every answer plants a flower in your little garden. Let's make it bloom! 🥹🌷</p>
+
+  <div class="garden-scene" id="flowerGarden">
+    <div class="garden-flower">🌱</div>
+  </div>
+
+  <p class="garden-counter" id="flowerCounter">🌸 0 / 20 Flowers</p>
+
+  <div id="gardenQuiz">
+    <p class="garden-hint" id="gardenNumber">Question 1 / 20</p>
+
+    <div class="garden-question">
+      <h2 id="gardenQuestionText"></h2>
+      <textarea id="gardenAnswer" class="garden-answer"
+        placeholder="Write your answer here... 💌"></textarea>
+    </div>
+
+    <button onclick="plantFlower()">Plant My Flower 🌷</button>
+  </div>
+
+  <div id="gardenFinish" class="hidden">
+    <div style="font-size:65px">🌸🌷🌹🌺</div>
+    <p class="garden-finish">LOOK AT YOUR BEAUTIFUL GARDEN! 🥹💗</p>
+    <p>20 answers, 20 flowers, and one very special garden. 🎀</p>
+    <div style="font-size:35px">🦋🌼🦋🌷🦋</div>
+    <p style="color:#ff7aa8;font-weight:bold">
+      Your garden will always be full of flowers. ❤️
+    </p>
+  </div>
+
+  <p style="margin-top:15px">Made with love, for Thouraya 💗</p>
+`;
+
+document.body.appendChild(gardenPage);
+
+
+// Add the Continue button
+var gardenButton = document.createElement("button");
+gardenButton.id = "continueGardenBtn";
+gardenButton.className = "hidden";
+gardenButton.innerText = "Continue to Your Garden 🌸 ➡️";
+gardenButton.onclick = goGarden;
+
+document.getElementById("pageReasons").appendChild(gardenButton);
+
+
+// Update the last 20 Reasons step
+function nextReason() {
+  if (ri < reasons.length) {
+    let el = document.getElementById("reasonText");
+    el.innerText = reasons[ri];
+    el.style.color = rcolors[ri % rcolors.length];
+
+    ri++;
+    document.getElementById("counter").innerText = ri + " / 20";
+
+    if (ri === reasons.length) {
+      document.getElementById("reasonBtn").classList.add("hidden");
+      document.getElementById("continueGardenBtn").classList.remove("hidden");
+    }
+  }
+}
+
+
+// Open the garden
+function goGarden() {
+  document.getElementById("pageReasons").classList.add("hidden");
+  document.getElementById("pageGarden").classList.remove("hidden");
+
+  gardenIndex = 0;
+
+  document.getElementById("flowerGarden").innerHTML =
+    '<div class="garden-flower">🌱</div>';
+
+  document.getElementById("flowerCounter").innerText =
+    "🌸 0 / 20 Flowers";
+
+  document.getElementById("gardenQuiz").classList.remove("hidden");
+  document.getElementById("gardenFinish").classList.add("hidden");
+  document.getElementById("gardenAnswer").value = "";
+
+  showGardenQuestion();
+  window.scrollTo(0, 0);
+}
+
+
+// Show current question
+function showGardenQuestion() {
+  document.getElementById("gardenNumber").innerText =
+    "Question " + (gardenIndex + 1) + " / 20";
+
+  document.getElementById("gardenQuestionText").innerText =
+    gardenQuestions[gardenIndex];
+}
+
+
+// Plant a flower after answering
+function plantFlower() {
+  var answer = document.getElementById("gardenAnswer").value.trim();
+
+  if (!answer) {
+    alert("Write your answer first! 🌸💗");
+    return;
+  }
+
+  var flower = document.createElement("div");
+  flower.className = "garden-flower";
+  flower.innerText = flowerTypes[gardenIndex % flowerTypes.length];
+
+  document.getElementById("flowerGarden").appendChild(flower);
+
+  gardenIndex++;
+
+  document.getElementById("flowerCounter").innerText =
+    "🌸 " + gardenIndex + " / 20 Flowers";
+
+  document.getElementById("gardenAnswer").value = "";
+
+  if (gardenIndex === 20) {
+    document.getElementById("gardenQuiz").classList.add("hidden");
+    document.getElementById("gardenFinish").classList.remove("hidden");
+
+    startConfetti();
+
+    for (var i = 0; i < 12; i++) {
+      var extraFlower = document.createElement("div");
+      extraFlower.className = "garden-flower";
+      extraFlower.innerText = flowerTypes[i % flowerTypes.length];
+
+      document.getElementById("flowerGarden").appendChild(extraFlower);
+    }
+  } else {
+    showGardenQuestion();
+  }
+
+  window.scrollTo(0, document.body.scrollHeight);
+}
+</script> 
 </body>
 </html>

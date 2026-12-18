@@ -644,7 +644,62 @@ function openGate(){
 
 /* CREATE THE GARDEN AFTER THE PAGE ELEMENTS EXIST */
 createGardenPage();
+/* 🧸 CLAW MACHINE GAME */
 
+var clawPrizes = ["🧸","🐰","🐱","🐶","🦄","🐥","🍓","🌸","🍫","💖"];
+var clawBusy = false;
+
+var clawStyle = document.createElement("style");
+clawStyle.innerHTML = `
+.claw-box{background:#1a1a2e;border:3px solid #ff9fc5;border-radius:22px;padding:15px;margin:18px 0;text-align:center}
+.claw-machine{font-size:60px;line-height:1.2}
+.claw-prize{font-size:80px;min-height:90px}
+.claw-btn{background:#ff5c9a;color:white;border:none;padding:12px 20px;border-radius:20px;font-size:17px;font-weight:bold}
+`;
+document.head.appendChild(clawStyle);
+
+var clawPage = document.createElement("div");
+clawPage.className = "card hidden";
+clawPage.id = "pageClaw";
+clawPage.innerHTML = `
+  <div style="font-size:55px">🧸🎀</div>
+  <h1 style="color:#ff7aa8">Catch Your Surprise 🧸</h1>
+  <p>Kabse w 5alli l makhlab ye2ta3lak hediye!</p>
+  <div class="claw-box">
+    <div class="claw-machine" id="clawMachine">🕹️<br>🧸🐰🐱🐶🦄</div>
+    <div class="claw-prize" id="clawPrize">❓</div>
+    <p id="clawText" style="color:white">Jehez? Kabos la telaab!</p>
+    <button class="claw-btn" onclick="playClaw()">Try Your Luck! 🕹️</button>
+  </div>
+  <p>Made with love, for Thouraya 💗</p>
+`;
+document.body.appendChild(clawPage);
+
+var clawButton = document.createElement("button");
+clawButton.innerText = "Next: Catch Your Surprise 🧸 ➡️";
+clawButton.onclick = goClaw;
+document.getElementById("pageGarden").appendChild(clawButton);
+
+function goClaw(){
+  document.getElementById("pageGarden").classList.add("hidden");
+  document.getElementById("pageClaw").classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+
+function playClaw(){
+  if(clawBusy) return;
+  clawBusy = true;
+  document.getElementById("clawPrize").innerText = "⬇️";
+  document.getElementById("clawText").innerText = "L makhlab 3am yenzal... 🥹";
+
+  setTimeout(function(){
+    var win = clawPrizes[Math.floor(Math.random()*clawPrizes.length)];
+    document.getElementById("clawPrize").innerText = win;
+    document.getElementById("clawText").innerText = "Reb7et " + win + " ! Yaaay! 🎉";
+    clawBusy = false;
+    if(typeof startConfetti === "function") startConfetti();
+  }, 900);
+}
 </script>
 </body>
 </html>

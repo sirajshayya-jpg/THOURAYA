@@ -700,6 +700,82 @@ function playClaw(){
     if(typeof startConfetti === "function") startConfetti();
   }, 900);
 }
+/* 🎁 MYSTERY BOX - FINAL VERSION */
+
+var mOpened = 0;
+
+var boxStyle2 = document.createElement("style");
+boxStyle2.innerHTML = `
+.m-box2{font-size:70px;background:#fff;border:3px solid #ffd1e3;border-radius:20px;padding:15px;margin:8px;cursor:pointer}
+.m-box2.opened{opacity:0.4;pointer-events:none}
+.m-btn2{background:#ff5c9a;color:white;border:none;padding:12px 22px;border-radius:20px;font-size:17px;font-weight:bold;margin-top:10px}
+`;
+document.head.appendChild(boxStyle2);
+
+var boxPage2 = document.createElement("div");
+boxPage2.className = "card hidden";
+boxPage2.id = "pageBox";
+boxPage2.innerHTML = `
+  <div style="font-size:55px">🎁✨</div>
+  <h1 style="color:#ff7aa8">Mystery Box 🎁</h1>
+  <p>Fta7e l 3 sanadi2, wara ba3ed!</p>
+  <div style="display:flex;justify-content:center;flex-wrap:wrap" id="boxRow2"></div>
+  <div id="boxResult2" style="font-size:45px;min-height:70px;margin-top:10px">❓</div>
+  <p id="boxText2">Ballashe bel awwal!</p>
+  <div id="boxFinal" class="hidden" style="background:#ffe6f0;border-radius:18px;padding:15px;margin-top:10px">
+    <div style="font-size:60px">🎁💖</div>
+    <h2 style="color:#ff5c9a">aslan sho natra ana hdetek El waheedyy la la lllaa😂❤️</h2>
+    <p>leeekkkkk 9abareennyyy shakklekk anna leekk bhhebeekkkkkkkk❤️</p>
+  </div>
+  <button class="m-btn2" onclick="resetBoxes2()">Play Again 🔄</button>
+  <p style="margin-top:15px">Made with love, for Thouraya 💗</p>
+`;
+document.body.appendChild(boxPage2);
+
+var boxBtn2 = document.createElement("button");
+boxBtn2.innerText = "Next: Mystery Box 🎁 ➡️";
+boxBtn2.onclick = goBox2;
+document.getElementById("pageWheel").appendChild(boxBtn2);
+
+function goBox2(){
+  document.getElementById("pageWheel").classList.add("hidden");
+  document.getElementById("pageBox").classList.remove("hidden");
+  window.scrollTo(0,0);
+  resetBoxes2();
+}
+
+function resetBoxes2(){
+  mOpened = 0;
+  document.getElementById("boxFinal").classList.add("hidden");
+  document.getElementById("boxResult2").innerText = "❓";
+  document.getElementById("boxText2").innerText = "Ballashe bel awwal!";
+  var row = document.getElementById("boxRow2");
+  row.innerHTML = "";
+  var prizes = [
+    {e:"🍫", m:"Reb7et chocolate! 🍫"},
+    {e:"🧸", m:"Reb7et teddy bear! 🧸"},
+    {e:"⭐", m:"Reb7et najme! ⭐"}
+  ];
+  prizes.forEach(function(p){
+    var d = document.createElement("div");
+    d.className = "m-box2";
+    d.innerText = "🎁";
+    d.onclick = function(){
+      d.classList.add("opened");
+      d.innerText = p.e;
+      document.getElementById("boxResult2").innerText = p.e;
+      document.getElementById("boxText2").innerText = p.m;
+      mOpened++;
+      if(mOpened === 3){
+        setTimeout(function(){
+          document.getElementById("boxFinal").classList.remove("hidden");
+          if(typeof startConfetti === "function") startConfetti();
+        }, 600);
+      }
+    };
+    row.appendChild(d);
+  });
+}
 </script>
 </body>
 </html>

@@ -656,21 +656,6 @@ clawStyle.innerHTML = `
 .claw-prize{font-size:80px;min-height:90px}
 .claw-btn{background:#ff5c9a;color:white;border:none;padding:12px 20px;border-radius:20px;font-size:17px;font-weight:bold}
 `;
-document.head.appendChild(clawStyle);
-
-var clawPage = document.createElement("div");
-clawPage.className = "card hidden";
-clawPage.id = "pageClaw";
-clawPage.innerHTML = `
-  <div style="font-size:55px">🧸🎀</div>
-  <h1 style="color:#ff7aa8">Catch Your Surprise 🧸</h1>
-  <p>Kabse w 5alli l makhlab ye2ta3lak hediye!</p>
-  <div class="claw-box">
-    <div class="claw-machine" id="clawMachine">🕹️<br>🧸🐰🐱🐶🦄</div>
-    <div class="claw-prize" id="clawPrize">❓</div>
-    <p id="clawText" style="color:white">Jehez? Kabos la telaab!</p>
-    <button class="claw-btn" onclick="playClaw()">Try Your Luck! 🕹️</button>
-  </div>
   <p>Made with love, for Thouraya 💗</p>
 `;
 document.body.appendChild(clawPage);

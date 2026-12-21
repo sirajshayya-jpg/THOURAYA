@@ -845,5 +845,230 @@ window.restartAcceptGame = function(){
 showQuestion();
 })();
 </script>
+
+<div id="acceptGame">
+  <div class="game-card">
+    <div class="game-tag">💗 BESTIE CHALLENGE 💗</div>
+    <h2>بتقبّلي هالشي؟ 👀</h2>
+    <p class="game-sub">خلينا نشوف قديش عندك tolerance معي 😂</p>
+
+    <div class="game-progress">
+      <div id="gameProgress"></div>
+    </div>
+
+    <p id="gameNumber">Question 1 / 20</p>
+    <div id="gameQuestion" class="game-question"></div>
+
+    <div class="game-buttons" id="gameButtons">
+      <button onclick="answerGame('yes')">بتقبّل 💗</button>
+      <button onclick="answerGame('no')">ما بتقبّل 🚫</button>
+    </div>
+
+    <div id="gameFeedback"></div>
+    <button id="gameNext" onclick="nextGameQuestion()">Next question ➜</button>
+    <div id="gameResult"></div>
+  </div>
+</div>
+
+<style>
+#acceptGame {
+  font-family: Arial, sans-serif;
+  padding: 20px 12px;
+  color: white;
+  text-align: center;
+}
+#acceptGame .game-card {
+  max-width: 430px;
+  margin: auto;
+  padding: 28px 20px;
+  border-radius: 25px;
+  background: linear-gradient(145deg,#350016,#78002e,#b51c59);
+  box-shadow: 0 10px 35px #0005;
+}
+#acceptGame .game-tag {
+  color: #ffb6d5;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+#acceptGame h2 {
+  font-size: 26px;
+  margin: 8px 0;
+}
+#acceptGame .game-sub {
+  color: #ffd5e5;
+  font-size: 13px;
+}
+#acceptGame .game-progress {
+  height: 7px;
+  background: #ffffff30;
+  border-radius: 20px;
+  margin: 25px 0 12px;
+  overflow: hidden;
+}
+#acceptGame #gameProgress {
+  width: 5%;
+  height: 100%;
+  background: #ff9bc5;
+  transition: width .3s;
+}
+#acceptGame #gameNumber {
+  font-size: 12px;
+  color: #ffd0e3;
+}
+#acceptGame .game-question {
+  min-height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  font-weight: bold;
+  line-height: 1.7;
+  padding: 15px 5px;
+}
+#acceptGame .game-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#acceptGame button {
+  border: none;
+  border-radius: 15px;
+  padding: 15px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+#acceptGame .game-buttons button:first-child {
+  background: #ffb6d5;
+  color: #590027;
+}
+#acceptGame .game-buttons button:last-child {
+  background: #ffffff;
+  color: #74002e;
+}
+#acceptGame #gameNext {
+  display: none;
+  width: 100%;
+  margin-top: 15px;
+  background: #ffb6d5;
+  color: #590027;
+}
+#acceptGame #gameFeedback {
+  margin-top: 15px;
+  font-weight: bold;
+  color: #ffe0ed;
+}
+#acceptGame #gameResult {
+  display: none;
+  margin-top: 20px;
+  font-size: 19px;
+  line-height: 1.8;
+}
+</style>
+
+<script>
+(function(){
+const questions = [
+"Eza 7akيت ma3 بنت kel yom w dallayna 3am nemza7 sawa.",
+"Eza 3melt like la soura بنت 3al Instagram.",
+"Eza kent 3am 7كي ma3 بنت kent me3jeb fiya abel.",
+"Eza gherit 3layki bas ma 7كيت.",
+"Eza ma raddet 3layki kam se3a la2anno kent mashghoul.",
+"Eza 7كيت ma3ik 3an بنت tene w eltellik enna s7ab.",
+"Eza sar 3ande Bestie tene gheirik.",
+"Eza kent etla3 ma3 rfe2ate w ma 7كيت ma3ik kel el nhar.",
+"Eza ma 3ajabne shakhes w eltellik ma berta7lo.",
+"Eza 3melt follow la بنت jdide.",
+"Eza kent 3am nemza7 ma3ik w 2elt shi 3am yday2ik.",
+"Eza ma 7بيت e7kilik kel tafasil nhare.",
+"Eza 7ada 7aka 3annik shi w ana ma dakhalt bel mawdoo3.",
+"Eza kent 3am 7كي ma3ik w بنفس الوقت 3am radd 3a ghayrik.",
+"Eza 3melt surprise la بنت tene.",
+"Eza ma 7بيت warjike conversations bayne w bayn 7ada tene.",
+"Eza 2arrart safir ma3 rfe2ate w ma 3azamtik.",
+"Eza 7كيتlik enno fi بنت 3am te7اول تتقرب مني.",
+"Eza ma 7بيت 2ellِik wen ana kel ma etla3.",
+"Eza dallayt 3am 2ارنik b 7ada tene."
+];
+
+let index = 0;
+let answers = [];
+
+const question = document.getElementById("gameQuestion");
+const number = document.getElementById("gameNumber");
+const progress = document.getElementById("gameProgress");
+const buttons = document.getElementById("gameButtons");
+const feedback = document.getElementById("gameFeedback");
+const next = document.getElementById("gameNext");
+const result = document.getElementById("gameResult");
+
+function showQuestion(){
+  question.textContent = questions[index];
+  number.textContent = `Question ${index+1} / ${questions.length}`;
+  progress.style.width = ((index+1)/questions.length*100)+"%";
+  buttons.style.display = "flex";
+  feedback.textContent = "";
+  next.style.display = "none";
+}
+
+window.answerGame = function(answer){
+  answers[index] = answer;
+  buttons.style.display = "none";
+  feedback.textContent = answer === "yes"
+    ? "Okaaaay, accepted 😂💗"
+    : "Oopss, ma 2ebltiya 😭🚩";
+  next.style.display = "block";
+  next.textContent = index === questions.length-1
+    ? "Show my answers 💗"
+    : "Next question ➜";
+};
+
+window.nextGameQuestion = function(){
+  if(index < questions.length-1){
+    index++;
+    showQuestion();
+  } else {
+    question.style.display = "none";
+    number.style.display = "none";
+    buttons.style.display = "none";
+    next.style.display = "none";
+    feedback.textContent = "";
+    result.style.display = "block";
+
+    const accepted = answers.filter(a=>a==="yes").length;
+    const rejected = answers.length-accepted;
+
+    result.innerHTML = `
+      💗 خلصنا الأسئلة!
+      <br><br>
+      بتقبّلي: ${accepted} مرة 💕
+      <br>
+      ما بتقبّلي: ${rejected} مرة 🚫
+      <br><br>
+      ${accepted > rejected
+        ? "واضح إنك متسامحة معي كتيررر 😂💗"
+        : "يا ويلي شكلي بدي راجع حساباتي 😭"}
+      <br><br>
+      <button onclick="restartAcceptGame()"
+      style="background:#ffb6d5;color:#590027;width:100%">
+      Play Again ↻
+      </button>
+    `;
+  }
+};
+
+window.restartAcceptGame = function(){
+  index=0;
+  answers=[];
+  question.style.display="flex";
+  number.style.display="block";
+  result.style.display="none";
+  showQuestion();
+};
+
+showQuestion();
+})();
+</script>
 </body>
 </html>

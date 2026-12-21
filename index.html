@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,7 +14,8 @@ p{color:#ffb3cd;line-height:1.6;margin:10px 0}
 input{width:100%;padding:15px;border:2px solid #ff0a5c;border-radius:14px;font-size:16px;outline:none;margin:14px 0;text-align:center;background:#1a0008;color:#fff}
 input::placeholder{color:#ff7aa8}
 button{background:linear-gradient(90deg,#c8003d,#ff0a5c);color:#fff;border:none;padding:15px 28px;border-radius:999px;font-size:18px;font-weight:bold;cursor:pointer;width:100%;margin-top:10px;box-shadow:0 0 20px rgba(255,10,92,.7)}
-.blow-btn{background:linear-gradient(90deg,#ff0a5c,#ff5c8a) !important;font-size:20px !important;padding:18px !important}
+button:disabled{opacity:.6;cursor:default}
+.blow-btn{background:linear-gradient(90deg,#ff0a5c,#ff5c8a)!important;font-size:20px!important;padding:18px!important}
 .hidden{display:none}
 .big-num{font-size:160px;font-weight:900;color:#ff0a5c;animation:pop .9s ease;line-height:1;text-shadow:0 0 30px #ff0a5c}
 @keyframes pop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.3)}100%{transform:scale(1)}}
@@ -53,62 +55,33 @@ button{background:linear-gradient(90deg,#c8003d,#ff0a5c);color:#fff;border:none;
 .jar-title{font-size:28px!important}
 
 /* GARDEN PAGE */
-.garden-scene{
-background:linear-gradient(#dff5ff,#e8f9ff 55%,#9bdc91 55%,#62b86c);
-border:3px solid #ffb6d2;
-border-radius:22px;
-min-height:210px;
-padding:18px 10px;
-margin:18px 0;
-display:flex;
-flex-wrap:wrap;
-align-items:flex-end;
-justify-content:center;
-gap:7px;
-overflow:hidden;
-}
+.garden-scene{background:linear-gradient(#dff5ff,#e8f9ff 55%,#9bdc91 55%,#62b86c);border:3px solid #ffb6d2;border-radius:22px;min-height:210px;padding:18px 10px;margin:18px 0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:7px;overflow:hidden}
 .garden-flower{font-size:29px;animation:flowerGrow .6s ease both}
-@keyframes flowerGrow{
-from{transform:scale(0) translateY(20px)}
-to{transform:scale(1) translateY(0)}
-}
+@keyframes flowerGrow{from{transform:scale(0) translateY(20px)}to{transform:scale(1) translateY(0)}}
 .garden-title{color:#ff7aa8;font-size:29px}
-.garden-question{
-background:#fff0f6;
-border:2px solid #ffb6d2;
-border-radius:20px;
-padding:18px 12px;
-margin:15px 0;
-}
-.garden-question h2{
-color:#c8005a;
-font-size:20px;
-line-height:1.7;
-direction:rtl;
-}
-.garden-answer{
-width:100%;
-min-height:110px;
-margin-top:15px;
-padding:13px;
-border:2px solid #ff9fc5;
-border-radius:14px;
-background:white;
-color:#8b1747;
-font-size:16px;
-resize:vertical;
-outline:none;
-}
+.garden-question{background:#fff0f6;border:2px solid #ffb6d2;border-radius:20px;padding:18px 12px;margin:15px 0}
+.garden-question h2{color:#c8005a;font-size:20px;line-height:1.7;direction:rtl}
+.garden-answer{width:100%;min-height:110px;margin-top:15px;padding:13px;border:2px solid #ff9fc5;border-radius:14px;background:white;color:#8b1747;font-size:16px;resize:vertical;outline:none}
 .garden-counter{color:#ff7aa8;font-weight:bold;font-size:18px}
 .garden-finish{color:#ff5c9a;font-size:23px;font-weight:bold;line-height:1.6}
 .garden-hint{color:#ffb3cd;font-weight:bold}
+
+/* BLUSH WHEEL */
+.blush-title{color:#ff7aa8;font-size:29px}
+.blush-wheel-wrap{position:relative;width:min(290px,85vw);height:min(290px,85vw);margin:25px auto}
+.blush-wheel{width:100%;height:100%;border-radius:50%;border:7px solid #ffb3cd;background:conic-gradient(#ff5c8a 0deg 51deg,#ffc0d6 51deg 102deg,#c8003d 102deg 153deg,#ff7aa8 153deg 204deg,#ffd6e8 204deg 255deg,#ff2e7e 255deg 306deg,#ff9fc5 306deg 360deg);box-shadow:0 0 30px rgba(255,10,92,.6);transition:transform 2.5s cubic-bezier(.15,.7,.1,1)}
+.blush-pointer{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:35px;z-index:3}
+.blush-wheel-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:75px;height:75px;border-radius:50%;background:#4a0018;border:4px solid #ffd6e8;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 0 15px #ff0a5c}
+.blush-result{background:linear-gradient(180deg,#650027,#390014);border:2px solid #ff7aa8;border-radius:22px;padding:22px 15px;margin:18px 0;min-height:130px;display:flex;align-items:center;justify-content:center;color:#ffd6e8;font-size:21px;font-weight:bold;line-height:1.7}
+.blush-counter{color:#ff7aa8;font-size:18px;font-weight:bold}
+.blush-finish{color:#ff7aa8;font-size:23px;font-weight:bold;line-height:1.7}
 
 #loveGate{position:fixed;inset:0;background:linear-gradient(180deg,#1a0008,#4a0012,#8b0020);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
 #loveGate .gate-card{background:linear-gradient(180deg,#2b000e,#4a0018);border:2px solid #ff0a5c;border-radius:28px;padding:28px 18px;width:100%;max-width:380px;text-align:center;box-shadow:0 0 40px rgba(255,10,92,.6);position:relative;min-height:260px;overflow:hidden}
 #loveGate h1{font-size:28px}
 .gate-btns{position:relative;height:120px;margin-top:10px}
-#yesGate{width:auto !important;padding:14px 26px !important;position:absolute;left:12px;top:20px}
-#noGate{width:auto !important;padding:14px 22px !important;background:#333 !important;box-shadow:none;position:absolute;right:12px;top:20px;transition:.2s}
+#yesGate{width:auto!important;padding:14px 26px!important;position:absolute;left:12px;top:20px}
+#noGate{width:auto!important;padding:14px 22px!important;background:#333!important;box-shadow:none;position:absolute;right:12px;top:20px;transition:.2s}
 </style>
 </head>
 <body>
@@ -183,7 +156,7 @@ outline:none;
 <p style="font-size:30px">🩸💗🩸💗🩸</p>
 <p style="color:#ffb3cd">I love you, always.<br><b style="color:#ff2e7e">- Siraj</b></p>
 <button onclick="goPhotos()">photos ya amarr ➡️</button>
-<button onclick="backToCake()" style="background:#333 !important;box-shadow:none">⬅️ Back to Cake</button>
+<button onclick="backToCake()" style="background:#333!important;box-shadow:none">⬅️ Back to Cake</button>
 </div>
 
 <div class="card hidden" id="pagePhotos">
@@ -234,12 +207,7 @@ function blowOne(){var stillOn=candles.filter(c=>!c.classList.contains('off'));i
 function goPass2(){document.getElementById('pageCake').classList.add('hidden');document.getElementById('pagePass2').classList.remove('hidden');}
 function backToCake(){document.getElementById('pageMsg').classList.add('hidden');document.getElementById('pageCake').classList.remove('hidden');}
 function goPhotos(){document.getElementById('pageMsg').classList.add('hidden');document.getElementById('pagePhotos').classList.remove('hidden');window.scrollTo(0,0);}
-
-function goJar(){
-document.getElementById('pagePhotos').classList.add('hidden');
-document.getElementById('pageJar').classList.remove('hidden');
-window.scrollTo(0,0);
-}
+function goJar(){document.getElementById('pagePhotos').classList.add('hidden');document.getElementById('pageJar').classList.remove('hidden');window.scrollTo(0,0);}
 
 var jarReasons = [
 "1.De7kta bte5alline ensa kell hamme🥹❤",
@@ -344,23 +312,20 @@ var jarReasons = [
 "100. W a5er sabab w ahammon... LA2ANNA HIYE THOURAYA. W MA FI MENNA TENYE B KELL L DENYE 👑❤️"
 ];
 
-var jarIndex = 0;
-
+var jarIndex=0;
 function nextJarReason(){
-if(jarIndex < jarReasons.length){
-document.getElementById("jarReasonText").innerText = jarReasons[jarIndex];
+if(jarIndex<jarReasons.length){
+document.getElementById("jarReasonText").innerText=jarReasons[jarIndex];
 jarIndex++;
-document.getElementById("jarCounter").innerText = jarIndex + " / 100";
-
-if(jarIndex === 100){
+document.getElementById("jarCounter").innerText=jarIndex+" / 100";
+if(jarIndex===100){
 document.getElementById("jarBtn").classList.add("hidden");
 document.getElementById("toReasonsBtn").classList.remove("hidden");
-document.getElementById("jarReasonText").style.color = "#ff7aa8";
+document.getElementById("jarReasonText").style.color="#ff7aa8";
 startConfetti();
 }
 }
 }
-
 function goReasons(){
 document.getElementById('pageJar').classList.add('hidden');
 document.getElementById('pagePhotos').classList.add('hidden');
@@ -368,55 +333,48 @@ document.getElementById('pageReasons').classList.remove('hidden');
 window.scrollTo(0,0);
 }
 
-function startHearts(){setInterval(function(){var e=document.createElement('div');e.className='float-el';e.innerText=['🩸','💗','❤️','✨','🌹'][Math.floor(Math.random()*5)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(20+Math.random()*28)+'px';e.style.animationDuration=(3+Math.random()*2)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),5000);},400);}
-function startConfetti(){var colors=['🩸','💗','❤️','✨','🌹','⭐','🎉'];for(var i=0;i<90;i++){(function(i){setTimeout(function(){var e=document.createElement('div');e.className='confetti-el';e.innerText=colors[Math.floor(Math.random()*colors.length)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(18+Math.random()*22)+'px';e.style.animationDuration=(2+Math.random()*2)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4000);},i*25);})(i);}}
-
-/* ORIGINAL 20 REASONS */
-let reasons = [
-  "1. Your smile 😊💖 - bas tbetesme, albe byed7ak ma3ik w bensa kell l denye ✨",
-  "2. Your kindness 🥰 - albik 7anoun w tayyeb, bte7ebbe men kell albik w ma fi metlik 💕",
-  "3. Your laugh 😂❤️ - de7ktik a7la mousi2a, btemle l denye farah 🎶",
-  "4. You make me a better person 🌟 - ma3ik b7ess 7ale a7san, w bade sir a7san kermelik 💪",
-  "5. Home is wherever you are 🏠❤️ - wen ma tkoune, b7ess b aman w b dafa, ente bayte",
-  "6. Your eyes 👀💖 - 3younik fihon 7anan w 7ob, ma fiye shil 3youne 3annik",
-  "7. Your voice 🎤💗 - sotik biraayye7ne, law te7ke kell l nhar ma bmall mennik 🥹",
-  "8. You believe in me 🙏❤️ - hatta wa2et ana bd3af, ente bte2oulile kermely, w heik b2oum🥹❤",
-  "9. Every day with you feels like my favorite day ☀️🥰 - kell yom ma3ik b7esso youm mn ayemm hayet ma fe mena🙈❤❤",
-  "10. enty albi w kel hayety keefff beterkek haaa ana many metlon ana bhebek ww bady dally hadyy kmly la dhouf helmek heda rah ye2telni (17/12)yala kamlyy ba3den bahedlek🤭😂bmout feky🙈❤❤",
-  "11. Your ambition 🔥✨ - bte7lame b 7ob w bteshteghle b albik, w ana fakhor fik ktir🥹🫂",
-  "12. You make even boring days fun 🎉😍 - hatta l wa2et l fade, ma3ik bseer ahla wa2et",
-  "13. Your heart ❤️‍🩹💕 - albik 7anoun w biwsa3 l kell, w ana lwaheed 3ayesh fi sme3ty?😂🙈❤❤ ",
-  "14. I love the way you get excited about small things 🥹✨ - 7amesik l zghir byekhod albe",
-  "15. Enty 💎❤️ - enty l sabab, enty kell l reasons, enty kell shi",
-  "16. You are my home, my peace, and my favorite person 🏠🕊️💖 - ente saleme, w ra7te, w a7la 7ada b hayete",
-  "17. Your support 🤝💪❤️ - wa2et bet3ab, ente l albii l ma fe 8erek fe, ente li btew2afe 7adde bala ma oul🥹🥺💫❤❤",
-  "18. Your presence 🌹✨ - bas tkoune 7adde, kell shi bseer ahwan w adfa w a7la",
-  "19. Your beautiful soul 😇💖 - rou7ik 7elwe w ndife, ma fi 7ada metlik b kell l denye",
-  "20. Last but not least... 🫂❤️ - I love you forever, and my heart opens its doors to you onliii 🥹💖"
+let reasons=[
+"1. Your smile 😊💖 - bas tbetesme, albe byed7ak ma3ik w bensa kell l denye ✨",
+"2. Your kindness 🥰 - albik 7anoun w tayyeb, bte7ebbe men kell albik w ma fi metlik 💕",
+"3. Your laugh 😂❤️ - de7ktik a7la mousi2a, btemle l denye farah 🎶",
+"4. You make me a better person 🌟 - ma3ik b7ess 7ale a7san, w bade sir a7san kermelik 💪",
+"5. Home is wherever you are 🏠❤️ - wen ma tkoune, b7ess b aman w b dafa, ente bayte",
+"6. Your eyes 👀💖 - 3younik fihon 7anan w 7ob, ma fiye shil 3youne 3annik",
+"7. Your voice 🎤💗 - sotik biraayye7ne, law te7ke kell l nhar ma bmall mennik 🥹",
+"8. You believe in me 🙏❤️ - hatta wa2et ana bd3af, ente bte2oulile kermely, w heik b2oum🥹❤",
+"9. Every day with you feels like my favorite day ☀️🥰 - kell yom ma3ik b7esso youm mn ayemm hayet ma fe mena🙈❤❤",
+"10. enty albi w kel hayety keefff beterkek haaa ana many metlon ana bhebek ww bady dally hadyy kmly la dhouf helmek heda rah ye2telni (17/12)yala kamlyy ba3den bahedlek🤭😂bmout feky🙈❤❤",
+"11. Your ambition 🔥✨ - bte7lame b 7ob w bteshteghle b albik, w ana fakhor fik ktir🥹🫂",
+"12. You make even boring days fun 🎉😍 - hatta l wa2et l fade, ma3ik bseer ahla wa2et",
+"13. Your heart ❤️‍🩹💕 - albik 7anoun w biwsa3 l kell, w ana lwaheed 3ayesh fi sme3ty?😂🙈❤❤",
+"14. I love the way you get excited about small things 🥹✨ - 7amesik l zghir byekhod albe",
+"15. Enty 💎❤️ - enty l sabab, enty kell l reasons, enty kell shi",
+"16. You are my home, my peace, and my favorite person 🏠🕊️💖 - ente saleme, w ra7te, w a7la 7ada b hayete",
+"17. Your support 🤝💪❤️ - wa2et bet3ab, ente l albii l ma fe 8erek fe, ente li btew2afe 7adde bala ma oul🥹🥺💫❤❤",
+"18. Your presence 🌹✨ - bas tkoune 7adde, kell shi bseer ahwan w adfa w a7la",
+"19. Your beautiful soul 😇💖 - rou7ik 7elwe w ndife, ma fi 7ada metlik b kell l denye",
+"20. Last but not least... 🫂❤️ - I love you forever, and my heart opens its doors to you onliii 🥹💖"
 ];
 
-let ri = 0;
-let rcolors = ["#ff2e7e","#ff7aa8","#ffd6e8","#ff5c8a","#ffb3cd","#ffffff"];
-
-function nextReason() {
-  if (ri < reasons.length) {
-    let el = document.getElementById("reasonText");
-    el.innerText = reasons[ri];
-    el.style.color = rcolors[ri % rcolors.length];
-    ri++;
-    document.getElementById("counter").innerText = ri + " / 20";
-
-    if (ri === reasons.length) {
-      document.getElementById("reasonBtn").classList.add("hidden");
-      document.getElementById("continueGardenBtn").classList.remove("hidden");
-    }
-  }
+let ri=0;
+let rcolors=["#ff2e7e","#ff7aa8","#ffd6e8","#ff5c8a","#ffb3cd","#ffffff"];
+function nextReason(){
+if(ri<reasons.length){
+let el=document.getElementById("reasonText");
+el.innerText=reasons[ri];
+el.style.color=rcolors[ri%rcolors.length];
+ri++;
+document.getElementById("counter").innerText=ri+" / 20";
+if(ri===reasons.length){
+document.getElementById("reasonBtn").classList.add("hidden");
+document.getElementById("continueGardenBtn").classList.remove("hidden");
+}
+}
 }
 
 /* GARDEN QUESTIONS */
-var gardenIndex = 0;
-
-var gardenQuestions = [
+var gardenIndex=0;
+var gardenQuestions=[
 "شو الوعد اللي بتتمني نضل محافظين عليه طول العمر؟",
 "لو في سؤال واحد بتسأليني ياه ولازم جاوب بصراحة، شو بتسأليني؟",
 "في شخص بتتمني يرجع يحكي معك؟",
@@ -438,205 +396,228 @@ var gardenQuestions = [
 "في شي نفسك تقوليلي ياه بس ما قدرتي؟",
 "شو أكبر سر مخبّايتيه؟"
 ];
-
-var flowerTypes = ["🌷","🌹","🌸","🌺","🌼","🌻","🪻","💐"];
+var flowerTypes=["🌷","🌹","🌸","🌺","🌼","🌻","🪻","💐"];
 
 function createGardenPage(){
-  var gardenPage = document.createElement("div");
-  gardenPage.className = "card hidden";
-  gardenPage.id = "pageGarden";
-
-  gardenPage.innerHTML = `
-    <div style="font-size:55px">🌷🎀🌸</div>
-    <h1 class="garden-title">Thouraya's Garden 💗</h1>
-    <p>Every answer plants a flower in your little garden. Let's make it bloom! 🥹🌷</p>
-
-    <div class="garden-scene" id="flowerGarden">
-      <div class="garden-flower">🌱</div>
-    </div>
-
-    <p class="garden-counter" id="flowerCounter">🌸 0 / 20 Flowers</p>
-
-    <div id="gardenQuiz">
-      <p class="garden-hint" id="gardenNumber">Question 1 / 20</p>
-      <div class="garden-question">
-        <h2 id="gardenQuestionText"></h2>
-        <textarea id="gardenAnswer" class="garden-answer"
-        placeholder="Write your answer here... 💌"></textarea>
-      </div>
-      <button onclick="plantFlower()">Plant My Flower 🌷</button>
-    </div>
-
-    <div id="gardenFinish" class="hidden">
-      <div style="font-size:65px">🌸🌷🌹🌺</div>
-      <p class="garden-finish">LOOK AT YOUR BEAUTIFUL GARDEN! 🥹💗</p>
-      <p>20 answers, 20 flowers, and one very special garden. 🎀</p>
-      <div style="font-size:35px">🦋🌼🦋🌷🦋</div>
-      <p style="color:#ff7aa8;font-weight:bold">
-        Your garden will always be full of flowers. ❤️
-      </p>
-    </div>
-
-    <p style="margin-top:15px">Made with love, for Thouraya 💗</p>
-  `;
-
-  document.body.appendChild(gardenPage);
-
-  var gardenButton = document.createElement("button");
-  gardenButton.id = "continueGardenBtn";
-  gardenButton.className = "hidden";
-  gardenButton.innerText = "Continue to Your Garden 🌸 ➡️";
-  gardenButton.onclick = goGarden;
-
-  document.getElementById("pageReasons").appendChild(gardenButton);
+var gardenPage=document.createElement("div");
+gardenPage.className="card hidden";
+gardenPage.id="pageGarden";
+gardenPage.innerHTML=`
+<div style="font-size:55px">🌷🎀🌸</div>
+<h1 class="garden-title">Thouraya's Garden 💗</h1>
+<p>Every answer plants a flower in your little garden. Let's make it bloom! 🥹🌷</p>
+<div class="garden-scene" id="flowerGarden"><div class="garden-flower">🌱</div></div>
+<p class="garden-counter" id="flowerCounter">🌸 0 / 20 Flowers</p>
+<div id="gardenQuiz">
+<p class="garden-hint" id="gardenNumber">Question 1 / 20</p>
+<div class="garden-question">
+<h2 id="gardenQuestionText"></h2>
+<textarea id="gardenAnswer" class="garden-answer" placeholder="Write your answer here... 💌"></textarea>
+</div>
+<button onclick="plantFlower()">Plant My Flower 🌷</button>
+</div>
+<div id="gardenFinish" class="hidden">
+<div style="font-size:65px">🌸🌷🌹🌺</div>
+<p class="garden-finish">LOOK AT YOUR BEAUTIFUL GARDEN! 🥹💗</p>
+<p>20 answers, 20 flowers, and one very special garden. 🎀</p>
+<div style="font-size:35px">🦋🌼🦋🌷🦋</div>
+<p style="color:#ff7aa8;font-weight:bold">Your garden will always be full of flowers. ❤️</p>
+</div>
+<p style="margin-top:15px">Made with love, for Thouraya 💗</p>`;
+document.body.appendChild(gardenPage);
+var gardenButton=document.createElement("button");
+gardenButton.id="continueGardenBtn";
+gardenButton.className="hidden";
+gardenButton.innerText="Continue to Your Garden 🌸 ➡️";
+gardenButton.onclick=goGarden;
+document.getElementById("pageReasons").appendChild(gardenButton);
 }
 
 function goGarden(){
-  document.getElementById("pageReasons").classList.add("hidden");
-  document.getElementById("pageGarden").classList.remove("hidden");
-
-  gardenIndex = 0;
-
-  document.getElementById("flowerGarden").innerHTML =
-    '<div class="garden-flower">🌱</div>';
-
-  document.getElementById("flowerCounter").innerText =
-    "🌸 0 / 20 Flowers";
-
-  document.getElementById("gardenQuiz").classList.remove("hidden");
-  document.getElementById("gardenFinish").classList.add("hidden");
-  document.getElementById("gardenAnswer").value = "";
-
-  showGardenQuestion();
-  window.scrollTo(0,0);
+document.getElementById("pageReasons").classList.add("hidden");
+document.getElementById("pageGarden").classList.remove("hidden");
+gardenIndex=0;
+document.getElementById("flowerGarden").innerHTML='<div class="garden-flower">🌱</div>';
+document.getElementById("flowerCounter").innerText="🌸 0 / 20 Flowers";
+document.getElementById("gardenQuiz").classList.remove("hidden");
+document.getElementById("gardenFinish").classList.add("hidden");
+document.getElementById("gardenAnswer").value="";
+showGardenQuestion();
+window.scrollTo(0,0);
 }
-
 function showGardenQuestion(){
-  document.getElementById("gardenNumber").innerText =
-    "Question " + (gardenIndex + 1) + " / 20";
-
-  document.getElementById("gardenQuestionText").innerText =
-    gardenQuestions[gardenIndex];
+document.getElementById("gardenNumber").innerText="Question "+(gardenIndex+1)+" / 20";
+document.getElementById("gardenQuestionText").innerText=gardenQuestions[gardenIndex];
+}
+function plantFlower(){
+var answer=document.getElementById("gardenAnswer").value.trim();
+if(!answer){alert("Write your answer first! 🌸💗");return;}
+var flower=document.createElement("div");
+flower.className="garden-flower";
+flower.innerText=flowerTypes[gardenIndex%flowerTypes.length];
+document.getElementById("flowerGarden").appendChild(flower);
+gardenIndex++;
+document.getElementById("flowerCounter").innerText="🌸 "+gardenIndex+" / 20 Flowers";
+document.getElementById("gardenAnswer").value="";
+if(gardenIndex===20){
+document.getElementById("gardenQuiz").classList.add("hidden");
+document.getElementById("gardenFinish").classList.remove("hidden");
+startConfetti();
+for(var i=0;i<12;i++){
+var extraFlower=document.createElement("div");
+extraFlower.className="garden-flower";
+extraFlower.innerText=flowerTypes[i%flowerTypes.length];
+document.getElementById("flowerGarden").appendChild(extraFlower);
+}
+}else{showGardenQuestion();}
+window.scrollTo(0,document.body.scrollHeight);
 }
 
-function plantFlower(){
-  var answer = document.getElementById("gardenAnswer").value.trim();
+/* BLUSH WHEEL 💗 - 20 QUESTIONS */
+var blushQuestions=[
+"Min howwe el shakhes yalle byed7akkik bser3a?",
+"Shou aktar shi bykhalle 2albek yed2?",
+"3am betebtasme la7alik lama ywaslik message men 7ada?",
+"Shou aktar green flag bte7ebbe bel shakhes?",
+"Shou a7la compliment sme3tih bi 7ayetik?",
+"Min by2dar y7assen mazaajik bser3a?",
+"Shou aktar shi bykhalli weshik ye7mar?",
+"Be honest... btetkhajale lama 7ada yemda7ik?",
+"Shou na2tet da3fik lama te7ebbe shakhes?",
+"Min btekhtare t2adde ma3o nhar kello fun?",
+"Shou el message yalle betetmanni ywaslik?",
+"Shou no3 el attention yalle bte7ebbe aktar?",
+"Marra 3ejebik 7ada w khabbayti el mawdoo3?",
+"Shou a7la shi momken 7ada ya3mlo kermelik?",
+"Min awel shakhes btekhtare t2ellilo lama ysir ma3ik shi 7elo?",
+"Shou shi bykhalli el shakhes ma byentasa?",
+"Shou a7la nickname bte7ebbe yend3alik fi?",
+"Min byed7akkik 7atta lama ykoun mazaajik ta7et?",
+"Shou howwe el perfect day bel nesbe elik?",
+"Okayyy... min 3am ykhalliki tetkhajale hala2? 👀💗"
+];
 
-  if(!answer){
-    alert("Write your answer first! 🌸💗");
-    return;
-  }
+var blushIndex=0;
+var blushRotation=0;
+var blushBusy=false;
 
-  var flower = document.createElement("div");
-  flower.className = "garden-flower";
-  flower.innerText = flowerTypes[gardenIndex % flowerTypes.length];
+function createBlushWheel(){
+var page=document.createElement("div");
+page.className="card hidden";
+page.id="pageBlush";
+page.innerHTML=`
+<div style="font-size:55px">💗🎀🫣</div>
+<h1 class="blush-title">Blush Wheel 💗</h1>
+<p>Yalla Thouraya, it's time for some confessions! 😂 Douwre el wheel w jawbe b sara7a 👀</p>
+<div class="blush-wheel-wrap">
+<div class="blush-pointer">💗</div>
+<div class="blush-wheel" id="blushWheel"></div>
+<div class="blush-wheel-center">🎀</div>
+</div>
+<div class="blush-result" id="blushResult">Kabse 3al button w khallina nshouf shou byetla3! 🫣</div>
+<p class="blush-counter" id="blushCounter">0 / 20 Questions</p>
+<button id="spinBlushBtn" onclick="spinBlushWheel()">SPIN THE WHEEL 🎡💗</button>
+<div id="blushFinish" class="hidden">
+<div style="font-size:55px">🎀💗🌷</div>
+<p class="blush-finish">YOU DID ITTT! 🥹💗</p>
+<p>20 questions, 20 answers, w kteer secrets 😂🫣</p>
+<button onclick="restartBlush()">Play Again? 🎡</button>
+<button onclick="startConfetti()">Celebrateee! 🎉</button>
+</div>`;
+document.body.appendChild(page);
 
-  document.getElementById("flowerGarden").appendChild(flower);
+var nextBtn=document.createElement("button");
+nextBtn.id="continueBlushBtn";
+nextBtn.innerText="Continue to Blush Wheel 🎡💗";
+nextBtn.onclick=goBlush;
+document.getElementById("gardenFinish").appendChild(nextBtn);
+}
 
-  gardenIndex++;
+function goBlush(){
+document.getElementById("pageGarden").classList.add("hidden");
+document.getElementById("pageBlush").classList.remove("hidden");
+window.scrollTo(0,0);
+}
 
-  document.getElementById("flowerCounter").innerText =
-    "🌸 " + gardenIndex + " / 20 Flowers";
+function spinBlushWheel(){
+if(blushBusy||blushIndex>=blushQuestions.length)return;
+blushBusy=true;
+var wheel=document.getElementById("blushWheel");
+var button=document.getElementById("spinBlushBtn");
+button.disabled=true;
+button.innerText="SPINNINGGG... 🎡";
+blushRotation+=1440+Math.floor(Math.random()*360);
+wheel.style.transform="rotate("+blushRotation+"deg)";
+setTimeout(function(){
+document.getElementById("blushResult").innerText=blushQuestions[blushIndex];
+blushIndex++;
+document.getElementById("blushCounter").innerText=blushIndex+" / 20 Questions";
+startConfetti();
+if(blushIndex===blushQuestions.length){
+button.classList.add("hidden");
+document.getElementById("blushFinish").classList.remove("hidden");
+}else{
+button.disabled=false;
+button.innerText="SPIN AGAINNN 🎡💗";
+}
+blushBusy=false;
+window.scrollTo(0,document.body.scrollHeight);
+},2600);
+}
 
-  document.getElementById("gardenAnswer").value = "";
-
-  if(gardenIndex === 20){
-    document.getElementById("gardenQuiz").classList.add("hidden");
-    document.getElementById("gardenFinish").classList.remove("hidden");
-
-    startConfetti();
-
-    for(var i=0;i<12;i++){
-      var extraFlower = document.createElement("div");
-      extraFlower.className = "garden-flower";
-      extraFlower.innerText = flowerTypes[i % flowerTypes.length];
-      document.getElementById("flowerGarden").appendChild(extraFlower);
-    }
-  }else{
-    showGardenQuestion();
-  }
-
-  window.scrollTo(0,document.body.scrollHeight);
+function restartBlush(){
+blushIndex=0;
+blushRotation=0;
+blushBusy=false;
+document.getElementById("blushWheel").style.transform="rotate(0deg)";
+document.getElementById("blushResult").innerText="Yalla, ready for more confessions? 🫣💗";
+document.getElementById("blushCounter").innerText="0 / 20 Questions";
+document.getElementById("blushFinish").classList.add("hidden");
+var button=document.getElementById("spinBlushBtn");
+button.classList.remove("hidden");
+button.disabled=false;
+button.innerText="SPIN THE WHEEL 🎡💗";
+window.scrollTo(0,0);
 }
 
 /* CONFETTI AND HEARTS */
-function startHearts(){
-  setInterval(function(){
-    var e=document.createElement('div');
-    e.className='float-el';
-    e.innerText=['🩸','💗','❤️','✨','🌹'][Math.floor(Math.random()*5)];
-    e.style.left=Math.random()*100+'vw';
-    e.style.fontSize=(20+Math.random()*28)+'px';
-    e.style.animationDuration=(3+Math.random()*2)+'s';
-    document.body.appendChild(e);
-    setTimeout(()=>e.remove(),5000);
-  },400);
-}
-
-function startConfetti(){
-  var colors=['🩸','💗','❤️','✨','🌹','⭐','🎉'];
-  for(var i=0;i<90;i++){
-    (function(i){
-      setTimeout(function(){
-        var e=document.createElement('div');
-        e.className='confetti-el';
-        e.innerText=colors[Math.floor(Math.random()*colors.length)];
-        e.style.left=Math.random()*100+'vw';
-        e.style.fontSize=(18+Math.random()*22)+'px';
-        e.style.animationDuration=(2+Math.random()*2)+'s';
-        document.body.appendChild(e);
-        setTimeout(()=>e.remove(),4000);
-      },i*25);
-    })(i);
-  }
-}
+function startHearts(){setInterval(function(){var e=document.createElement('div');e.className='float-el';e.innerText=['🩸','💗','❤️','✨','🌹'][Math.floor(Math.random()*5)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(20+Math.random()*28)+'px';e.style.animationDuration=(3+Math.random()*2)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),5000);},400);}
+function startConfetti(){var colors=['🩸','💗','❤️','✨','🌹','⭐','🎉'];for(var i=0;i<90;i++){(function(i){setTimeout(function(){var e=document.createElement('div');e.className='confetti-el';e.innerText=colors[Math.floor(Math.random()*colors.length)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(18+Math.random()*22)+'px';e.style.animationDuration=(2+Math.random()*2)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4000);},i*25);})(i);}}
 
 /* PASSWORD ENTER KEY */
-document.getElementById('p1').addEventListener('keydown',function(e){
-  if(e.key==='Enter'){check1();}
-});
-
-document.getElementById('p2').addEventListener('keydown',function(e){
-  if(e.key==='Enter'){check2();}
-});
+document.getElementById('p1').addEventListener('keydown',function(e){if(e.key==='Enter'){check1();}});
+document.getElementById('p2').addEventListener('keydown',function(e){if(e.key==='Enter'){check2();}});
 
 /* NO BUTTON */
-var noGate = document.getElementById('noGate');
-var tries = 0;
-
+var noGate=document.getElementById('noGate');
+var tries=0;
 function moveNo(){
-  tries++;
-  var msgs = ["Laa 😜","Ma fike temskine 😂","Jarribe marra tenye 🙄","Ok ok, kabse Siraj 😍"];
-  document.getElementById('gateMsg').innerText = msgs[Math.min(tries-1,3)];
-
-  var x = Math.random()*60;
-  var y = Math.random()*60;
-
-  noGate.style.right = x + '%';
-  noGate.style.top = y + 'px';
-
-  if(tries >= 4){
-    noGate.innerText = "Ok, Ma 7ada 🥲";
-    noGate.onclick = function(){
-      document.getElementById('gateMsg').innerText =
-      "Ok, mne7tarem khiyarik. Eza ghayyarte ra2yik, kabse Siraj ❤️";
-    };
-    noGate.onmouseover = null;
-    noGate.ontouchstart = null;
-  }
+tries++;
+var msgs=["Laa 😜","Ma fike temskine 😂","Jarribe marra tenye 🙄","Ok ok, kabse Siraj 😍"];
+document.getElementById('gateMsg').innerText=msgs[Math.min(tries-1,3)];
+var x=Math.random()*60;
+var y=Math.random()*60;
+noGate.style.right=x+'%';
+noGate.style.top=y+'px';
+if(tries>=4){
+noGate.innerText="Ok, Ma 7ada 🥲";
+noGate.onclick=function(){document.getElementById('gateMsg').innerText="Ok, mne7tarem khiyarik. Eza ghayyarte ra2yik, kabse Siraj ❤️";};
+noGate.onmouseover=null;
+noGate.ontouchstart=null;
 }
-
+}
 noGate.addEventListener('mouseover',moveNo);
 noGate.addEventListener('touchstart',moveNo);
 
 function openGate(){
-  document.getElementById('loveGate').style.display = 'none';
-  var bg = document.getElementById('bgMusic');
-  if(bg){bg.play().catch(function(){});}
+document.getElementById('loveGate').style.display='none';
+var bg=document.getElementById('bgMusic');
+if(bg){bg.play().catch(function(){});}
 }
 
-/* CREATE THE GARDEN AFTER THE PAGE ELEMENTS EXIST */
+/* CREATE PAGES IN THE CORRECT ORDER */
 createGardenPage();
+createBlushWheel();
 
 </script>
 </body>

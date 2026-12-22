@@ -43,8 +43,6 @@ button:disabled{opacity:.6;cursor:default}
 .confetti-el{position:fixed;top:-20px;pointer-events:none;z-index:20;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
 .photo{width:100%;border-radius:20px;margin:12px 0;display:block}
-
-/* JAR PAGE */
 .jar-icon{font-size:100px;margin:15px auto;animation:jarFloat 2s infinite ease-in-out}
 @keyframes jarFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
 .jar-box{background:linear-gradient(180deg,#650027,#390014);border:2px solid #ff7aa8;border-radius:22px;padding:22px 15px;margin:20px 0;box-shadow:0 0 25px rgba(255,10,92,.35);min-height:150px;display:flex;align-items:center;justify-content:center}
@@ -52,8 +50,6 @@ button:disabled{opacity:.6;cursor:default}
 .jar-counter{font-size:17px;color:#ff7aa8;font-weight:bold;margin-top:12px}
 .jar-small{font-size:14px;color:#ffb3cd}
 .jar-title{font-size:28px!important}
-
-/* GARDEN PAGE */
 .garden-scene{background:linear-gradient(#dff5ff,#e8f9ff 55%,#9bdc91 55%,#62b86c);border:3px solid #ffb6d2;border-radius:22px;min-height:210px;padding:18px 10px;margin:18px 0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:7px;overflow:hidden}
 .garden-flower{font-size:29px;animation:flowerGrow .6s ease both}
 @keyframes flowerGrow{from{transform:scale(0) translateY(20px)}to{transform:scale(1) translateY(0)}}
@@ -64,8 +60,6 @@ button:disabled{opacity:.6;cursor:default}
 .garden-counter{color:#ff7aa8;font-weight:bold;font-size:18px}
 .garden-finish{color:#ff5c9a;font-size:23px;font-weight:bold;line-height:1.6}
 .garden-hint{color:#ffb3cd;font-weight:bold}
-
-/* BLUSH WHEEL */
 .blush-title{color:#ff7aa8;font-size:29px}
 .blush-wheel-wrap{position:relative;width:min(290px,85vw);height:min(290px,85vw);margin:25px auto}
 .blush-wheel{width:100%;height:100%;border-radius:50%;border:7px solid #ffb3cd;background:conic-gradient(#ff5c8a 0deg 51deg,#ffc0d6 51deg 102deg,#c8003d 102deg 153deg,#ff7aa8 153deg 204deg,#ffd6e8 204deg 255deg,#ff2e7e 255deg 306deg,#ff9fc5 306deg 360deg);box-shadow:0 0 30px rgba(255,10,92,.6);transition:transform 2.5s cubic-bezier(.15,.7,.1,1)}
@@ -74,7 +68,23 @@ button:disabled{opacity:.6;cursor:default}
 .blush-result{background:linear-gradient(180deg,#650027,#390014);border:2px solid #ff7aa8;border-radius:22px;padding:22px 15px;margin:18px 0;min-height:130px;display:flex;align-items:center;justify-content:center;color:#ffd6e8;font-size:21px;font-weight:bold;line-height:1.7}
 .blush-counter{color:#ff7aa8;font-size:18px;font-weight:bold}
 .blush-finish{color:#ff7aa8;font-size:23px;font-weight:bold;line-height:1.7}
-
+/* ACCEPT GAME */
+#acceptGame{font-family:Arial,sans-serif;padding:20px 12px;color:white;text-align:center}
+#acceptGame .game-card{max-width:430px;margin:auto;padding:28px 20px;border-radius:25px;background:linear-gradient(145deg,#350016,#78002e,#b51c59);box-shadow:0 10px 35px #0005}
+#acceptGame .game-tag{color:#ffb6d5;font-size:12px;letter-spacing:2px;margin-bottom:15px}
+#acceptGame h2{font-size:26px;margin:8px 0}
+#acceptGame .game-sub{color:#ffd5e5;font-size:13px}
+#acceptGame .game-progress{height:7px;background:#ffffff30;border-radius:20px;margin:25px 0 12px;overflow:hidden}
+#acceptGame #gameProgress{width:5%;height:100%;background:#ff9bc5;transition:width .3s}
+#acceptGame #gameNumber{font-size:12px;color:#ffd0e3}
+#acceptGame .game-question{min-height:130px;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:bold;line-height:1.7;padding:15px 5px}
+#acceptGame .game-buttons{display:flex;flex-direction:column;gap:12px}
+#acceptGame button{border:none;border-radius:15px;padding:15px;font-size:16px;font-weight:bold;cursor:pointer}
+#acceptGame .game-buttons button:first-child{background:#ffb6d5;color:#590027}
+#acceptGame .game-buttons button:last-child{background:#fff;color:#74002e}
+#acceptGame #gameNext{display:none;width:100%;margin-top:15px;background:#ffb6d5;color:#590027}
+#acceptGame #gameFeedback{margin-top:15px;font-weight:bold;color:#ffe0ed}
+#acceptGame #gameResult{display:none;margin-top:20px;font-size:19px;line-height:1.8}
 #loveGate{position:fixed;inset:0;background:linear-gradient(180deg,#1a0008,#4a0012,#8b0020);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
 #loveGate .gate-card{background:linear-gradient(180deg,#2b000e,#4a0018);border:2px solid #ff0a5c;border-radius:28px;padding:28px 18px;width:100%;max-width:380px;text-align:center;box-shadow:0 0 40px rgba(255,10,92,.6);position:relative;min-height:260px;overflow:hidden}
 #loveGate h1{font-size:28px}
@@ -85,112 +95,47 @@ button:disabled{opacity:.6;cursor:default}
 </head>
 <body>
 
-<div id="loveGate">
-  <div class="gate-card">
-    <div style="font-size:52px">🩸💗</div>
-    <h1>Entyy alb min,mn btheby? ❤️</h1>
-    <p>Jawebe b sara7a... 🫣</p>
-    <div class="gate-btns">
-      <button id="yesGate" onclick="openGate()">Siraj 😍</button>
-      <button id="noGate">Ma 7ada 🙄🤪</button>
+<div id="loveGate"><div class="gate-card"><div style="font-size:52px">🩸💗</div><h1>Entyy alb min,mn btheby? ❤️</h1><p>Jawebe b sara7a... 🫣</p><div class="gate-btns"><button id="yesGate" onclick="openGate()">Siraj 😍</button><button id="noGate">Ma 7ada 🙄🤪</button></div><p id="gateMsg" style="font-size:14px;min-height:20px"></p></div></div>
+
+<div class="card" id="page1"><div style="font-size:52px">🩸💗</div><h1>Welcome, Thouraya!</h1><p>I've made this little corner just for you.<br>Let's see if it's really you...</p><p><b style="color:#ff2e7e">Enter the password:</b></p><input id="p1" type="text" placeholder="You are the Queen of which month? 🫣❤🥰"><button onclick="check1()">Enter 🩸</button><p id="err" class="hidden" style="color:#ff4d6d">Try again, my queen 👑</p></div>
+
+<div class="card hidden" id="pageCount"><div class="balloon">🩸💗🩸</div><div id="countNum" class="big-num">3</div><p style="font-size:22px;font-weight:bold;color:#ff2e7e">Get ready, my queen... 👑</p></div>
+
+<div class="card hidden" id="pageBday"><div class="balloon">🩸🎈🩸🎈🩸</div><div class="big-bday">HAPPY<br>BIRTHDAY<br>THOURAYA!</div><div class="sub-bday">🎂 My Queen of December 👑</div><p>Make a wish...</p><button onclick="goCake()">See Your Cake 🎂 ➡️</button></div>
+
+<div class="card hidden" id="pageCake"><div class="balloon">🩸🩸🩸🩸🩸</div><h1>Blow Them All! 🕯️</h1><p><span id="leftCount" style="color:#ff2e7e;font-weight:bold;font-size:20px">5 candles left</span></p><div class="cake-wrap"><div class="candles-row" id="candlesRow"></div><div class="tier tier1"><div class="drip"></div>💗 🌹 💗</div><div class="tier tier2"><div class="drip"></div>🩸 💗 🩸 💗 🩸</div><div class="tier tier3"><div class="drip"></div>🎀 💗 🎀 💗 🎀</div><div class="plate"></div></div><button class="blow-btn" id="blowBtn" onclick="blowOne()">Blow the Candle 💨🕯️</button><p id="wish" class="hidden" style="font-size:24px;color:#ff2e7e;font-weight:bold">✨ Your wish will come true! ✨</p><div id="afterBlow" class="hidden"><p>YAYYY! You did it! 🎉</p><button onclick="goPass2()">One Last Surprise 🔒 ➡️</button></div></div>
+
+<div class="card hidden" id="pagePass2"><div style="font-size:52px">🔒🩸</div><h1>One More Secret...</h1><p>Almost there, my queen!<br>Enter the password again to read my message:</p><input id="p2" type="text" placeholder="what's my heart name?🙈🤭❤🫂"><button onclick="check2()">Open My Message 💌</button><p id="err2" class="hidden" style="color:#ff4d6d">Try again, my queen 👑</p></div>
+
+<div class="card hidden" id="pageMsg"><div style="font-size:52px">👑🩸💗</div><h1>You Are My World 🌍</h1><p style="font-size:40px">🎁 🌍 ✨ 🩸💗</p><p style="font-size:18px;color:#ffd6e8;direction:rtl">MY QWEENN🤗❤❤ ALBIII💫🎀 3OMRYY✨🌙 ROUHII❣️🎀 - HAPPY BIRTHDAY albii ma tensy tetmany🤭❤❤ XX – VIII – XV – XXI – XVIII – I – XXV – I ❤️</p><p style="font-size:30px">🩸💗🩸💗🩸</p><p style="color:#ffb3cd">I love you, always.<br><b style="color:#ff2e7e">- Siraj</b></p><button onclick="goPhotos()">photos ya amarr ➡️</button><button onclick="backToCake()" style="background:#333!important;box-shadow:none">⬅️ Back to Cake</button></div>
+
+<div class="card hidden" id="pagePhotos"><div style="font-size:52px">📸💗</div><h1>999aammarrryyyyy🙈😂❤❤</h1><p>3a2bel el meye ya nour 3youni y5alely manzarek w shaklek ma beterkek law la e5er hayety🫂❤🥹</p><img src="soura1.jpg" class="photo"><img src="soura2.jpg" class="photo"><img src="soura3.jpg" class="photo"><p style="font-size:18px;color:#ffd6e8">A little surprise is waiting for you... 🫙💗</p><button onclick="goJar()">Continue to Jar 💗 ➡️</button></div>
+
+<div class="card hidden" id="pageJar"><div style="font-size:52px">👑🩸💗</div><h1 class="jar-title">100 Reasons Why You're Special 🫙</h1><p>100 reasons, just for my queen Thouraya 👑</p><div class="jar-icon">🫙</div><p class="jar-small">Kabse 3al kabse la tshoufe kel sabab... 🥹💗</p><div class="jar-box"><p class="jar-reason" id="jarReasonText">Your 100 reasons are waiting inside... 💌</p></div><button id="jarBtn" onclick="nextJarReason()">Open a Reason 💗 ➡️</button><p class="jar-counter" id="jarCounter">0 / 100</p><p style="margin-top:18px">Made with love, for Thouraya ❤️</p><button id="toReasonsBtn" class="hidden" onclick="goReasons()">Continue to 20 Reasons 💖 ➡️</button></div>
+
+<div class="card hidden" id="pageReasons"><div style="font-size:52px">💖</div><h1 style="font-size:28px">20 Reasons Why I Love You 💖</h1><p id="reasonText" style="font-size:20px;color:#ffd6e8;min-height:80px;font-weight:bold">Kabse 3al kabse la tshoufe awal sabab 🥹👇</p><button onclick="nextReason()" id="reasonBtn">Next Reason 💕 ➡️</button><p id="counter" style="color:#ff7aa8;margin-top:10px">0 / 20</p><p style="margin-top:15px">I love you, always. ❤️<br><b style="color:#ff2e7e">- Siraj</b></p></div>
+
+<!-- ACCEPT GAME - BA3ED L WHEEL -->
+<div class="card hidden" id="pageAccept">
+  <div id="acceptGame">
+    <div class="game-card">
+      <div class="game-tag">💗 BESTIE CHALLENGE 💗</div>
+      <h2>بتقبّلي هالشي؟ 👀</h2>
+      <p class="game-sub">خلينا نشوف قديش عندك tolerance معي 😂</p>
+      <div class="game-progress"><div id="gameProgress"></div></div>
+      <p id="gameNumber">Question 1 / 20</p>
+      <div id="gameQuestion" class="game-question"></div>
+      <div class="game-buttons" id="gameButtons">
+        <button onclick="answerGame('yes')">بتقبّل 💗</button>
+        <button onclick="answerGame('no')">ما بتقبّل 🚫</button>
+      </div>
+      <div id="gameFeedback"></div>
+      <button id="gameNext" onclick="nextGameQuestion()">Next question ➜</button>
+      <div id="gameResult"></div>
     </div>
-    <p id="gateMsg" style="font-size:14px;min-height:20px"></p>
   </div>
-</div>
-
-<div class="card" id="page1">
-<div style="font-size:52px">🩸💗</div>
-<h1>Welcome, Thouraya!</h1>
-<p>I've made this little corner just for you.<br>Let's see if it's really you...</p>
-<p><b style="color:#ff2e7e">Enter the password:</b></p>
-<input id="p1" type="text" placeholder="You are the Queen of which month? 🫣❤🥰">
-<button onclick="check1()">Enter 🩸</button>
-<p id="err" class="hidden" style="color:#ff4d6d">Try again, my queen 👑</p>
-</div>
-
-<div class="card hidden" id="pageCount">
-<div class="balloon">🩸💗🩸</div>
-<div id="countNum" class="big-num">3</div>
-<p style="font-size:22px;font-weight:bold;color:#ff2e7e">Get ready, my queen... 👑</p>
-</div>
-
-<div class="card hidden" id="pageBday">
-<div class="balloon">🩸🎈🩸🎈🩸</div>
-<div class="big-bday">HAPPY<br>BIRTHDAY<br>THOURAYA!</div>
-<div class="sub-bday">🎂 My Queen of December 👑</div>
-<p>Make a wish...</p>
-<button onclick="goCake()">See Your Cake 🎂 ➡️</button>
-</div>
-
-<div class="card hidden" id="pageCake">
-<div class="balloon">🩸🩸🩸🩸🩸</div>
-<h1>Blow Them All! 🕯️</h1>
-<p><span id="leftCount" style="color:#ff2e7e;font-weight:bold;font-size:20px">5 candles left</span></p>
-<div class="cake-wrap">
-  <div class="candles-row" id="candlesRow"></div>
-  <div class="tier tier1"><div class="drip"></div>💗 🌹 💗</div>
-  <div class="tier tier2"><div class="drip"></div>🩸 💗 🩸 💗 🩸</div>
-  <div class="tier tier3"><div class="drip"></div>🎀 💗 🎀 💗 🎀</div>
-  <div class="plate"></div>
-</div>
-<button class="blow-btn" id="blowBtn" onclick="blowOne()">Blow the Candle 💨🕯️</button>
-<p id="wish" class="hidden" style="font-size:24px;color:#ff2e7e;font-weight:bold">✨ Your wish will come true! ✨</p>
-<div id="afterBlow" class="hidden"><p>YAYYY! You did it! 🎉</p><button onclick="goPass2()">One Last Surprise 🔒 ➡️</button></div>
-</div>
-
-<div class="card hidden" id="pagePass2">
-<div style="font-size:52px">🔒🩸</div>
-<h1>One More Secret...</h1>
-<p>Almost there, my queen!<br>Enter the password again to read my message:</p>
-<input id="p2" type="text" placeholder="what's my heart name?🙈🤭❤🫂">
-<button onclick="check2()">Open My Message 💌</button>
-<p id="err2" class="hidden" style="color:#ff4d6d">Try again, my queen 👑</p>
-</div>
-
-<div class="card hidden" id="pageMsg">
-<div style="font-size:52px">👑🩸💗</div>
-<h1>You Are My World 🌍</h1>
-<p style="font-size:40px">🎁 🌍 ✨ 🩸💗</p>
-<p style="font-size:18px;color:#ffd6e8;direction:rtl">MY QWEENN🤗❤❤ ALBIII💫🎀 3OMRYY✨🌙 ROUHII❣️🎀 Welek 3a2bel el meyyee ya rouhii anna kebret z8ertyy edem 3youni 🥲🥲🥲🥲 leekk albii ana lawww add ma kbertyy enty z8ertyyyyy saahhh🤗💫❤ lekk abbayyee yaa rouhhii eltelly ma bethebyy lek ya 3omry ma33yyy 8errr mamno33 lezeem a3mell shee manny hadekk la geblek cakee 3ala frezz😔🥲✨❤❤ taree555 meeenn hafroo be albii hhaaaa🫣💫🤗 ww esemmm meenn bhebb🤗🤗✨ yaa albi ana mfakerty youm 3eddyy lek lyoum 3eeddd el malekyyyyy "𝓽𝓱𝓸𝓾𝓻𝓪𝔂𝓪🌙💫" 3agabon 3agabonn maa 3agabon ymoutooo ya albi ana entyyy gamell laww sar 3omrek 40 💫🎀❣️❣️ ww eza feye ba3teky mn 3omryy ma btefrou22 ba3teky yehh kelloo🤭🫣❤🎀 9amaryyy 3eeeddddd meelleeddddaaaa llyoummmm🥳🥳🥳🥳 lekkk llaa 3ayshekk ameerraaaa laa 5alekyyy aabbaayyeeee tkouny mabsotaa laww sho ma sarr " HAPPY BIRTHDAY albii ma tensy tetmany🤭❤❤" مو مجرد كلام أنا فعلا مستعد اضحي بكل شي عشانك ومستعد اخسر الدنيا كلها ولا أخسرك انتي لأنك بنسبه لي مو جزء من حياتي انتي حياتي كلها وكل شي فيني لك قلبي وروحي وعمري ولو خيروني بينك وبين الدنيا كلها اختارك بدون تفكير لان وجودك يغنيني عن كل شي وبدونك ما تسوى الدنيا احبك لأنك راحتي ولأنك الشعور اللي يخليني أنسى كل شيء وابتسم بدون سبب لان وجودك يغير المزاج وينسيني التعب احبك لأنك اختصار سعادتي احبك🥹🫂🫂❤❤❤❤❤anaa be hayettyyyyyy maa beterkeekk laawww ye2etlonnyyy maa betrkek enty nossy el tenny geze22 meny serty enty kell rouhi w 3omryyy entyyy sha5syy be hayetyy she maa fee mennoo w allah yeshhadd eza bfakerr et5ala 3anekk🥺🙈❤❤❤❤ XX – VIII – XV – XXI – XVIII – I – XXV – I ❤️</p>
-<p style="font-size:30px">🩸💗🩸💗🩸</p>
-<p style="color:#ffb3cd">I love you, always.<br><b style="color:#ff2e7e">- Siraj</b></p>
-<button onclick="goPhotos()">photos ya amarr ➡️</button>
-<button onclick="backToCake()" style="background:#333!important;box-shadow:none">⬅️ Back to Cake</button>
-</div>
-
-<div class="card hidden" id="pagePhotos">
-<div style="font-size:52px">📸💗</div>
-<h1>999aammarrryyyyy🙈😂❤❤</h1>
-<p>3a2bel el meye ya nour 3youni y5alely manzarek w shaklek ma beterkek law la e5er hayety🫂❤🥹</p>
-<img src="soura1.jpg" class="photo">
-<img src="soura2.jpg" class="photo">
-<img src="soura3.jpg" class="photo">
-<p style="font-size:18px;color:#ffd6e8">A little surprise is waiting for you... 🫙💗</p>
-<button onclick="goJar()">Continue to Jar 💗 ➡️</button>
-</div>
-
-<div class="card hidden" id="pageJar">
-<div style="font-size:52px">👑🩸💗</div>
-<h1 class="jar-title">100 Reasons Why You're Special 🫙</h1>
-<p>100 reasons, just for my queen Thouraya 👑</p>
-<div class="jar-icon">🫙</div>
-<p class="jar-small">Kabse 3al kabse la tshoufe kel sabab... 🥹💗</p>
-<div class="jar-box">
-<p class="jar-reason" id="jarReasonText">Your 100 reasons are waiting inside... 💌</p>
-</div>
-<button id="jarBtn" onclick="nextJarReason()">Open a Reason 💗 ➡️</button>
-<p class="jar-counter" id="jarCounter">0 / 100</p>
-<p style="margin-top:18px">Made with love, for Thouraya ❤️</p>
-<button id="toReasonsBtn" class="hidden" onclick="goReasons()">Continue to 20 Reasons 💖 ➡️</button>
-</div>
-
-<div class="card hidden" id="pageReasons">
-<div style="font-size:52px">💖</div>
-<h1 style="font-size:28px">20 Reasons Why I Love You 💖</h1>
-<p id="reasonText" style="font-size:20px;color:#ffd6e8;min-height:80px;font-weight:bold">Kabse 3al kabse la tshoufe awal sabab 🥹👇</p>
-<button onclick="nextReason()" id="reasonBtn">Next Reason 💕 ➡️</button>
-<p id="counter" style="color:#ff7aa8;margin-top:10px">0 / 20</p>
-<p style="margin-top:15px">I love you, always. ❤️<br><b style="color:#ff2e7e">- Siraj</b></p>
+  <button onclick="backToBlush()" style="background:#333">⬅️ Back to Wheel</button>
+  <button onclick="location.reload()">Play Again From Start 🔄</button>
 </div>
 
 <script>
@@ -208,6 +153,7 @@ function backToCake(){document.getElementById('pageMsg').classList.add('hidden')
 function goPhotos(){document.getElementById('pageMsg').classList.add('hidden');document.getElementById('pagePhotos').classList.remove('hidden');window.scrollTo(0,0);}
 function goJar(){document.getElementById('pagePhotos').classList.add('hidden');document.getElementById('pageJar').classList.remove('hidden');window.scrollTo(0,0);}
 
+/* JAR + REASONS - PASTE L LISTS L KEMLE MEN CODEK L ADIM HOUN */
 var jarReasons = [
 "1.De7kta bte5alline ensa kell hamme🥹❤",
 "2.3youna fihon 7anan ma fi menno✨💫",
@@ -310,28 +256,9 @@ var jarReasons = [
 "99. Hiye l 7ada lli b7ebb fiyo kell tafsil, kell 7arake, kell kelme🤭💫🌹🌹",
 "100. W a5er sabab w ahammon... LA2ANNA HIYE THOURAYA. W MA FI MENNA TENYE B KELL L DENYE 👑❤️"
 ];
-
 var jarIndex=0;
-function nextJarReason(){
-if(jarIndex<jarReasons.length){
-document.getElementById("jarReasonText").innerText=jarReasons[jarIndex];
-jarIndex++;
-document.getElementById("jarCounter").innerText=jarIndex+" / 100";
-if(jarIndex===100){
-document.getElementById("jarBtn").classList.add("hidden");
-document.getElementById("toReasonsBtn").classList.remove("hidden");
-document.getElementById("jarReasonText").style.color="#ff7aa8";
-startConfetti();
-}
-}
-}
-function goReasons(){
-document.getElementById('pageJar').classList.add('hidden');
-document.getElementById('pagePhotos').classList.add('hidden');
-document.getElementById('pageReasons').classList.remove('hidden');
-window.scrollTo(0,0);
-}
-
+function nextJarReason(){if(jarIndex<jarReasons.length){document.getElementById("jarReasonText").innerText=jarReasons[jarIndex];jarIndex++;document.getElementById("jarCounter").innerText=jarIndex+" / "+jarReasons.length;if(jarIndex===jarReasons.length){document.getElementById("jarBtn").classList.add("hidden");document.getElementById("toReasonsBtn").classList.remove("hidden");startConfetti();}}}
+function goReasons(){document.getElementById('pageJar').classList.add('hidden');document.getElementById('pageReasons').classList.remove('hidden');window.scrollTo(0,0);}
 let reasons=[
 "1. Your smile 😊💖 - bas tbetesme, albe byed7ak ma3ik w bensa kell l denye ✨",
 "2. Your kindness 🥰 - albik 7anoun w tayyeb, bte7ebbe men kell albik w ma fi metlik 💕",
@@ -354,270 +281,56 @@ let reasons=[
 "19. Your beautiful soul 😇💖 - rou7ik 7elwe w ndife, ma fi 7ada metlik b kell l denye",
 "20. Last but not least... 🫂❤️ - I love you forever, and my heart opens its doors to you onliii 🥹💖"
 ];
+let ri=0;let rcolors=["#ff2e7e","#ff7aa8","#ffd6e8","#ff5c8a","#ffb3cd","#ffffff"];
+function nextReason(){if(ri<reasons.length){let el=document.getElementById("reasonText");el.innerText=reasons[ri];el.style.color=rcolors[ri%rcolors.length];ri++;document.getElementById("counter").innerText=ri+" / "+reasons.length;if(ri===reasons.length){document.getElementById("reasonBtn").classList.add("hidden");document.getElementById("continueGardenBtn").classList.remove("hidden");}}}
 
-let ri=0;
-let rcolors=["#ff2e7e","#ff7aa8","#ffd6e8","#ff5c8a","#ffb3cd","#ffffff"];
-function nextReason(){
-if(ri<reasons.length){
-let el=document.getElementById("reasonText");
-el.innerText=reasons[ri];
-el.style.color=rcolors[ri%rcolors.length];
-ri++;
-document.getElementById("counter").innerText=ri+" / 20";
-if(ri===reasons.length){
-document.getElementById("reasonBtn").classList.add("hidden");
-document.getElementById("continueGardenBtn").classList.remove("hidden");
-}
-}
-}
-
-/* GARDEN QUESTIONS */
+/* GARDEN */
 var gardenIndex=0;
-var gardenQuestions=[
-"شو الوعد اللي بتتمني نضل محافظين عليه طول العمر؟",
-"لو في سؤال واحد بتسأليني ياه ولازم جاوب بصراحة، شو بتسأليني؟",
-"في شخص بتتمني يرجع يحكي معك؟",
-"سبق وحكمتي عليّي من دون ما تعرفي الحقيقة؟",
-"شو أكتر ذكرى بتحبيها بيناتنا؟",
-"شو أغرب كذبة قلتيها؟",
-"مين بيعرف أسرارك أكتر شخص؟",
-"في شخص بتتظاهري إنك ما بتهتمي فيه؟",
-"شو الشي اللي بتخافي تخسريه؟",
-"لو زعلنا، مين بيبادر بالصلح؟",
-"شو أكتر رسالة ندمتي إنك بعتيها؟",
-"مين الشخص المستحيل تنسيه؟",
-"سبق واشتقتيلي وما قلتيلي؟",
-"شو أكتر شي بيزعجك فيّي؟",
-"شو أكتر شي بتحبيه بشخصيتي؟",
-"لو فيكي ترجعي بالوقت، شو بتغيّري؟",
-"مين آخر شخص فكرتي فيه قبل ما تنامي؟",
-"شو أول انطباع أخدتيه عنّي؟",
-"في شي نفسك تقوليلي ياه بس ما قدرتي؟",
-"شو أكبر سر مخبّايتيه؟"
-];
+var gardenQuestions=["شو الوعد اللي بتتمني نضل محافظين عليه طول العمر؟","لو في سؤال واحد بتسأليني ياه ولازم جاوب بصراحة، شو بتسأليني؟","في شخص بتتمني يرجع يحكي معك؟","سبق وحكمتي عليّي من دون ما تعرفي الحقيقة؟","شو أكتر ذكرى بتحبيها بيناتنا؟","شو أغرب كذبة قلتيها؟","مين بيعرف أسرارك أكتر شخص؟","في شخص بتتظاهري إنك ما بتهتمي فيه؟","شو الشي اللي بتخافي تخسريه؟","لو زعلنا، مين بيبادر بالصلح؟","شو أكتر رسالة ندمتي إنك بعتيها؟","مين الشخص المستحيل تنسيه؟","سبق واشتقتيلي وما قلتيلي؟","شو أكتر شي بيزعجك فيّي؟","شو أكتر شي بتحبيه بشخصيتي؟","لو فيكي ترجعي بالوقت، شو بتغيّري؟","مين آخر شخص فكرتي فيه قبل ما تنامي؟","شو أول انطباع أخدتيه عنّي؟","في شي نفسك تقوليلي ياه بس ما قدرتي؟","شو أكبر سر مخبّايتيه؟"];
 var flowerTypes=["🌷","🌹","🌸","🌺","🌼","🌻","🪻","💐"];
-
 function createGardenPage(){
-var gardenPage=document.createElement("div");
-gardenPage.className="card hidden";
-gardenPage.id="pageGarden";
-gardenPage.innerHTML=`
-<div style="font-size:55px">🌷🎀🌸</div>
-<h1 class="garden-title">Thouraya's Garden 💗</h1>
-<p>Every answer plants a flower in your little garden. Let's make it bloom! 🥹🌷</p>
-<div class="garden-scene" id="flowerGarden"><div class="garden-flower">🌱</div></div>
-<p class="garden-counter" id="flowerCounter">🌸 0 / 20 Flowers</p>
-<div id="gardenQuiz">
-<p class="garden-hint" id="gardenNumber">Question 1 / 20</p>
-<div class="garden-question">
-<h2 id="gardenQuestionText"></h2>
-<textarea id="gardenAnswer" class="garden-answer" placeholder="Write your answer here... 💌"></textarea>
-</div>
-<button onclick="plantFlower()">Plant My Flower 🌷</button>
-</div>
-<div id="gardenFinish" class="hidden">
-<div style="font-size:65px">🌸🌷🌹🌺</div>
-<p class="garden-finish">LOOK AT YOUR BEAUTIFUL GARDEN! 🥹💗</p>
-<p>20 answers, 20 flowers, and one very special garden. 🎀</p>
-<div style="font-size:35px">🦋🌼🦋🌷🦋</div>
-<p style="color:#ff7aa8;font-weight:bold">Your garden will always be full of flowers. ❤️</p>
-</div>
-<p style="margin-top:15px">Made with love, for Thouraya 💗</p>`;
-document.body.appendChild(gardenPage);
-var gardenButton=document.createElement("button");
-gardenButton.id="continueGardenBtn";
-gardenButton.className="hidden";
-gardenButton.innerText="Continue to Your Garden 🌸 ➡️";
-gardenButton.onclick=goGarden;
-document.getElementById("pageReasons").appendChild(gardenButton);
+  var gardenPage=document.createElement("div");gardenPage.className="card hidden";gardenPage.id="pageGarden";
+  gardenPage.innerHTML=`<div style="font-size:55px">🌷🎀🌸</div><h1 class="garden-title">Thouraya's Garden 💗</h1><p>Every answer plants a flower in your little garden. Let's make it bloom! 🥹🌷</p><div class="garden-scene" id="flowerGarden"><div class="garden-flower">🌱</div></div><p class="garden-counter" id="flowerCounter">🌸 0 / 20 Flowers</p><div id="gardenQuiz"><p class="garden-hint" id="gardenNumber">Question 1 / 20</p><div class="garden-question"><h2 id="gardenQuestionText"></h2><textarea id="gardenAnswer" class="garden-answer" placeholder="Write your answer here... 💌"></textarea></div><button onclick="plantFlower()">Plant My Flower 🌷</button></div><div id="gardenFinish" class="hidden"><div style="font-size:65px">🌸🌷🌹🌺</div><p class="garden-finish">LOOK AT YOUR BEAUTIFUL GARDEN! 🥹💗</p><p>20 answers, 20 flowers, and one very special garden. 🎀</p><div style="font-size:35px">🦋🌼🦋🌷🦋</div><p style="color:#ff7aa8;font-weight:bold">Your garden will always be full of flowers. ❤️</p></div><p style="margin-top:15px">Made with love, for Thouraya 💗</p>`;
+  document.body.appendChild(gardenPage);
+  var gardenButton=document.createElement("button");gardenButton.id="continueGardenBtn";gardenButton.className="hidden";gardenButton.innerText="Continue to Your Garden 🌸 ➡️";gardenButton.onclick=goGarden;document.getElementById("pageReasons").appendChild(gardenButton);
 }
+function goGarden(){document.getElementById("pageReasons").classList.add("hidden");document.getElementById("pageGarden").classList.remove("hidden");gardenIndex=0;document.getElementById("flowerGarden").innerHTML='<div class="garden-flower">🌱</div>';document.getElementById("flowerCounter").innerText="🌸 0 / 20 Flowers";document.getElementById("gardenQuiz").classList.remove("hidden");document.getElementById("gardenFinish").classList.add("hidden");document.getElementById("gardenAnswer").value="";showGardenQuestion();window.scrollTo(0,0);}
+function showGardenQuestion(){document.getElementById("gardenNumber").innerText="Question "+(gardenIndex+1)+" / 20";document.getElementById("gardenQuestionText").innerText=gardenQuestions[gardenIndex];}
+function plantFlower(){var answer=document.getElementById("gardenAnswer").value.trim();if(!answer){alert("Write your answer first! 🌸💗");return;}var flower=document.createElement("div");flower.className="garden-flower";flower.innerText=flowerTypes[gardenIndex%flowerTypes.length];document.getElementById("flowerGarden").appendChild(flower);gardenIndex++;document.getElementById("flowerCounter").innerText="🌸 "+gardenIndex+" / 20 Flowers";document.getElementById("gardenAnswer").value="";if(gardenIndex===20){document.getElementById("gardenQuiz").classList.add("hidden");document.getElementById("gardenFinish").classList.remove("hidden");startConfetti();for(var i=0;i<12;i++){var ef=document.createElement("div");ef.className="garden-flower";ef.innerText=flowerTypes[i%flowerTypes.length];document.getElementById("flowerGarden").appendChild(ef);}}else{showGardenQuestion();}window.scrollTo(0,document.body.scrollHeight);}
 
-function goGarden(){
-document.getElementById("pageReasons").classList.add("hidden");
-document.getElementById("pageGarden").classList.remove("hidden");
-gardenIndex=0;
-document.getElementById("flowerGarden").innerHTML='<div class="garden-flower">🌱</div>';
-document.getElementById("flowerCounter").innerText="🌸 0 / 20 Flowers";
-document.getElementById("gardenQuiz").classList.remove("hidden");
-document.getElementById("gardenFinish").classList.add("hidden");
-document.getElementById("gardenAnswer").value="";
-showGardenQuestion();
-window.scrollTo(0,0);
-}
-function showGardenQuestion(){
-document.getElementById("gardenNumber").innerText="Question "+(gardenIndex+1)+" / 20";
-document.getElementById("gardenQuestionText").innerText=gardenQuestions[gardenIndex];
-}
-function plantFlower(){
-var answer=document.getElementById("gardenAnswer").value.trim();
-if(!answer){alert("Write your answer first! 🌸💗");return;}
-var flower=document.createElement("div");
-flower.className="garden-flower";
-flower.innerText=flowerTypes[gardenIndex%flowerTypes.length];
-document.getElementById("flowerGarden").appendChild(flower);
-gardenIndex++;
-document.getElementById("flowerCounter").innerText="🌸 "+gardenIndex+" / 20 Flowers";
-document.getElementById("gardenAnswer").value="";
-if(gardenIndex===20){
-document.getElementById("gardenQuiz").classList.add("hidden");
-document.getElementById("gardenFinish").classList.remove("hidden");
-startConfetti();
-for(var i=0;i<12;i++){
-var extraFlower=document.createElement("div");
-extraFlower.className="garden-flower";
-extraFlower.innerText=flowerTypes[i%flowerTypes.length];
-document.getElementById("flowerGarden").appendChild(extraFlower);
-}
-}else{showGardenQuestion();}
-window.scrollTo(0,document.body.scrollHeight);
-}
-
-/* BLUSH WHEEL 💗 - 20 QUESTIONS */
-var blushQuestions=[
-"Min howwe el shakhes yalle byed7akkik bser3a?",
-"Shou aktar shi bykhalle 2albek yed2?",
-"3am betebtasme la7alik lama ywaslik message men 7ada?",
-"Shou aktar green flag bte7ebbe bel shakhes?",
-"Shou a7la compliment sme3tih bi 7ayetik?",
-"Min by2dar y7assen mazaajik bser3a?",
-"Shou aktar shi bykhalli weshik ye7mar?",
-"Be honest... btetkhajale lama 7ada yemda7ik?",
-"Shou na2tet da3fik lama te7ebbe shakhes?",
-"Min btekhtare t2adde ma3o nhar kello fun?",
-"Shou el message yalle betetmanni ywaslik?",
-"Shou no3 el attention yalle bte7ebbe aktar?",
-"Marra 3ejebik 7ada w khabbayti el mawdoo3?",
-"Shou a7la shi momken 7ada ya3mlo kermelik?",
-"Min awel shakhes btekhtare t2ellilo lama ysir ma3ik shi 7elo?",
-"Shou shi bykhalli el shakhes ma byentasa?",
-"Shou a7la nickname bte7ebbe yend3alik fi?",
-"Min byed7akkik 7atta lama ykoun mazaajik ta7et?",
-"Shou howwe el perfect day bel nesbe elik?",
-"Okayyy... min 3am ykhalliki tetkhajale hala2? 👀💗"
-];
-
-var blushIndex=0;
-var blushRotation=0;
-var blushBusy=false;
-
+/* BLUSH WHEEL */
+var blushQuestions=["Min howwe el shakhes yalle byed7akkik bser3a?","Shou aktar shi bykhalle 2albek yed2?","3am betebtasme la7alik lama ywaslik message men 7ada?","Shou aktar green flag bte7ebbe bel shakhes?","Shou a7la compliment sme3tih bi 7ayetik?","Min by2dar y7assen mazaajik bser3a?","Shou aktar shi bykhalli weshik ye7mar?","Be honest... btetkhajale lama 7ada yemda7ik?","Shou na2tet da3fik lama te7ebbe shakhes?","Min btekhtare t2adde ma3o nhar kello fun?","Shou el message yalle betetmanni ywaslik?","Shou no3 el attention yalle bte7ebbe aktar?","Marra 3ejebik 7ada w khabbayti el mawdoo3?","Shou a7la shi momken 7ada ya3mlo kermelik?","Min awel shakhes btekhtare t2ellilo lama ysir ma3ik shi 7elo?","Shou shi bykhalli el shakhes ma byentasa?","Shou a7la nickname bte7ebbe yend3alik fi?","Min byed7akkik 7atta lama ykoun mazaajik ta7et?","Shou howwe el perfect day bel nesbe elik?","Okayyy... min 3am ykhalliki tetkhajale hala2? 👀💗"];
+var blushIndex=0;var blushRotation=0;var blushBusy=false;
 function createBlushWheel(){
-var page=document.createElement("div");
-page.className="card hidden";
-page.id="pageBlush";
-page.innerHTML=`
-<div style="font-size:55px">💗🎀🫣</div>
-<h1 class="blush-title">Blush Wheel 💗</h1>
-<p>Yalla Thouraya, it's time for some confessions! 😂 Douwre el wheel w jawbe b sara7a 👀</p>
-<div class="blush-wheel-wrap">
-<div class="blush-pointer">💗</div>
-<div class="blush-wheel" id="blushWheel"></div>
-<div class="blush-wheel-center">🎀</div>
-</div>
-<div class="blush-result" id="blushResult">Kabse 3al button w khallina nshouf shou byetla3! 🫣</div>
-<p class="blush-counter" id="blushCounter">0 / 20 Questions</p>
-<button id="spinBlushBtn" onclick="spinBlushWheel()">SPIN THE WHEEL 🎡💗</button>
-<div id="blushFinish" class="hidden">
-<div style="font-size:55px">🎀💗🌷</div>
-<p class="blush-finish">YOU DID ITTT! 🥹💗</p>
-<p>20 questions, 20 answers, w kteer secrets 😂🫣</p>
-<button onclick="restartBlush()">Play Again? 🎡</button>
-<button onclick="startConfetti()">Celebrateee! 🎉</button>
-</div>`;
-document.body.appendChild(page);
-
-var nextBtn=document.createElement("button");
-nextBtn.id="continueBlushBtn";
-nextBtn.innerText="Continue to Blush Wheel 🎡💗";
-nextBtn.onclick=goBlush;
-document.getElementById("gardenFinish").appendChild(nextBtn);
+  var page=document.createElement("div");page.className="card hidden";page.id="pageBlush";
+  page.innerHTML=`<div style="font-size:55px">💗🎀🫣</div><h1 class="blush-title">Blush Wheel 💗</h1><p>Yalla Thouraya, it's time for some confessions! 😂 Douwre el wheel w jawbe b sara7a 👀</p><div class="blush-wheel-wrap"><div class="blush-pointer">💗</div><div class="blush-wheel" id="blushWheel"></div><div class="blush-wheel-center">🎀</div></div><div class="blush-result" id="blushResult">Kabse 3al button w khallina nshouf shou byetla3! 🫣</div><p class="blush-counter" id="blushCounter">0 / 20 Questions</p><button id="spinBlushBtn" onclick="spinBlushWheel()">SPIN THE WHEEL 🎡💗</button><div id="blushFinish" class="hidden"><div style="font-size:55px">🎀💗🌷</div><p class="blush-finish">YOU DID ITTT! 🥹💗</p><p>20 questions, 20 answers, w kteer secrets 😂🫣</p><button onclick="restartBlush()">Play Again? 🎡</button><button onclick="goAcceptGame()">Continue to Accept Game 👀 ➡️</button><button onclick="startConfetti()">Celebrateee! 🎉</button></div>`;
+  document.body.appendChild(page);
+  var nextBtn=document.createElement("button");nextBtn.id="continueBlushBtn";nextBtn.innerText="Continue to Blush Wheel 🎡💗";nextBtn.onclick=goBlush;document.getElementById("gardenFinish").appendChild(nextBtn);
 }
+function goBlush(){document.getElementById("pageGarden").classList.add("hidden");document.getElementById("pageBlush").classList.remove("hidden");window.scrollTo(0,0);}
+function spinBlushWheel(){if(blushBusy||blushIndex>=blushQuestions.length)return;blushBusy=true;var wheel=document.getElementById("blushWheel");var button=document.getElementById("spinBlushBtn");button.disabled=true;button.innerText="SPINNINGGG... 🎡";blushRotation+=1440+Math.floor(Math.random()*360);wheel.style.transform="rotate("+blushRotation+"deg)";setTimeout(function(){document.getElementById("blushResult").innerText=blushQuestions[blushIndex];blushIndex++;document.getElementById("blushCounter").innerText=blushIndex+" / 20 Questions";startConfetti();if(blushIndex===blushQuestions.length){button.classList.add("hidden");document.getElementById("blushFinish").classList.remove("hidden");}else{button.disabled=false;button.innerText="SPIN AGAINNN 🎡💗";}blushBusy=false;window.scrollTo(0,document.body.scrollHeight);},2600);}
+function restartBlush(){blushIndex=0;blushRotation=0;blushBusy=false;document.getElementById("blushWheel").style.transform="rotate(0deg)";document.getElementById("blushResult").innerText="Yalla, ready for more confessions? 🫣💗";document.getElementById("blushCounter").innerText="0 / 20 Questions";document.getElementById("blushFinish").classList.add("hidden");var button=document.getElementById("spinBlushBtn");button.classList.remove("hidden");button.disabled=false;button.innerText="SPIN THE WHEEL 🎡💗";window.scrollTo(0,0);}
 
-function goBlush(){
-document.getElementById("pageGarden").classList.add("hidden");
-document.getElementById("pageBlush").classList.remove("hidden");
-window.scrollTo(0,0);
-}
+/* ACCEPT GAME - BA3ED L WHEEL */
+var acceptQuestions=["Eza 7akit ma3 bent kel yom w dallayna 3am nemza7 sawa.","Eza 3melt like la soura bent 3al Instagram.","Eza kent 3am 7ki ma3 bent kent me3jeb fiya abel.","Eza gherit 3layki bas ma 7kit.","Eza ma raddet 3layki kam se3a la2anno kent mashghoul.","Eza 7kit ma3ik 3an bent tene w eltellik enna s7ab.","Eza sar 3ande Bestie tene gheirik.","Eza kent etla3 ma3 rfe2ate w ma 7kit ma3ik kel el nhar.","Eza ma 3ajabne shakhes w eltellik ma berta7lo.","Eza 3melt follow la bent jdide.","Eza kent 3am nemza7 ma3ik w 2elt shi 3am yday2ik.","Eza ma 7bit e7kilik kel tafasil nhare.","Eza 7ada 7aka 3annik shi w ana ma dakhalt bel mawdoo3.","Eza kent 3am 7ki ma3ik w benafs l wa2et 3am radd 3a ghayrik.","Eza 3melt surprise la bent tene.","Eza ma 7bit warjike conversations bayne w bayn 7ada tene.","Eza 2arrart safir ma3 rfe2ate w ma 3azamtik.","Eza 7kitlik enno fi bent 3am te7awel tet2arab menni.","Eza ma 7bit 2ellik wen ana kel ma etla3.","Eza dallayt 3am 2arnik b 7ada tene."];
+var acceptIndex=0, acceptAnswers=[];
+function goAcceptGame(){document.getElementById("pageBlush").classList.add("hidden");document.getElementById("pageAccept").classList.remove("hidden");acceptIndex=0;acceptAnswers=[];showAcceptQuestion();window.scrollTo(0,0);}
+function backToBlush(){document.getElementById("pageAccept").classList.add("hidden");document.getElementById("pageBlush").classList.remove("hidden");window.scrollTo(0,0);}
+function showAcceptQuestion(){document.getElementById("gameQuestion").style.display="flex";document.getElementById("gameNumber").style.display="block";document.getElementById("gameResult").style.display="none";document.getElementById("gameQuestion").textContent=acceptQuestions[acceptIndex];document.getElementById("gameNumber").textContent="Question "+(acceptIndex+1)+" / "+acceptQuestions.length;document.getElementById("gameProgress").style.width=((acceptIndex+1)/acceptQuestions.length*100)+"%";document.getElementById("gameButtons").style.display="flex";document.getElementById("gameFeedback").textContent="";document.getElementById("gameNext").style.display="none";}
+function answerGame(answer){acceptAnswers[acceptIndex]=answer;document.getElementById("gameButtons").style.display="none";document.getElementById("gameFeedback").textContent=answer==="yes" ? "Okaaaay, accepted 😂💗" : "Oopss, ma 2ebltiya 😭🚩";var nxt=document.getElementById("gameNext");nxt.style.display="block";nxt.textContent=acceptIndex===acceptQuestions.length-1 ? "Show my answers 💗" : "Next question ➜";}
+function nextGameQuestion(){if(acceptIndex<acceptQuestions.length-1){acceptIndex++;showAcceptQuestion();}else{document.getElementById("gameQuestion").style.display="none";document.getElementById("gameNumber").style.display="none";document.getElementById("gameButtons").style.display="none";document.getElementById("gameNext").style.display="none";document.getElementById("gameFeedback").textContent="";var result=document.getElementById("gameResult");result.style.display="block";var accepted=acceptAnswers.filter(a=>a==="yes").length;var rejected=acceptAnswers.length-accepted;result.innerHTML="💗 خلصنا الأسئلة!<br><br>بتقبّلي: "+accepted+" مرة 💕<br>ما بتقبّلي: "+rejected+" مرة 🚫<br><br>"+(accepted>rejected ? "واضح إنك متسامحة معي كتيررر 😂💗" : "يا ويلي شكلي بدي راجع حساباتي 😭")+"<br><br><button onclick='restartAcceptGame()' style='background:#ffb6d5;color:#590027;width:100%'>Play Again ↻</button>";startConfetti();}}
+function restartAcceptGame(){acceptIndex=0;acceptAnswers=[];showAcceptQuestion();}
 
-function spinBlushWheel(){
-if(blushBusy||blushIndex>=blushQuestions.length)return;
-blushBusy=true;
-var wheel=document.getElementById("blushWheel");
-var button=document.getElementById("spinBlushBtn");
-button.disabled=true;
-button.innerText="SPINNINGGG... 🎡";
-blushRotation+=1440+Math.floor(Math.random()*360);
-wheel.style.transform="rotate("+blushRotation+"deg)";
-setTimeout(function(){
-document.getElementById("blushResult").innerText=blushQuestions[blushIndex];
-blushIndex++;
-document.getElementById("blushCounter").innerText=blushIndex+" / 20 Questions";
-startConfetti();
-if(blushIndex===blushQuestions.length){
-button.classList.add("hidden");
-document.getElementById("blushFinish").classList.remove("hidden");
-}else{
-button.disabled=false;
-button.innerText="SPIN AGAINNN 🎡💗";
-}
-blushBusy=false;
-window.scrollTo(0,document.body.scrollHeight);
-},2600);
-}
-
-function restartBlush(){
-blushIndex=0;
-blushRotation=0;
-blushBusy=false;
-document.getElementById("blushWheel").style.transform="rotate(0deg)";
-document.getElementById("blushResult").innerText="Yalla, ready for more confessions? 🫣💗";
-document.getElementById("blushCounter").innerText="0 / 20 Questions";
-document.getElementById("blushFinish").classList.add("hidden");
-var button=document.getElementById("spinBlushBtn");
-button.classList.remove("hidden");
-button.disabled=false;
-button.innerText="SPIN THE WHEEL 🎡💗";
-window.scrollTo(0,0);
-}
-
-/* CONFETTI AND HEARTS */
 function startHearts(){setInterval(function(){var e=document.createElement('div');e.className='float-el';e.innerText=['🩸','💗','❤️','✨','🌹'][Math.floor(Math.random()*5)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(20+Math.random()*28)+'px';e.style.animationDuration=(3+Math.random()*2)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),5000);},400);}
 function startConfetti(){var colors=['🩸','💗','❤️','✨','🌹','⭐','🎉'];for(var i=0;i<90;i++){(function(i){setTimeout(function(){var e=document.createElement('div');e.className='confetti-el';e.innerText=colors[Math.floor(Math.random()*colors.length)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(18+Math.random()*22)+'px';e.style.animationDuration=(2+Math.random()*2)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4000);},i*25);})(i);}}
-
-/* PASSWORD ENTER KEY */
 document.getElementById('p1').addEventListener('keydown',function(e){if(e.key==='Enter'){check1();}});
 document.getElementById('p2').addEventListener('keydown',function(e){if(e.key==='Enter'){check2();}});
-
-/* NO BUTTON */
-var noGate=document.getElementById('noGate');
-var tries=0;
-function moveNo(){
-tries++;
-var msgs=["Laa 😜","Ma fike temskine 😂","Jarribe marra tenye 🙄","Ok ok, kabse Siraj 😍"];
-document.getElementById('gateMsg').innerText=msgs[Math.min(tries-1,3)];
-var x=Math.random()*60;
-var y=Math.random()*60;
-noGate.style.right=x+'%';
-noGate.style.top=y+'px';
-if(tries>=4){
-noGate.innerText="Ok, Ma 7ada 🥲";
-noGate.onclick=function(){document.getElementById('gateMsg').innerText="Ok, mne7tarem khiyarik. Eza ghayyarte ra2yik, kabse Siraj ❤️";};
-noGate.onmouseover=null;
-noGate.ontouchstart=null;
-}
-}
-noGate.addEventListener('mouseover',moveNo);
-noGate.addEventListener('touchstart',moveNo);
-
-function openGate(){
-document.getElementById('loveGate').style.display='none';
-var bg=document.getElementById('bgMusic');
-if(bg){bg.play().catch(function(){});}
-}
-
-/* CREATE PAGES IN THE CORRECT ORDER */
+var noGate=document.getElementById('noGate');var tries=0;
+function moveNo(){tries++;var msgs=["Laa 😜","Ma fike temskine 😂","Jarribe marra tenye 🙄","Ok ok, kabse Siraj 😍"];document.getElementById('gateMsg').innerText=msgs[Math.min(tries-1,3)];var x=Math.random()*60;var y=Math.random()*60;noGate.style.right=x+'%';noGate.style.top=y+'px';if(tries>=4){noGate.innerText="Ok, Ma 7ada 🥲";noGate.onclick=function(){document.getElementById('gateMsg').innerText="Ok, mne7tarem khiyarik. Eza ghayyarte ra2yik, kabse Siraj ❤️";};noGate.onmouseover=null;noGate.ontouchstart=null;}}
+noGate.addEventListener('mouseover',moveNo);noGate.addEventListener('touchstart',moveNo);
+function openGate(){document.getElementById('loveGate').style.display='none';}
 createGardenPage();
 createBlushWheel();
-
 </script>
 </body>
 </html>

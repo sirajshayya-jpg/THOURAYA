@@ -214,4 +214,12 @@ function startHearts(){setInterval(function(){var e=document.createElement('div'
 function startConfetti(){var colors=['🩸','💗','❤️','✨','🌹','⭐','🎉'];for(var i=0;i<90;i++){(function(i){setTimeout(function(){var e=document.createElement('div');e.className='confetti-el';e.innerText=colors[Math.floor(Math.random()*colors.length)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(18+Math.random()*22)+'px';e.style.animationDuration=(2+Math.random()*2)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4000);},i*25);})(i);}}
 document.getElementById('p1').addEventListener('keydown',function(e){if(e.key==='Enter'){check1();}});
 document.getElementById('p2').addEventListener('keydown',function(e){if(e.key==='Enter'){check2();}});
-var noGate=do
+var noGate=document.getElementById('noGate');var tries=0;
+function moveNo(){tries++;var msgs=["Laa 😜","Ma fike temskine 😂","Jarribe marra tenye 🙄","Ok ok, kabse Siraj 😍"];document.getElementById('gateMsg').innerText=msgs[Math.min(tries-1,3)];var x=Math.random()*60;var y=Math.random()*60;noGate.style.right=x+'%';noGate.style.top=y+'px';if(tries>=4){noGate.innerText="Ok, Ma 7ada 🥲";noGate.onclick=function(){document.getElementById('gateMsg').innerText="Ok, mne7tarem khiyarik. Eza ghayyarte ra2yik, kabse Siraj ❤️";};noGate.onmouseover=null;noGate.ontouchstart=null;}}
+noGate.addEventListener('mouseover',moveNo);noGate.addEventListener('touchstart',moveNo);
+function openGate(){document.getElementById('loveGate').style.display='none';}
+createGardenPage();
+createBlushWheel();
+</script>
+</body>
+</html>

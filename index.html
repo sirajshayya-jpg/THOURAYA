@@ -313,5 +313,73 @@ function afterTraits(){
   startCountdown();
 }
 </script>
+<script>
+// ===== 15 SIFA + LETTERS =====
+var traitQuestions=["Shou byin2al 3an l bent yalle btinja7 b kel shi bta3mlo?","Shou byin2al 3an l bent l 7elwe ktir?","Shou mnshabbeh l bent l 7elwe b l sama?","Kelme wa7de... enty shou?","Min yalle bas te7ke ma3a byrou7 l hamm?","Shou sifet l bent yalle btefham bser3a?","Shou sifet l bent yalle albha tayyeb w bte7ess b ghayra?","3akes sharrira shou?","Shou sifet l bent yalle dayman bted7ak w btemza7?","Shou a7la shi bas ted7ake?","Shou sifet l bent yalle ma btitrok l nes yalle bte7ebbon?","Shou sifet l bent yalle ma btistaslem?","3akes 3asabiyye shou?","Shou byin2al 3an l bent yalle betseme7 w bte7ebb l kell?","Shou sifet l bent yalle ma fi metla 7ada?"];
+
+var traitPage=document.createElement('div');
+traitPage.className='card hidden';traitPage.id='pageTraits';
+traitPage.innerHTML=`<div style="font-size:52px">✨💗✨</div><h1>15 Sifa... = Min? 👀</h1><p>Jawbe 3al as2ila, w kel jawb howwe sifa fik 🥹💗</p><div id="traitBoxes" style="direction:rtl"></div><button onclick="showTraitEqual()">Khalast, shou l natije? ✨</button><div id="traitEqual" class="hidden"><div style="font-size:70px;color:#ff2e7e;font-weight:900">=</div><p style="font-size:20px">Yesewe shou? Ektbe esmik 👀💗</p><input id="traitName" placeholder="Esmik hon..."><button onclick="showTraitResult()">Shoufe l natije 💖</button></div><p id="traitResult" style="font-size:22px;color:#ffd6e8;font-weight:bold;line-height:1.8"></p><button id="traitContinue" class="hidden" onclick="goLetters()">Continue 💌 ➡️</button>`;
+document.body.appendChild(traitPage);
+
+traitQuestions.forEach(function(q,i){
+  document.getElementById('traitBoxes').innerHTML+=`<p style="color:#ffd6e8;font-weight:bold">${i+1}. ${q}</p><input class="traitInput" placeholder="Ektbe l sifa hon...">${i<14?'<div style="font-size:28px;color:#ff2e7e;font-weight:900">+</div>':''}`;
+});
+
+var letterMsgs=["💗 Bukra yomik ra7 ykoun 7elo metlik, wass2e b hal shi","🌸 Eza ta3abte bukra, tfakkare enno fi 7ada dayman 7addik","✨ De7ktik bukra ra7 tkoun a7la shi b nhar 7ada","🫂 Eza za3alte, ta3e e7kine, ana hon dayman","👑 Ma tense: enty al-awiyye w al-shatoura w al-amar","🌙 Namy mni7 l layle, bukra fi shi 7elo naterik","💌 A5er risale: ana dayman fakhor fik, w dayman 7addik"];
+var openedLetters=0;
+var letterPage=document.createElement('div');
+letterPage.className='card hidden';letterPage.id='pageLetters';
+letterPage.innerHTML=`<div style="font-size:52px">💌💗💌</div><h1>Risale La Bukra 💌</h1><p>Fi 7 zrouf naterinik... Na22e zarf w efta7e 🥹</p><p id="letterCounter" style="color:#ff7aa8;font-weight:bold;font-size:18px">0 / 7 Zrouf</p><div id="lettersWrap" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:18px 0"></div><div id="letterResult" style="background:linear-gradient(180deg,#650027,#390014);border:2px solid #ff7aa8;border-radius:22px;padding:22px 15px;min-height:110px;display:flex;align-items:center;justify-content:center;color:#ffd6e8;font-size:21px;font-weight:bold;line-height:1.7">Na22e zarf! 💌👆</div><p id="letterFinal" class="hidden" style="font-size:20px;color:#ff2e7e;font-weight:bold">Khalasto kellon? Haydol la kel yom b jem3tik 💗</p><button id="letterContinue" class="hidden" onclick="afterLetters()">Continue 🎂 ➡️</button>`;
+document.body.appendChild(letterPage);
+
+letterMsgs.forEach(function(msg){
+  var b=document.createElement('button');b.innerText='💌';
+  b.style.cssText='width:72px!important;height:72px!important;border-radius:20px!important;font-size:36px!important;padding:0!important';
+  b.onclick=function(){if(b.disabled)return;b.disabled=true;b.innerText='💗';b.style.opacity='.45';document.getElementById('letterResult').innerText=msg;openedLetters++;document.getElementById('letterCounter').innerText=openedLetters+' / 7 Zrouf';startConfetti();if(openedLetters===7){document.getElementById('letterFinal').classList.remove('hidden');document.getElementById('letterContinue').classList.remove('hidden');}};
+  document.getElementById('lettersWrap').appendChild(b);
+});
+
+['✨ 15 Sifa|pageTraits','💌 Letters|pageLetters'].forEach(function(x){
+  var p=x.split('|'),btn=document.createElement('button');
+  btn.innerText=p[0];btn.onclick=function(){jumpTo(p[1]);};
+  document.getElementById('navBar').appendChild(btn);
+});
+
+// Password -> Traits
+check1=function(){
+  if(isPass(norm(document.getElementById('p1').value))){
+    document.getElementById('page1').classList.add('hidden');
+    document.getElementById('pageTraits').classList.remove('hidden');
+    window.scrollTo(0,0);
+  }else{document.getElementById('err').classList.remove('hidden');}
+};
+function showTraitEqual(){
+  var inputs=[...document.querySelectorAll('.traitInput')];
+  if(inputs.some(x=>!x.value.trim())){alert('3abbe l 15 sifa kellon بالأول ✨');return;}
+  document.getElementById('traitEqual').classList.remove('hidden');
+  window.scrollTo(0,document.body.scrollHeight);
+}
+function showTraitResult(){
+  var name=document.getElementById('traitName').value.trim();
+  if(!name){alert('Ektbe esmik بالأول 💗');return;}
+  var traits=[...document.querySelectorAll('.traitInput')].map(x=>x.value.trim());
+  document.getElementById('traitResult').innerHTML=traits.join(' + ')+'<br>=<br>✨ '+name+' ✨';
+  document.getElementById('traitContinue').classList.remove('hidden');
+  startConfetti();
+}
+// Traits -> Letters
+function goLetters(){
+  document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));
+  document.getElementById('pageLetters').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+// Letters -> Countdown
+function afterLetters(){
+  document.getElementById('pageLetters').classList.add('hidden');
+  document.getElementById('pageCount').classList.remove('hidden');
+  window.scrollTo(0,0);startCountdown();
+}
+</script>
 </body>
 </html>

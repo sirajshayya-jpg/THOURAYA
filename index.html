@@ -733,5 +733,83 @@ function checkRoman(){
   }
 }
 </script>
+<script>
+// ===== SA7 AW GHALAT =====
+var tfPage=document.createElement('div');
+tfPage.className='card hidden';tfPage.id='pageTrueFalse';
+tfPage.innerHTML=`
+<div style="font-size:52px">✅💗❌</div>
+<h1>Sa7 aw Ghalat?</h1>
+<p id="tfCount" style="color:#ff7aa8;font-weight:bold"></p>
+<p id="tfQuestion" style="font-size:24px;color:#ffd6e8;font-weight:bold;min-height:70px"></p>
+<button onclick="answerTF(true)" style="background:#2ecc71">Sa7 ✅</button>
+<button onclick="answerTF(false)" style="background:#e74c3c">Ghalat ❌</button>
+<p id="tfMsg" style="font-size:21px;font-weight:bold;min-height:35px"></p>
+<button onclick="startTF()" style="background:#333">Mn l Awwal 🔄</button>
+`;
+document.body.appendChild(tfPage);
+
+var tfNav=document.createElement('button');
+tfNav.innerText='✅ Sa7/Ghalat';
+tfNav.onclick=function(){jumpTo('pageTrueFalse');startTF();};
+document.getElementById('navBar').appendChild(tfNav);
+
+var tfQuestions=[
+{q:'Siraj bymout b Thouraya 💗',a:true},
+{q:'Siraj momken yensa Thouraya shi nhar',a:false},
+{q:'Thouraya hiye zghirtou la Siraj 🥹',a:true},
+{q:'3youn Thouraya ma bye2etlou la Siraj',a:false},
+{q:'Thouraya da3ife w ma btet7ammal shi',a:false},
+{q:'Ana bent ma fi menni ✨',a:true},
+{q:'Thouraya a7la bent bel deni 💖',a:true},
+{q:'Siraj ma by7eb yshouf da7ket Thouraya',a:false},
+{q:'Thouraya 2alba kbir w 7anoune 🥹',a:true},
+{q:'Siraj byez3al men Thouraya w ma by7kiya',a:false},
+{q:'Da7ket Thouraya btebset Siraj ktir 😍',a:true},
+{q:'Thouraya ma ela mahal b 2alb Siraj',a:false},
+{q:'Siraj daiman byfakker b Thouraya 💭💗',a:true},
+{q:'Thouraya bent 3adiye metel kel l banet',a:false},
+{q:'3youn Thouraya a7la 3youn shafon Siraj 👀💖',a:true},
+{q:'Siraj by7eb yb3ed 3an Thouraya',a:false},
+{q:'Thouraya hiye far7et Siraj ✨',a:true},
+{q:'Siraj ma byeshte2 la Thouraya abadan',a:false},
+{q:'Thouraya awiyye w ad hal deni 💪',a:true},
+{q:'Fi bent a7la men Thouraya bel deni',a:false}
+];
+var tfIndex=0,tfScore=0,tfLock=false;
+function startTF(){
+  tfIndex=0;tfScore=0;tfLock=false;
+  document.getElementById('tfMsg').innerText='';
+  showTF();
+}
+function showTF(){
+  if(tfIndex>=tfQuestions.length){
+    document.getElementById('tfCount').innerText='Kholso l as2ila!';
+    document.getElementById('tfQuestion').innerText='Jabti '+tfScore+' / '+tfQuestions.length+' 💖';
+    document.getElementById('tfMsg').innerText=tfScore===tfQuestions.length?'Kellon sa7! Bta3erfi Siraj mni7 🥹💗':'Jarbi kamen marra 😂';
+    document.getElementById('tfMsg').style.color='#ffd6e8';
+    if(tfScore===tfQuestions.length)startConfetti();
+    return;
+  }
+  document.getElementById('tfCount').innerText='So2al '+(tfIndex+1)+' / '+tfQuestions.length;
+  document.getElementById('tfQuestion').innerText=tfQuestions[tfIndex].q;
+}
+function answerTF(val){
+  if(tfLock||tfIndex>=tfQuestions.length)return;
+  tfLock=true;
+  var msg=document.getElementById('tfMsg');
+  if(val===tfQuestions[tfIndex].a){
+    tfScore++;msg.innerText='Sa7 ✅ Bravooo 💗';
+    msg.style.color='#7bed9f';
+  }else{
+    msg.innerText='Ghalat ❌ 😂';
+    msg.style.color='#ff6b81';
+  }
+  setTimeout(function(){
+    tfIndex++;tfLock=false;msg.innerText='';showTF();
+  },1000);
+}
+startTF();
+</script>
 </body>
 </html>

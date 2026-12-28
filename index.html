@@ -634,5 +634,65 @@ function flipCard(b){
 }
 startMemory();
 </script>
+<script>
+// ===== EKHTARI BAB =====
+var doorPage=document.createElement('div');
+doorPage.className='card hidden';doorPage.id='pageDoor';
+doorPage.innerHTML=`
+<div style="font-size:52px">🚪💗🚪</div>
+<h1>Ekhtari Bab 🚪</h1>
+<p>Wara bab wa7ad fi hediyye, jarbi 7azzik 🥹</p>
+<p id="doorTries" style="color:#ff7aa8;font-weight:bold">0 mohawale</p>
+<div id="doorBox" style="display:flex;gap:12px;justify-content:center;margin:20px 0"></div>
+<p id="doorMsg" style="font-size:21px;color:#ffd6e8;font-weight:bold;min-height:40px"></p>
+<button onclick="startDoor()">Mn l Awwal 🔄</button>
+`;
+document.body.appendChild(doorPage);
+
+var doorNav=document.createElement('button');
+doorNav.innerText='🚪 Door';
+doorNav.onclick=function(){jumpTo('pageDoor');startDoor();};
+document.getElementById('navBar').appendChild(doorNav);
+
+var doorGift=0,doorTries=0,doorDone=false;
+var doorWrong=[
+'La2, hon fi dabdoub bas 🧸😂 Jarbi ghayro',
+'La2, hon fi fraise bas 🍓😂 Jarbi ghayro'
+];
+function startDoor(){
+  doorGift=Math.floor(Math.random()*3);
+  doorTries=0;doorDone=false;
+  document.getElementById('doorTries').innerText='0 mohawale';
+  document.getElementById('doorMsg').innerText='';
+  var box=document.getElementById('doorBox');
+  box.innerHTML='';
+  for(var i=0;i<3;i++){
+    var b=document.createElement('button');
+    b.innerText='🚪';
+    b.style.width='90px';b.style.height='130px';
+    b.style.fontSize='55px';b.style.padding='0';
+    (function(n,btn){btn.onclick=function(){openDoor(n,btn);};})(i,b);
+    box.appendChild(b);
+  }
+}
+function openDoor(n,btn){
+  if(doorDone||btn.dataset.open==='1')return;
+  btn.dataset.open='1';
+  doorTries++;
+  document.getElementById('doorTries').innerText=doorTries+' mohawale';
+  if(n===doorGift){
+    btn.innerText='🎁';
+    btn.style.background='#c8f7c5';
+    doorDone=true;
+    document.getElementById('doorMsg').innerText='Bravooo! La2ayti l hediyye 💖🥹';
+    startConfetti();
+  }else{
+    btn.innerText=doorTries===1?'🧸':'🍓';
+    btn.style.opacity='0.6';
+    document.getElementById('doorMsg').innerText=doorWrong[doorTries-1]||'Jarbi ghayro 😂';
+  }
+}
+startDoor();
+</script>
 </body>
 </html>

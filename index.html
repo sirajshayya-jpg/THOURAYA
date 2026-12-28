@@ -425,5 +425,54 @@ function startHeartRain(){
   }
 }
 </script>
+<script>
+// ===== ALBI BYEDO2 =====
+var beatCount=0;
+var beatPage=document.createElement('div');
+beatPage.className='card hidden';beatPage.id='pageBeat';
+beatPage.innerHTML=`
+<div style="font-size:52px">💓💗💓</div>
+<h1>Albi Byedo2 💓</h1>
+<p>Kabse 3al alb, w shoufe kif byesra3 🥹</p>
+<button id="beatHeart" onclick="beatHeart()" style="width:150px!important;height:150px!important;border-radius:50%!important;font-size:75px!important;padding:0!important;margin:20px auto!important;display:block">💗</button>
+<p id="beatCounter" style="color:#ff7aa8;font-weight:bold;font-size:20px">0 da22a 💓</p>
+<p id="beatMsg" style="font-size:21px;color:#ffd6e8;font-weight:bold;min-height:35px"></p>
+<button onclick="resetBeat()" style="background:#333">Mn l Awwal 🔄</button>
+`;
+document.body.appendChild(beatPage);
+
+var beatNav=document.createElement('button');
+beatNav.innerText='💓 Beat';
+beatNav.onclick=function(){jumpTo('pageBeat');};
+document.getElementById('navBar').appendChild(beatNav);
+
+function goBeat(){
+  document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));
+  document.getElementById('pageBeat').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+function beatHeart(){
+  beatCount++;
+  var heart=document.getElementById('beatHeart');
+  var size=150+Math.min(beatCount*2,60);
+  heart.style.width=size+'px';
+  heart.style.height=size+'px';
+  heart.style.transform='scale(1.25)';
+  setTimeout(function(){heart.style.transform='scale(1)';},150);
+  document.getElementById('beatCounter').innerText=beatCount+' da22a 💓';
+  var msg=document.getElementById('beatMsg');
+  if(beatCount===10)msg.innerText='Ballash yesra3... 💓💓';
+  if(beatCount===20)msg.innerText='Ktir sari3 hala2 😂💗';
+  if(beatCount===30){msg.innerText='30 da22a! Ma ba2a yehda 🥹💖';startConfetti();}
+  if(beatCount===50){msg.innerText='50!! Hayda alb ma byet3ab 💓✨';startConfetti();}
+}
+function resetBeat(){
+  beatCount=0;
+  var heart=document.getElementById('beatHeart');
+  heart.style.width='150px';heart.style.height='150px';
+  document.getElementById('beatCounter').innerText='0 da22a 💓';
+  document.getElementById('beatMsg').innerText='';
+}
+</script>
 </body>
 </html>

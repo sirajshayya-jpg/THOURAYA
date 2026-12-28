@@ -811,5 +811,48 @@ function answerTF(val){
 }
 startTF();
 </script>
+<script>
+// ===== RATBI L JOMLE =====
+var scramblePage=document.createElement('div');
+scramblePage.className='card hidden';scramblePage.id='pageScramble';
+scramblePage.innerHTML=`
+<div style="font-size:52px">🔤💗</div>
+<h1>Ratbi l Jomle</h1>
+<p>Kel kelme 7roufa mkharbatin, zabtiyon la ysir fi jomle kemle 🥹</p>
+<p style="font-size:24px;color:#ff7aa8;font-weight:bold;line-height:1.7">NAA RITK NANJEB AM IF<br>LA7A NEM ILKASH W INOUY3</p>
+<input id="scrambleInput" placeholder="Ektbi l jomle hon" style="width:90%;padding:15px;border-radius:15px;border:none;font-size:18px;text-align:center">
+<br><br>
+<button onclick="checkScramble()">Jarbi 💗</button>
+<p id="scrambleMsg" style="font-size:21px;color:#ffd6e8;font-weight:bold;min-height:35px"></p>
+`;
+document.body.appendChild(scramblePage);
+
+var scrambleNav=document.createElement('button');
+scrambleNav.innerText='🔤 Ratbi';
+scrambleNav.onclick=function(){jumpTo('pageScramble');};
+document.getElementById('navBar').appendChild(scrambleNav);
+
+var scrambleTries=0;
+function checkScramble(){
+  var val=document.getElementById('scrambleInput').value.trim().toLowerCase().replace(/\s+/g,' ');
+  var msg=document.getElementById('scrambleMsg');
+  var answers=[
+    'ana ktir bjanen ma fi a7la men shakli w 3youni',
+    'ana ktir bjanin ma fi a7la men shakli w 3youni',
+    'ana ktir bjanen ma fi a7la min shakli w 3youni'
+  ];
+  if(answers.indexOf(val)!==-1){
+    msg.innerText='Sa7 ✅ Ana ktir bjanen, ma fi a7la men shakli w 3youni 💖';
+    startConfetti();
+  }else{
+    scrambleTries++;
+    if(scrambleTries>=3){
+      msg.innerText='La2 😂 Talmi7: awwal kelme ANA';
+    }else{
+      msg.innerText='La2, ba3d fi shi ghalat 😂 Jarbi kamen marra';
+    }
+  }
+}
+</script>
 </body>
 </html>

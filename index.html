@@ -694,5 +694,76 @@ function openDoor(n,btn){
 }
 startDoor();
 </script>
+<script>
+// ===== PUZZLE THOURAYA =====
+var puzzlePage=document.createElement('div');
+puzzlePage.className='card hidden';puzzlePage.id='pagePuzzle';
+puzzlePage.innerHTML=`
+<div style="font-size:52px">🧩💗</div>
+<h1>Puzzle Esmik 🧩</h1>
+<p>Rattbi l 7rouf la yetla3 esmik 🥹</p>
+<p id="puzzleWord" style="font-size:34px;letter-spacing:6px;color:#ff7aa8;font-weight:bold;min-height:45px">_ _ _ _ _ _ _ _</p>
+<div id="puzzleLetters" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0"></div>
+<p id="puzzleMsg" style="font-size:21px;color:#ffd6e8;font-weight:bold;min-height:35px"></p>
+<button onclick="undoPuzzle()">Em7i A5er 7arf ⌫</button>
+<button onclick="startPuzzle()" style="background:#333">Mn l Awwal 🔄</button>
+`;
+document.body.appendChild(puzzlePage);
+
+var puzzleNav=document.createElement('button');
+puzzleNav.innerText='🧩 Puzzle';
+puzzleNav.onclick=function(){jumpTo('pagePuzzle');startPuzzle();};
+document.getElementById('navBar').appendChild(puzzleNav);
+
+var puzzleAnswer='THOURAYA';
+var puzzlePicked=[];
+function startPuzzle(){
+  puzzlePicked=[];
+  document.getElementById('puzzleMsg').innerText='';
+  updatePuzzleWord();
+  var letters=puzzleAnswer.split('');
+  do{letters.sort(function(){return Math.random()-0.5;});}
+  while(letters.join('')===puzzleAnswer);
+  var box=document.getElementById('puzzleLetters');
+  box.innerHTML='';
+  letters.forEach(function(ch){
+    var b=document.createElement('button');
+    b.innerText=ch;
+    b.style.width='52px';b.style.height='52px';
+    b.style.fontSize='24px';b.style.padding='0';
+    b.onclick=function(){
+      if(b.disabled)return;
+      b.disabled=true;b.style.opacity='0.3';
+      puzzlePicked.push({ch:ch,btn:b});
+      updatePuzzleWord();
+      checkPuzzle();
+    };
+    box.appendChild(b);
+  });
+}
+function updatePuzzleWord(){
+  var w=puzzlePicked.map(function(x){return x.ch;}).join('');
+  var show=w;
+  for(var i=w.length;i<8;i++)show+='_';
+  document.getElementById('puzzleWord').innerText=show.split('').join(' ');
+}
+function undoPuzzle(){
+  var last=puzzlePicked.pop();
+  if(last){last.btn.disabled=false;last.btn.style.opacity='1';}
+  document.getElementById('puzzleMsg').innerText='';
+  updatePuzzleWord();
+}
+function checkPuzzle(){
+  if(puzzlePicked.length<8)return;
+  var w=puzzlePicked.map(function(x){return x.ch;}).join('');
+  if(w===puzzleAnswer){
+    document.getElementById('puzzleMsg').innerText='THOURAYA 💖 A7la esm bel deni 🥹';
+    startConfetti();
+  }else{
+    document.getElementById('puzzleMsg').innerText='La2, mish hek 😂 Jarbi kamen marra';
+  }
+}
+startPuzzle();
+</script>
 </body>
 </html>

@@ -381,5 +381,49 @@ function afterLetters(){
   window.scrollTo(0,0);startCountdown();
 }
 </script>
+<script>
+// ===== MATAR 2LOUB =====
+var rainPage=document.createElement('div');
+rainPage.className='card hidden';rainPage.id='pageRain';
+rainPage.innerHTML=`
+<div style="font-size:52px">🌧️💗🌧️</div>
+<h1>Matar 2loub Elik 💗</h1>
+<p>Ektbe esmik, w shoufe shou ra7 ysir 🥹</p>
+<input id="rainName" placeholder="Esmik hon...">
+<button onclick="startHeartRain()">Nazzel l Matar 🌧️💗</button>
+<div id="rainNameBig" style="font-size:44px;color:#ff2e7e;font-weight:900;margin:20px 0;text-shadow:0 0 20px #ff0a5c"></div>
+<p id="rainMsg" style="font-size:20px;color:#ffd6e8;font-weight:bold"></p>
+`;
+document.body.appendChild(rainPage);
+
+var rainNav=document.createElement('button');
+rainNav.innerText='🌧️ Rain';
+rainNav.onclick=function(){jumpTo('pageRain');};
+document.getElementById('navBar').appendChild(rainNav);
+
+function goRain(){
+  document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));
+  document.getElementById('pageRain').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+function startHeartRain(){
+  var name=document.getElementById('rainName').value.trim();
+  if(!name){alert('Ektbe esmik بالأول 💗');return;}
+  document.getElementById('rainNameBig').innerText='💗 '+name+' 💗';
+  document.getElementById('rainMsg').innerText='Hayda matar 2loub, kell 2alb mennon elik 🥹💗';
+  for(var i=0;i<80;i++){
+    (function(i){setTimeout(function(){
+      var e=document.createElement('div');
+      e.className='confetti-el';
+      e.innerText=['💗','❤️','💖','🩸','✨'][Math.floor(Math.random()*5)];
+      e.style.left=Math.random()*100+'vw';
+      e.style.fontSize=(20+Math.random()*28)+'px';
+      e.style.animationDuration=(2+Math.random()*2)+'s';
+      document.body.appendChild(e);
+      setTimeout(()=>e.remove(),4000);
+    },i*60);})(i);
+  }
+}
+</script>
 </body>
 </html>

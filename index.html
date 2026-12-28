@@ -474,5 +474,85 @@ function resetBeat(){
   document.getElementById('beatMsg').innerText='';
 }
 </script>
+<script>
+// ===== ZAKIRAT L QLOUB =====
+var memPage=document.createElement('div');
+memPage.className='card hidden';memPage.id='pageMemory';
+memPage.innerHTML=`
+<div style="font-size:52px">🧠💗</div>
+<h1>Zakirate l Qloub 🧠</h1>
+<p>Efata7i kertain, lazim yetla3ou nafs l shi 🥹</p>
+<p id="memMoves" style="color:#ff7aa8;font-weight:bold">0 kabse</p>
+<div id="memGrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:340px;margin:15px auto"></div>
+<p id="memMsg" style="font-size:21px;color:#ffd6e8;font-weight:bold;min-height:35px"></p>
+<button onclick="startMemory()">Mn l Awwal 🔄</button>
+`;
+document.body.appendChild(memPage);
+
+var memNav=document.createElement('button');
+memNav.innerText='🧠 Memory';
+memNav.onclick=function(){jumpTo('pageMemory');startMemory();};
+document.getElementById('navBar').appendChild(memNav);
+
+var memTexts=[
+'Ana bent ma fi menni ✨',
+'Siraj bymout fiyyi, w wala b hayeto byensani 💗',
+'Ana jamali jamal, w 3youni ma fi ahla mennon, bye2etlou la Siraj 😍',
+'Ana awiyye, be2dar et7ammal kel shi 💪',
+'Ma32oul ana zghirtou la Siraj? 🥹'
+];
+var memFirst=null,memLock=false,memMoves=0,memFound=0;
+
+function startMemory(){
+  memFirst=null;memLock=false;memMoves=0;memFound=0;
+  document.getElementById('memMoves').innerText='0 kabse';
+  document.getElementById('memMsg').innerText='';
+  var cards=memTexts.concat(memTexts);
+  cards.sort(function(){return Math.random()-0.5;});
+  var grid=document.getElementById('memGrid');
+  grid.innerHTML='';
+  cards.forEach(function(txt){
+    var b=document.createElement('button');
+    b.innerText='💗';
+    b.dataset.txt=txt;
+    b.dataset.open='0';
+    b.style.height='110px';
+    b.style.fontSize='15px';
+    b.style.lineHeight='1.4';
+    b.onclick=function(){flipCard(b);};
+    grid.appendChild(b);
+  });
+}
+function flipCard(b){
+  if(memLock||b.dataset.open==='1')return;
+  b.dataset.open='1';
+  b.innerText=b.dataset.txt;
+  b.style.background='#fff0f6';
+  b.style.color='#d6336c';
+  if(!memFirst){memFirst=b;return;}
+  memMoves++;
+  document.getElementById('memMoves').innerText=memMoves+' kabse';
+  if(memFirst.dataset.txt===b.dataset.txt){
+    memFirst.style.background='#c8f7c5';
+    b.style.background='#c8f7c5';
+    memFirst=null;memFound++;
+    if(memFound===5){
+      document.getElementById('memMsg').innerText='Bravooo! La2aytiyon kellon 🥹💖';
+      startConfetti();
+    }
+  }else{
+    memLock=true;
+    var a=memFirst;memFirst=null;
+    setTimeout(function(){
+      [a,b].forEach(function(x){
+        x.dataset.open='0';x.innerText='💗';
+        x.style.background='';x.style.color='';
+      });
+      memLock=false;
+    },900);
+  }
+}
+startMemory();
+</script>
 </body>
 </html>

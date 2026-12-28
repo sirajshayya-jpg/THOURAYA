@@ -220,5 +220,98 @@ function openGate(){document.getElementById('loveGate').style.display='none';}
 createGardenPage();
 createBlushWheel();
 </script>
+<script>
+// ===== 15 SIFA PAGE - AFTER FIRST PASSWORD =====
+var traitQuestions=[
+"Shou byin2al 3an l bent yalle btinja7 b kel shi bta3mlo?",
+"Shou byin2al 3an l bent l 7elwe ktir?",
+"Shou mnshabbeh l bent l 7elwe b l sama?",
+"Kelme wa7de... enty shou?",
+"Min yalle bas te7ke ma3a byrou7 l hamm?",
+"Shou sifet l bent yalle btefham bser3a?",
+"Shou sifet l bent yalle albha tayyeb w bte7ess b ghayra?",
+"3akes sharrira shou?",
+"Shou sifet l bent yalle dayman bted7ak w btemza7?",
+"Shou a7la shi bas ted7ake?",
+"Shou sifet l bent yalle ma btitrok l nes yalle bte7ebbon?",
+"Shou sifet l bent yalle ma btistaslem?",
+"3akes 3asabiyye shou?",
+"Shou byin2al 3an l bent yalle betseme7 w bte7ebb l kell?",
+"Shou sifet l bent yalle ma fi metla 7ada?"
+];
+
+var traitPage=document.createElement('div');
+traitPage.className='card hidden';
+traitPage.id='pageTraits';
+traitPage.innerHTML=`
+<div style="font-size:52px">✨💗✨</div>
+<h1>15 Sifa... = Min? 👀</h1>
+<p>Jawbe 3al as2ila, w kel jawb howwe sifa fik 🥹💗</p>
+<div id="traitBoxes" style="direction:rtl"></div>
+<button onclick="showTraitEqual()">Khalast, shou l natije? ✨</button>
+<div id="traitEqual" class="hidden">
+  <div style="font-size:70px;color:#ff2e7e;font-weight:900">=</div>
+  <p style="font-size:20px">Yesewe shou? Ektbe esmik 👀💗</p>
+  <input id="traitName" placeholder="Esmik hon...">
+  <button onclick="showTraitResult()">Shoufe l natije 💖</button>
+</div>
+<p id="traitResult" style="font-size:22px;color:#ffd6e8;font-weight:bold;line-height:1.8"></p>
+<button id="traitContinue" class="hidden" onclick="afterTraits()">Continue 🎂 ➡️</button>
+`;
+document.body.appendChild(traitPage);
+
+var traitWrap=document.getElementById('traitBoxes');
+traitQuestions.forEach(function(q,i){
+  traitWrap.innerHTML+=`
+    <p style="color:#ffd6e8;font-weight:bold">${i+1}. ${q}</p>
+    <input class="traitInput" placeholder="Ektbe l sifa hon...">
+    ${i<14?'<div style="font-size:28px;color:#ff2e7e;font-weight:900">+</div>':''}
+  `;
+});
+
+// زر بالـ nav كمان
+var traitNav=document.createElement('button');
+traitNav.innerText='✨ 15 Sifa';
+traitNav.onclick=function(){jumpTo('pageTraits');};
+document.getElementById('navBar').appendChild(traitNav);
+
+// منغيّر أول password ليروح عالصفات بالأول
+check1=function(){
+  if(isPass(norm(document.getElementById('p1').value))){
+    document.getElementById('page1').classList.add('hidden');
+    document.getElementById('pageTraits').classList.remove('hidden');
+    window.scrollTo(0,0);
+  }else{
+    document.getElementById('err').classList.remove('hidden');
+  }
+};
+
+function showTraitEqual(){
+  var inputs=[...document.querySelectorAll('.traitInput')];
+  if(inputs.some(x=>!x.value.trim())){
+    alert('3abbe l 15 sifa kellon بالأول ✨');
+    return;
+  }
+  document.getElementById('traitEqual').classList.remove('hidden');
+  window.scrollTo(0,document.body.scrollHeight);
+}
+
+function showTraitResult(){
+  var name=document.getElementById('traitName').value.trim();
+  if(!name){alert('Ektbe esmik بالأول 💗');return;}
+  var traits=[...document.querySelectorAll('.traitInput')].map(x=>x.value.trim());
+  document.getElementById('traitResult').innerHTML=
+    traits.join(' + ')+'<br>=<br>✨ '+name+' ✨';
+  document.getElementById('traitContinue').classList.remove('hidden');
+  startConfetti();
+}
+
+function afterTraits(){
+  document.getElementById('pageTraits').classList.add('hidden');
+  document.getElementById('pageCount').classList.remove('hidden');
+  window.scrollTo(0,0);
+  startCountdown();
+}
+</script>
 </body>
 </html>
